@@ -1,0 +1,2787 @@
+{
+  "generated_at": "2026-10-30T19:00:47+00:00",
+  "licences": [
+    {
+      "repo": "archify",
+      "path": "docs/resources/skills/archify/LICENSE",
+      "sha256": "b799ab081703e7821ae5096d2c1abdf14bbdc75e8ea1c4045998c36ed6db9706"
+    },
+    {
+      "repo": "rea",
+      "path": "docs/resources/skills/rea/LICENSE",
+      "sha256": "798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b"
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "path": "docs/resources/skills/matt-pocock-skills/LICENSE",
+      "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5"
+    },
+    {
+      "repo": "security-audit-skill",
+      "path": "docs/resources/skills/security-audit-skill/LICENSE",
+      "sha256": "e598e694aa506650c7192d5ea3be0e50aca0d356ea00551c53429f0b01eb6391"
+    },
+    {
+      "repo": "spec-kit",
+      "path": "docs/resources/skills/spec-kit/LICENSE",
+      "sha256": "2510b446bc1f0cf9702453075d20cd88631e20e5642658edb7325d9c1eb534f7"
+    },
+    {
+      "repo": "superpowers",
+      "path": "docs/resources/skills/superpowers/LICENSE",
+      "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+    }
+  ],
+  "entries": [
+    {
+      "repo": "archify",
+      "source_path": "repos/archify/.agents/skills/archify-review",
+      "dest_path": "docs/resources/skills/archify/.agents/skills/archify-review",
+      "source_commit": "25cf37080fc8b1dbe758a4efc3935b55f3327083",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 tt-a1i (Archify)",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/archify-review/SKILL.md",
+          "sha256": "811eb78d69360b741475053a08a0060e60126af2405ffa24afdc0498f17b6cb8"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "archify",
+      "source_path": "repos/archify/.agents/skills/archify-tuning",
+      "dest_path": "docs/resources/skills/archify/.agents/skills/archify-tuning",
+      "source_commit": "25cf37080fc8b1dbe758a4efc3935b55f3327083",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 tt-a1i (Archify)",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/archify-tuning/SKILL.md",
+          "sha256": "a9dd29b0c3170ce080802cb542d28c79b71fc73b9e2ed5e9461db8a9bcbdaaac"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/archify-tuning/references/experiment-design.md",
+          "sha256": "d6e12dd05f9a7adb6f401b968cc859e5c7d7362b708496d751f0bf4203227067"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/archify-tuning/references/trace-export.md",
+          "sha256": "9d3e903b01a724d45b8b0c36e54b9a2d401afbb229aac8a1f6e1d60b2cbde28b"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/archify-tuning/references/trace-signals.md",
+          "sha256": "67cf8c90633ebfc51dedc7f8cf7b147a88cb64bd6cb78bae51c63704c434f364"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/archify-tuning/scripts/collect.mjs",
+          "sha256": "817a090f9a331b3e514a2eb0c9ec8c63320f5712103599fe4ec2f99b97002864"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/archify-tuning/scripts/lib.mjs",
+          "sha256": "79aeefdf13ec6005f26ccb5b0595dde355822fee151e56a748561ff3bdc1ca06"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/archify-tuning/scripts/replay.mjs",
+          "sha256": "0cfcae6548cf6957ce7045d2a2e225dd4667ee4bdb2493b51bcc7d86123f1e25"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/archify-tuning/scripts/round.mjs",
+          "sha256": "8832c8f44d26e847858cfe9fdc621ec456e8e866d847e863132f58e2a4ecfb1b"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/archify-tuning/scripts/shots.mjs",
+          "sha256": "e5d430834842c9ecbf1dc12b7f99b9f920ea358a07272897f5c6bb58a70b235e"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "archify",
+      "source_path": "repos/archify/.agents/skills/simplify-codebase",
+      "dest_path": "docs/resources/skills/archify/.agents/skills/simplify-codebase",
+      "source_commit": "25cf37080fc8b1dbe758a4efc3935b55f3327083",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 tt-a1i (Archify)",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/simplify-codebase/LICENSE",
+          "sha256": "fa5adbb22e6cbe08103f365a3418d1ede2490432e8d6c8769118f326b47dfc30"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/simplify-codebase/SKILL.md",
+          "sha256": "22bde2ab929b077da49000fb5a2479ed3fd8cb74d4e6d904c01d65efafb936fa"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/simplify-codebase/agents/openai.yaml",
+          "sha256": "8030ed170fdb45b11cc4680ed02268bf93e1fa236975738db69d84bb83e7508c"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/simplify-codebase/references/boundaries-and-lifecycle.md",
+          "sha256": "30011698b4af8be19e3dc6a43d06797626c302f81363cbd148cc23d7db77605f"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/simplify-codebase/references/decision-records.md",
+          "sha256": "e14bbafae2ffadb83ac0bc38168fa25d92fe6d928775c453eda7fb6ea28ce95c"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/simplify-codebase/references/execution-and-recovery.md",
+          "sha256": "01c4c2b9530e4e0a9cb6583d208ce92003dfe4323786c9a967c64f5d94e21afb"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/simplify-codebase/references/integrating-findings.md",
+          "sha256": "3768d4ae9d548a4da3cd3800ba6e78769705ec88ff43c30bd12264bfa56355e7"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/simplify-codebase/references/investigation.md",
+          "sha256": "d467afc5419fa51257dd05efa7180d7b1c98f5cede14985f3d65e1ed169d076a"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "archify",
+      "source_path": "repos/archify/.agents/skills/test-value",
+      "dest_path": "docs/resources/skills/archify/.agents/skills/test-value",
+      "source_commit": "25cf37080fc8b1dbe758a4efc3935b55f3327083",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 tt-a1i (Archify)",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/test-value/LICENSE",
+          "sha256": "5bcc5a1c8519a478d365ba4aca20441b94a3e716db48747379613c77a862c92b"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/test-value/SKILL.md",
+          "sha256": "a47f7d9c739c726f16a59e669e384869b6ea6f2a0c47b49c6614e50539969c7b"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/test-value/agents/openai.yaml",
+          "sha256": "6eea9b5e5d25af57f8473312e15790c54623b5a1fe30aa1371144bcceeed5cb8"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/test-value/references/audit.md",
+          "sha256": "bac180a76b5632d9ed26b2f6981891466be1581b85dd958fb60c8b979ef6d55d"
+        },
+        {
+          "path": "docs/resources/skills/archify/.agents/skills/test-value/references/decision-examples.md",
+          "sha256": "472b1298b3d5260f04a258dd192e668026b1dac5f123b7921c9c29d88f606e4a"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "archify",
+      "source_path": "repos/archify/archify",
+      "dest_path": "docs/resources/skills/archify/archify",
+      "source_commit": "25cf37080fc8b1dbe758a4efc3935b55f3327083",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 tt-a1i (Archify)",
+      "excluded": [
+        "archify/examples/"
+      ],
+      "files": [
+        {
+          "path": "docs/resources/skills/archify/archify/LICENSE",
+          "sha256": "b799ab081703e7821ae5096d2c1abdf14bbdc75e8ea1c4045998c36ed6db9706"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/SKILL.md",
+          "sha256": "93434ad579983f4cff639c2b7230c311e0785cc48a25b66b1498e1802be7de91"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/THIRD_PARTY_NOTICES.md",
+          "sha256": "ae6f236bd0aef72bad196099aa8687cccff6e01cc3a60e6c32bbad688266f678"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/assets/JetBrainsMono-OFL.txt",
+          "sha256": "c1ab7c666206842a02b35b30770dac0d7a10156ed401c9defc3f02a754d89e90"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/assets/template.html",
+          "sha256": "4fe243de7448f83d2123e987db5ec2539b662480a6e3ce3c90deb9e0c9ad11ef"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/bin/archify.mjs",
+          "sha256": "3cebcee3fa339e3b98deacae8cb9a5570525e003d8823368d304d904ba9ceecd"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/bin/delivery-update.mjs",
+          "sha256": "24d92f908d91ece10ddcefe979f7950f9250023813c41777022ae5d948aa8e2c"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/bin/finalize.mjs",
+          "sha256": "766e053afaeaca8045b8a0558f50cb6b685dfe21cb9d00e7776d407d6db364e8"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/bin/open-artifact.mjs",
+          "sha256": "b0ab5f37c4f4556f76040dc862744afe9d4b65f319f35e1f9b505e0344b9c409"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/bin/preview.mjs",
+          "sha256": "95bdc09c7ea2679f137bf1bf4248cdb401a54da979ff4a16d518caafeae0070d"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/bin/recover-output.mjs",
+          "sha256": "b3f7db21b3fc5341326207c1259aa787730120f42179eff50e481b0c6ad1e2d4"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/bin/visual-check.mjs",
+          "sha256": "b921fb7fbd826b487d6560324a75c933e26df24970bf5f992809b41c18c9b14f"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/brand-marks/README.md",
+          "sha256": "8b771a16322ce9ea47fdc00b9935e33adf0f3af608f2d735235443e15ef622e2"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/brand-marks/catalog.json",
+          "sha256": "e1a6c555cbf8ea36fb8100a4a25824e7ab87bebe9871e450ba05b6dea3b036d6"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/delta/architecture-delta.mjs",
+          "sha256": "80f25a93c1ae6f40ebd6c066a3cfbff468fc48f258755d3740f6347a45ebe7a8"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/browser-check.mjs",
+          "sha256": "cbbebfca2cb58cde0791f349e4f13490c0d085ce2f8653279139cf2aed334677"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/charts.mjs",
+          "sha256": "bb49c5e8e5d6ba70a511d292dbac6a47953a010b67a8563e5f68222c7b220390"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/check.mjs",
+          "sha256": "151211edd6f1b842ee63b1aef8682cb68e6237ce3b9e7a81e09667420f2b9b3b"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/diagrams.mjs",
+          "sha256": "bb4aae343968db5a5ad70c368ad41dcc9d2ac93f3ace02645059daf33cab16ba"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/diff.mjs",
+          "sha256": "0851a6b9715a3f277308cb88c84a5ef5fc943f09a9e0a391a573438fe8a30fbb"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/inline.mjs",
+          "sha256": "e024b719a365077b547cb3d50ac9909db7e080ca5bde62387e5d62ead3f819f3"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/layout.mjs",
+          "sha256": "656232369fe0394e35f827c1b5295fb8f14d315e7fa53d5f16248440519736c8"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/page-bundle.mjs",
+          "sha256": "1d4fc3f65b4eb4207a0c3b86a2968310f931a9b945fcd1fc3021ce98a29f7310"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/parse.mjs",
+          "sha256": "dd0d05672e92453b1b1cea31372792cbe03aecdd80f21e2f3aa0eda49d3be853"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/patch.mjs",
+          "sha256": "b2721021de474431537705d696325ea01eb946e9095e8476fad1802d2fb5be4d"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/prepare.mjs",
+          "sha256": "d8ff050738d7c858d62641b069455482814de0c4bdf7c0872d0a2a663b1b0643"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/reader.css",
+          "sha256": "20ae425a84157c2d478241250975e74fca8938b47b85c5414149710ff4a3538f"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/reader.js",
+          "sha256": "202d3ad200accd89a1484fe64610d9bc8bb4544c14c3f51522ba74f965b332c6"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/render.mjs",
+          "sha256": "415c8c0638f42abc3b96f1b105453780678f1e33a9994f844cfbe4833670f25d"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/revision.mjs",
+          "sha256": "29032cab30c03b2e4c48730f40175e0e59aa4794893c02e5ae38668776c18288"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/sources.mjs",
+          "sha256": "c6aae2ef90b6e49d16c1ccd5cfc5351a7716b8f9150e1c261dbd6ca8b8ca9ab5"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/validate.mjs",
+          "sha256": "4e14063082b4bced482e0d2f771de5b29ef805677fcc354dfd283b9e16bd1b0a"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/LICENSE",
+          "sha256": "311bccc30de6f7b9cbfb64232bb0c911ccb2191abe316550813ae25b2c7925b9"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/README.md",
+          "sha256": "47cb1894b1d248c49b7d79590a97fba294b090a7f2bac178a85baa79f2dae0d6"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/chunks/3DKXF73K.js",
+          "sha256": "5901afffb8349d0cb095e93494e8d3f36f09497b28a9255e066c52b6ce0a6c31"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/chunks/42UTT654.js",
+          "sha256": "365a5dcd61413ed715d375c053466ef89652aaa5065214720045d22d3198d7ed"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/chunks/DKTLEL5E.js",
+          "sha256": "91864eed78a6a3cc9791d20fb9b61fd8f458c12101662883cd23e755fd2a4cb6"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/chunks/EEIX5ZYH.js",
+          "sha256": "1e097466abf989151f92368e6ff7cb463e2ae191724e307ca2d004a58126b651"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/chunks/EJ5KOXYD.js",
+          "sha256": "cb84c22da57a11eb988d4e671b12ff17018923619883ddf49cd0b0ab270c4bbe"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/chunks/GUJTEFZK.js",
+          "sha256": "e8584ce5872c50c6370efc1fbce911848506d84ff6fa88e4f079f412b5e2f068"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/chunks/IZOKQ2GT.js",
+          "sha256": "80d3ebe446ae5447bf88c7f01b762478f51ce8cdd6e270b90f4b58534fc363f8"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/chunks/L4LY553T.js",
+          "sha256": "d574102b3e5499e752513c2ba75f152cd447b9f81d877ddffd37faed0e7dae16"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/chunks/MSKIJHB2.js",
+          "sha256": "94317f9dabbe5793c8ed57a298b5a68474fcca6c62ecd07fabd9a3c6f15d3e23"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/chunks/RVARI57O.js",
+          "sha256": "3dc7661b060578920eab83aafd1fa261886e7e331d44f8f5d2f34bd0804027a3"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/chunks/UKSIWDDN.js",
+          "sha256": "c0f5a984eaefaefa550d525670624e9d426bb7280ba33fcb5f9fa8adca804fc3"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/chunks/UPTXNAXN.js",
+          "sha256": "f2fc18109dfb5ca72ea43c7951c4ce36d20a890b2fefb2d531fa751aa9911b87"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/chunks/XTDUIGUI.js",
+          "sha256": "1ed02bff674691de6cb6ce6b3863fb021b1508f33b992515faeac876d0716c39"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/chunks/YAYTP6L5.js",
+          "sha256": "9246835c2b1544ab95dd1b89b7ce4cfaa2a89aa26873f3d52f7e4a17ef957da6"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/core.js",
+          "sha256": "ac428c1ca244f030f363e0d0f12e623df92c1439d2a211310d1ff73f0ed224a4"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/diagrams/pie.js",
+          "sha256": "a2bc92d2f8842b476cdb8a039455493db2c71d6a4e3a1b3dc97cfc1f409056d1"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/diagrams/quadrantChart.js",
+          "sha256": "9ac8fc714b3973854efdd960fb6831c973e72624bb9b0bc091ada8958794ebfb"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/diagrams/radar.js",
+          "sha256": "379748e709992f9e242028ad4a1b103f75ad693a84331c8fc33df0f258a7a9fe"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/diagrams/sankey.js",
+          "sha256": "a789e591ba81fd434418a64561005caf50760f11cbaa9d4dd589e777bbfe8e36"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/diagrams/venn.js",
+          "sha256": "e4bc9943916a8ce8b07d0848eda99d38f7e8334708998a5d951acf27a5f4a059"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/vendor/pele/diagrams/xychart.js",
+          "sha256": "817de14381d9ba413dc70947824ff2538ba532c232592035a5b836094434e4bb"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/explainer/writing.mjs",
+          "sha256": "1030bc5b09f932e805f87390d8b51a1a23bc8dab2cc02068873621e26da8781f"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/locales/README.md",
+          "sha256": "f1f59d12d490927bfdb804b1a71e76ea057f2ef8dc1d98f9aa053343e0f80056"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/locales/ar.json",
+          "sha256": "4a8d5c821a16fa94c97b68784481841c323e288d841acd84ac8415c063483a9f"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/locales/en.json",
+          "sha256": "1e8b43d8ba6d8ae75c2b393b2edb43cac5e142f33cbc2d1a2351e0e8baf9e1aa"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/locales/es.json",
+          "sha256": "f2b971994cb9f7091758e605931b4b4959103ed0090916fe281bfb2f2e1e5cc7"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/locales/ko.json",
+          "sha256": "b7f2be52c61e4ced665ea62bb0670b4c2615a6c706127246a44bbcffdf65f8be"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/locales/manifest.json",
+          "sha256": "9a377676b5d16f97a6a1f9326aadbb447321e9ceb5744718181796ce3dcce0d8"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/locales/zh-CN.json",
+          "sha256": "83d870452e9ff3459a3cae88be6900d9a98b268e6cfba94b608a7c10f484e485"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/locales/zh-TW.json",
+          "sha256": "0db367aec82cf92b08d4335d5ed021480801f7ae79b1e2c1a0c79b27d4eafb2e"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/migrations/workflow-v2.mjs",
+          "sha256": "0eec02057b8490afca9b093de5ea6e636c7fad2361cd28a04cf2f3e4b6197434"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/package-lock.json",
+          "sha256": "dd5ef998ea0dcb1efde2ef45ff0ee01c6d6c7d6e7c3382767eadbca6702a34f3"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/package.json",
+          "sha256": "bb44684564dd998c8c9099449aace07017545fa0d1efb74d1a82682a88f421ff"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/recipes/scenarios.mjs",
+          "sha256": "1e93ba15d0782be535251bfb406cf8cc056291d84d77d33ca9dca01df743528f"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/references/architecture-layout-repair.md",
+          "sha256": "6c90caa232c004fa43b8770c745b83672919deaf8909f2592a3ad5fcd4031953"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/references/authoring-contract.md",
+          "sha256": "c7c9918ee28e213defd4cb504f0440ae366a8db4665938d2a0db0b62da565901"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/references/authoring-defaults.md",
+          "sha256": "11a2c60b31cb8a4bc19e83ff2e8351c1b5af93cfa091512e6d053a13288eaf6c"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/references/brand-marks.md",
+          "sha256": "d6e1a6ceafd07e48f27caf01655ea642365a5416ed0543b4022ca62750b58f0f"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/references/delivery-contract.md",
+          "sha256": "0e283a418871a19c7adcc493c461ae6180e9b233f14ad95a19a9c15e109d2415"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/references/explainer-authoring.md",
+          "sha256": "722c126f05192da499f75468e9c1b3001daa4a844894ebf45a854b6687a4af18"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/references/repository-authoring.md",
+          "sha256": "c1648fc0c1b85a3a9bfbf3a8919dfa741ff0b5a55ea310d1fcacbf6ee837e139"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/references/update-awareness.md",
+          "sha256": "16b437a47790fda48f0e74f6aa053715fb06b6e8cd1ba994d1c01ffefa12a76b"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/references/viewer-runtime.md",
+          "sha256": "7d35ef52a8f47e77e8ec827cea7c71219bf1aafa53b5ef72ad4f1e1437f882a4"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/architecture/grid.mjs",
+          "sha256": "f6de99c32436feed3378b0ddef516bb4732ff27a89c543b50635d4d14a15a55a"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/architecture/labels.mjs",
+          "sha256": "3a0066a987d8ad20121d0f7261d8bcfd3659443a335ea5e47938e7779ae12d31"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/architecture/render-architecture.mjs",
+          "sha256": "50bf6f0748446ba99c4236e29e2e39755d5a2b8894fb598f104f7b3107063ca3"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/architecture/routing.mjs",
+          "sha256": "908ddaf85caaa2d5d4a17c0544489ad9500614914c64a1d2ee2b96c4cc9ad4b3"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/class/README.md",
+          "sha256": "33074161e184a98dbb2b65d0ee308779b216a3c97dda4dfaa2bd6e2fb2e9f526"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/class/render-class.mjs",
+          "sha256": "e4943c1e91062aba7c72715e4887165f03908de03a1c99dc71f296bb0d1214cf"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/dataflow/README.md",
+          "sha256": "3e9c8368e5aab1e686817745628d6da6e584b5009973ae1ee8e4fbea1f324ba5"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/dataflow/dataflow-compiler.mjs",
+          "sha256": "e27a9b69876927b7285ce14569d22b92e32e8173fd953184ac13a8a02408e257"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/dataflow/joint-label-routing.mjs",
+          "sha256": "8d1fd73d0d6055f6c551dcbc7ea3b01e4b801216c3101b2246e4172a564beea8"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/dataflow/label-capacity.mjs",
+          "sha256": "187af128f09630e512931b22bb301115d2a4d72c925cf02d3fc4736fb1846cb9"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/dataflow/render-dataflow.mjs",
+          "sha256": "befc8bdacd86c07dd0b65a4b9635632a1246dd8dae7cb98dcf6d31dde361da2c"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/erd/README.md",
+          "sha256": "2dce4b5da474d2b1f4190d34f5f3b625e2a479460da8ee89b8dbe0481e9245f4"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/erd/grid.mjs",
+          "sha256": "1aa4644d8ef13fdebe5adf48377c0755222a0288f6cc487faf052d7957a78a32"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/erd/render-erd.mjs",
+          "sha256": "ed180a39c00bec377bde0c48c8af798bb93e97d0cf006dd321a9ba14d5c50d7e"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/explainer/render-explainer.mjs",
+          "sha256": "a646f6e5450bfcde6bd0aac23487d0f9d7feb947b307079f9a6f2df27087fe93"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/lifecycle/README.md",
+          "sha256": "42aa4d37721661d1f59babb7e6467d910c7569d8573add2679c04942f5ebd72a"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/lifecycle/render-lifecycle.mjs",
+          "sha256": "b700af01fa3848d7dfdf492b9efaccc7b384e6ad509a75bf9ac9af2038e4efc6"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/sequence/README.md",
+          "sha256": "d93cdf05140ae60f8a5df495da5cd5c9dc492f2338760c53626f3943454d00b3"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/sequence/render-sequence.mjs",
+          "sha256": "249689c4de5636bf7d746a04b3369f5576b91f76ea533502b313f943da4a8a95"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/atomic-output.mjs",
+          "sha256": "f804d66d1801ac2dadc9d0a4c334645cfbb7a8cd1a7de112ddfb952c056a580b"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/automatic-labels.mjs",
+          "sha256": "3f3b63cd9cfd242968a739ca703291d7788567ec5699b5e7d6a11a4079e15917"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/brand-marks.mjs",
+          "sha256": "87436fa956c98dc9bbabf826d5f254587c1b3e7a829883f4098e04c62f4b5345"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/cli.mjs",
+          "sha256": "9df5e6efb3dddc50b72d0daf3ca9d2b611bab31c5f1076f6769bd94999c5688c"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/desktop-readability.mjs",
+          "sha256": "55ee7aba702d7883a08b6e54b39b00d5a17918a0c6bcf0c0fea19034f4de8990"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/diagnostics.mjs",
+          "sha256": "4635119e65f77f28f0a81c038642c7d7de318ba9400073f37decd59df258dcd6"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/engineering-profiles.mjs",
+          "sha256": "7e99f9d5423f66cc9ab6224da56dc2d5aa6c6faec29178034794e9db6b5b2889"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/generated-brand-marks.mjs",
+          "sha256": "0f157d229c12df6f53763a3b88684baa5803a52484c49c4d34ec40b8743beea2"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/generated-validators.mjs",
+          "sha256": "f9e6d4f4ef5c5ab98013563c7ea1d27d58c67111832bd4167989dc0c88405181"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/geometry.mjs",
+          "sha256": "818f6c000595f11a915cce2f73b5deb1a82ececf6c578a22bee70099988ea7a5"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/i18n.mjs",
+          "sha256": "1e6601157babd70c455dcddc93868f4665e56e7e723708d95dcc791dd1b636b9"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/layout-report.mjs",
+          "sha256": "979da7226c5080cb16fb352236d5705cc79c06c15d0a3550b95963af02c63b6e"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/legend.mjs",
+          "sha256": "c33fcb54cc5aa60d788154036daa165f85d2e06d28aa9f1d4a73705fa278de70"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/node-card-style.mjs",
+          "sha256": "80a0d473b936ee198e73cb89addd43a6344fb81da94f9fc88c53ae759cbf748d"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/output-path.mjs",
+          "sha256": "7422139101abd93493918898a97bed06f2212bfd411d3514cd229b6d57a3797e"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/owned-temp-directory.mjs",
+          "sha256": "fb94515f8cd4b6b28799a7367745235822e2169534b8200791600ce7c3953a0e"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/path-semantics.mjs",
+          "sha256": "4ef002af9061c06634a07de6d199fd7d13e6c50561c792fd018118bf3e065f52"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/portable-path.mjs",
+          "sha256": "26130cbcdae9b9f082486aeb5feec9c5fe57905d2ed8e30c8081b9710e2e8ac3"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/repository-evidence.mjs",
+          "sha256": "d1e14f82ba07eb4df9fb0986b4d0c02110d1eaa05a4454f33e92bd1e5dfdc8d3"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/repository-location.mjs",
+          "sha256": "344044d8240a093919894bd63278652bd01b3717c5b49fb174a6f77bea28b839"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/route-quality.mjs",
+          "sha256": "c9cb9aae3a1623667f0490ba755bbc0ba57e5957e7ea56379d872eb1f2bb2090"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/sidecar-path.mjs",
+          "sha256": "c23cac8bcc265a74e2920c58d0968d1ffa06c1328bdd9cfd07755d4df2f22974"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/spatial-grid.mjs",
+          "sha256": "e728bf6a729972f95ae09e368ea370490d10ff94d49debe2fab2e9bac923ee1a"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/svg-path-analysis.mjs",
+          "sha256": "4c498ef5ba090a2d658c2ce3d80145f4cc63da9462f547b621206250096957c5"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/text-fit.mjs",
+          "sha256": "ebd499072ef4fe31c9aabf45a01c204a9c2c142d45f087c3240673f90f477038"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/utils.mjs",
+          "sha256": "d0e8692b8acdc6993578c5d4aeb67065effdf5bf4cf2cd127bf561c677af38f5"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/shared/validator.mjs",
+          "sha256": "f5cf5b9aa3623a456e9a07f0c5f08fe09a0a67d3ba356e32937c3287c75c3bc9"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/timeline/README.md",
+          "sha256": "377cb185f8ddfca2a0349d122e736a6fc832d5c8e0555039f0e0bcc4f5038c86"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/timeline/render-timeline.mjs",
+          "sha256": "125fc65b2cd2ac725a3ad655f4dcb8f14e158e21d04af72924839830181e294c"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/tree/README.md",
+          "sha256": "c1afbcb94e026910987199776d76896b58b7947db2f94d90d1da608e44ca9a35"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/tree/render-tree.mjs",
+          "sha256": "4e2ba7d4a3f567760c3801e7439bd18fa28acfe51e581479bd56ad549e240b68"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/waterfall/README.md",
+          "sha256": "13afed9d91d02bdabea0b920c23cd6ee851a42e53d30e80042e2aee4f845ecd0"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/waterfall/render-waterfall.mjs",
+          "sha256": "df95d32ef3b790c9b830f5e7a5741d71ae14b9f602d65db84bc60235a74d3290"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/workflow/README.md",
+          "sha256": "d6f13218145cf373fafa6005eb718c1564a424b486253048b11d242c33c445aa"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/workflow/render-workflow.mjs",
+          "sha256": "304df0df006c44ab01ad534f34cb48cbe163f7ed2e7e2e8490dfee88827d3aba"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/workflow/workflow-compiler.mjs",
+          "sha256": "a84fa7570341166e9190892b4ab9bd5fd1ac63290cc9ec5a48dcaaf8a4183a3f"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/workflow/workflow-migration-geometry.mjs",
+          "sha256": "47729f32eae163c05c249cc0a663949fae745a9c74fe9548c83eb361b31e285a"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/renderers/workflow/workflow-placement-repair.mjs",
+          "sha256": "3ee6e83c3a5279e1af2b06db39fd39c3348264b2daa159a94cda3e1d8de5ed7c"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/schemas/README.md",
+          "sha256": "dcb6e86f3d1591004c669764ec62558bd01384c2e9155bb82d8a3be1c3842e05"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/schemas/architecture.schema.json",
+          "sha256": "aef992b585a18a4016b8207254fe43a6227b0d45322a1ba95e0f69a80fc8f8c1"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/schemas/class.schema.json",
+          "sha256": "0ecfb9948563166c4f23df784d618ddd93f003ee61402a9349c5f63b0284ff2a"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/schemas/common.schema.json",
+          "sha256": "3bb6bde1122ebc1d47f73cf12400015baa0c7e5650e5780b0e89773d7ead4def"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/schemas/dataflow.schema.json",
+          "sha256": "f01b2faafa5fd6e300f6b5045eeca70f70226552411180442d6e528dd45172f1"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/schemas/erd.schema.json",
+          "sha256": "83aef0349f3cd415a00da4ed30c7864056dc9599627e004e6b7168ad4149ebc8"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/schemas/explainer.schema.json",
+          "sha256": "9fc54042927602b1c37dd130061989f7d9a90718888ad75943275be2fd7d1371"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/schemas/lifecycle.schema.json",
+          "sha256": "151befae29a68833ba26e7848769e89ab9dc71fc5bba234a91a62307338cfa49"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/schemas/sequence.schema.json",
+          "sha256": "97af565f8b6d8fbd4b5be40ddb52f4943accab2cf4f386d695e800d367dd4f89"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/schemas/timeline.schema.json",
+          "sha256": "4a657251d454bde44ef4697c960fe7503eeb4db4e50f9540c7e2d54046dd0769"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/schemas/tree.schema.json",
+          "sha256": "65c794a1f522ce336afe787bd59adb63a81f57a5bba3ac266f2bae5c3a07b8c3"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/schemas/waterfall.schema.json",
+          "sha256": "7c3000534b491ce86b96ace528e9bd5a453ba3d14294a724da3ece4bd83b51f6"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/schemas/workflow.schema.json",
+          "sha256": "e13a1ce3b841376c8c6f6b9cb8152f8c0c7d70a77a2960fecdfe9025de83dc25"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/scripts/check-render-output.mjs",
+          "sha256": "dcfb6c8eccd08bd7ce4b9fc1928cd4c3a6794b49a512e0afa1aea87e1e332195"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/scripts/check-update.mjs",
+          "sha256": "a1ed8be99a484d81964c9d66938f813fb3726690aace3e982e777ea8bca5ebbc"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/scripts/delivery-update-child.mjs",
+          "sha256": "ec231c992ab9b548c735698f209cb350d4b137aad2a5e8cb1374e692b6b38064"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/scripts/generate-brand-marks.mjs",
+          "sha256": "0434c31903b831382a91e85a329bcbcb39b32f29c656273a273f896b3b0a42e7"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/scripts/generate-validators.mjs",
+          "sha256": "f6ec68d16b8b2a8a1c55b3e5cbb121a8557b86a5c59a6a0503e798db9c0e75ee"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/scripts/render-examples.mjs",
+          "sha256": "c2c99c4153cf21f0526cf3f041c1d81716017be182d404173f8961fa494e8c8c"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/scripts/update-contract.mjs",
+          "sha256": "b6eb5e18ebea770c0a0c2cf2ba45d122d85abe61e94b9a5426602a9f84910b31"
+        },
+        {
+          "path": "docs/resources/skills/archify/archify/skill-release.json",
+          "sha256": "1ea25551e0359e547267d40e83812ffd1a7bdf7398826b65f2a2fcf1a11ba596"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "rea",
+      "source_path": "repos/rea/.agents/skills/rea-analysis-optimization",
+      "dest_path": "docs/resources/skills/rea/.agents/skills/rea-analysis-optimization",
+      "source_commit": "9fd78a74f84a8e924bd58e7deaf5934bfb24f53c",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 morluto",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/rea/.agents/skills/rea-analysis-optimization/SKILL.md",
+          "sha256": "2a7ae210985017f00f8ae3b57c8f03fff0587ce19079184284b5881b53d5f469"
+        },
+        {
+          "path": "docs/resources/skills/rea/.agents/skills/rea-analysis-optimization/agents/openai.yaml",
+          "sha256": "56b9f54df5f01eb8a0ebd0eadb33f565519737494849ad188865f9f595a03da3"
+        },
+        {
+          "path": "docs/resources/skills/rea/.agents/skills/rea-analysis-optimization/references/kuna-case-study.md",
+          "sha256": "69af48780802f81033b0332274a9caf36e8b2125d6e5ade4b55002e469a39a2a"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "rea",
+      "source_path": "repos/rea/.agents/skills/rea-changelog-update",
+      "dest_path": "docs/resources/skills/rea/.agents/skills/rea-changelog-update",
+      "source_commit": "9fd78a74f84a8e924bd58e7deaf5934bfb24f53c",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 morluto",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/rea/.agents/skills/rea-changelog-update/SKILL.md",
+          "sha256": "75729ede35eac4768fdc315f0f2a6885d84df1dfa1cd7b795f213b10ddcfd4bf"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "rea",
+      "source_path": "repos/rea/.agents/skills/rea-ci-tests-audit",
+      "dest_path": "docs/resources/skills/rea/.agents/skills/rea-ci-tests-audit",
+      "source_commit": "9fd78a74f84a8e924bd58e7deaf5934bfb24f53c",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 morluto",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/rea/.agents/skills/rea-ci-tests-audit/SKILL.md",
+          "sha256": "997f3717eacb261247b43805a75db9cbd6bd29eb88a5639b592b9705abac98ef"
+        },
+        {
+          "path": "docs/resources/skills/rea/.agents/skills/rea-ci-tests-audit/agents/openai.yaml",
+          "sha256": "389cac55e7a6faf9b22e871b18adcdfd3bd89bdd00aa9e6636de07ca913ec916"
+        },
+        {
+          "path": "docs/resources/skills/rea/.agents/skills/rea-ci-tests-audit/references/measurement-and-ci.md",
+          "sha256": "691eb55373b24b8276dce5abcf94d9011b6ebeb7bdd9c23fb371654c5e52a583"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "rea",
+      "source_path": "repos/rea/.agents/skills/rea-tool-design",
+      "dest_path": "docs/resources/skills/rea/.agents/skills/rea-tool-design",
+      "source_commit": "9fd78a74f84a8e924bd58e7deaf5934bfb24f53c",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 morluto",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/rea/.agents/skills/rea-tool-design/SKILL.md",
+          "sha256": "6023df0f1cdbe9944963469a3f2a1365d55eebdf1a7f4adb33430851f9ee5f14"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "rea",
+      "source_path": "repos/rea/.agents/skills/reverse-engineer-anything",
+      "dest_path": "docs/resources/skills/rea/.agents/skills/reverse-engineer-anything",
+      "source_commit": "9fd78a74f84a8e924bd58e7deaf5934bfb24f53c",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 morluto",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/rea/.agents/skills/reverse-engineer-anything/SKILL.md",
+          "sha256": "42eaf3fbf581274071c4069b1a3f04a6a6363539635f20fb0a752eac831b598c"
+        },
+        {
+          "path": "docs/resources/skills/rea/.agents/skills/reverse-engineer-anything/references/android-applications.md",
+          "sha256": "ae78da20a572e92a1d5fac3f9fdf10caa7ed09fe0b6c9132b4e878470c28f9c0"
+        },
+        {
+          "path": "docs/resources/skills/rea/.agents/skills/reverse-engineer-anything/references/connection-and-recovery.md",
+          "sha256": "e6bb0289dade4bfc84bd91cf5b1b0ba5893e9d7f0c963f97ad53ef5e253c40af"
+        },
+        {
+          "path": "docs/resources/skills/rea/.agents/skills/reverse-engineer-anything/references/evidence-workflows.md",
+          "sha256": "229da00674c160b45d0618d2d0fc03a85a23552f34a54866735f6f733d2d8f40"
+        },
+        {
+          "path": "docs/resources/skills/rea/.agents/skills/reverse-engineer-anything/references/javascript-applications.md",
+          "sha256": "9003206fb2bb70d0db65c6cb49d3e62b7a4e46d8697100b683d11e9a4e9b0dbd"
+        },
+        {
+          "path": "docs/resources/skills/rea/.agents/skills/reverse-engineer-anything/references/native-and-artifacts.md",
+          "sha256": "b7cd2bb0b5bdf0ebc35fce4ab64206b95b9cdcab9ed5d2283089212e24608b94"
+        },
+        {
+          "path": "docs/resources/skills/rea/.agents/skills/reverse-engineer-anything/references/runtime-observation.md",
+          "sha256": "da6728e31648a47444d3282fdb3fd17eaab38c0715ac987b6d410c0473ec8036"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/engineering/ask-matt",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/engineering/ask-matt",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/ask-matt/PHASE-BOUNDARIES.md",
+          "sha256": "a8aa20158609ef39e2b308b6ba0660c91066838d07a867202e63a7744a88a3ed"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/ask-matt/SKILL.md",
+          "sha256": "b25d86fb36b1d294eeead5d7db529f86135f9671f2afcd607579a63bb2213769"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/ask-matt/agents/openai.yaml",
+          "sha256": "bdffbc5a0a99ed1b6ef3253d251d755fd18162b9845972e380007f844b09b05c"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/engineering/code-review",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/engineering/code-review",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/code-review/SKILL.md",
+          "sha256": "47f4e52c21694def9c7c11cbfbf891ca35eac7a93e395797515be3c8a409ae50"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/code-review/agents/openai.yaml",
+          "sha256": "8229ca854e11dc8e6aef2131ee03f31fb1561cf905fab9ccc325180cf3331352"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/engineering/codebase-design",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/engineering/codebase-design",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/codebase-design/DEEPENING.md",
+          "sha256": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/codebase-design/DESIGN-IT-TWICE.md",
+          "sha256": "8e740bf98446dbd4dfdc132ac4346d9a7eedaf93de6a495889171cf7f99f16bd"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/codebase-design/SKILL.md",
+          "sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/codebase-design/agents/openai.yaml",
+          "sha256": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/engineering/diagnosing-bugs",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/engineering/diagnosing-bugs",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/diagnosing-bugs/SKILL.md",
+          "sha256": "77f3cf31bc99b2f49af943222526531fcc9fc41d047626d3640e875e85af3e84"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/diagnosing-bugs/agents/openai.yaml",
+          "sha256": "3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/diagnosing-bugs/scripts/hitl-loop.template.sh",
+          "sha256": "35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/engineering/domain-modeling",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/engineering/domain-modeling",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/domain-modeling/ADR-FORMAT.md",
+          "sha256": "944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/domain-modeling/CONTEXT-FORMAT.md",
+          "sha256": "17ab16ce783e4d2801ee52fd9acdf550cbf44de65ae76797a93943bbedf22a13"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/domain-modeling/SKILL.md",
+          "sha256": "327a2b50620e2fd70abc6893cd6965e76b20f8d0adb0dc2c8d5eb3845efb643e"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/domain-modeling/agents/openai.yaml",
+          "sha256": "f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/engineering/grill-with-docs",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/engineering/grill-with-docs",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/grill-with-docs/SKILL.md",
+          "sha256": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/grill-with-docs/agents/openai.yaml",
+          "sha256": "94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/engineering/implement",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/engineering/implement",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/implement/SKILL.md",
+          "sha256": "6d3fd9e83b8f36e5213854779db49b256a457a7ebb4a503e53fa7dcff696adc3"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/implement/agents/openai.yaml",
+          "sha256": "8970a8596ade0c28ab427f41a4ea242d6bdf6186c59ebf55e1238dbecaab79dc"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/engineering/improve-codebase-architecture",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/engineering/improve-codebase-architecture",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/improve-codebase-architecture/HTML-REPORT.md",
+          "sha256": "581e8bb5a521e46bbda8ca7e19b15948bed882187108092ebb90c62513b77528"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/improve-codebase-architecture/SKILL.md",
+          "sha256": "d1ac25511a936ff4250a48dbcefda363837d6bb9321b3cba73df99fa37270a75"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/improve-codebase-architecture/agents/openai.yaml",
+          "sha256": "c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/engineering/prototype",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/engineering/prototype",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/prototype/LOGIC.md",
+          "sha256": "f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/prototype/SKILL.md",
+          "sha256": "714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/prototype/UI.md",
+          "sha256": "723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/prototype/agents/openai.yaml",
+          "sha256": "5af65e43ab41a350436697b81e27b7f848d36782043b73c322bb2c9fa9cc55dc"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/engineering/research",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/engineering/research",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/research/SKILL.md",
+          "sha256": "985569f15739c713d6784887c3d186d4ef9ac85bec5ad9c068d25bf0739928e4"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/research/agents/openai.yaml",
+          "sha256": "9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/engineering/resolving-merge-conflicts",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/engineering/resolving-merge-conflicts",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/resolving-merge-conflicts/SKILL.md",
+          "sha256": "9d8114f8ef0b31f535a265fc05c364bd8cf2e2895a830040e06c22acb11f54b0"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/resolving-merge-conflicts/agents/openai.yaml",
+          "sha256": "a1f4f96838f2ed6282eb28abbbf99029cb8fadce552baf53da90a025b8bffddf"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/engineering/setup-matt-pocock-skills",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/engineering/setup-matt-pocock-skills",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/setup-matt-pocock-skills/SKILL.md",
+          "sha256": "2bcd89e97777cdb705914424e39c97d5db524c8eb4eafac8120778a07774f0ec"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/setup-matt-pocock-skills/agents/openai.yaml",
+          "sha256": "9527de0110541c45712319025155aeab8dc7d77c6ed6e5e83271bab1851ab939"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/setup-matt-pocock-skills/domain.md",
+          "sha256": "edc6d6131fdffc4b7135704f5262124fc43355c95f61b7399dc5a4db643e28ca"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md",
+          "sha256": "afd6852a80185217bd28aa5cbe456bef1e85be25be7bd1fba382d5b8ee428325"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md",
+          "sha256": "ea175f73d193b3f55819c0ed9bbccf6ee0e70ad8f928e3d7607596c53380acd6"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md",
+          "sha256": "7dcda20a2eb4bdc89b95d1143423c0691309921cadae3132e6424f371030506e"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/setup-matt-pocock-skills/triage-labels.md",
+          "sha256": "4f53c9b40ce2651e3611aa090eaedbd6dbc9b71ef8c5f7e65eac0d8263190d0d"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/engineering/tdd",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/engineering/tdd",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/tdd/SKILL.md",
+          "sha256": "cb01f66bebfaa25fa1f88e6b7e769cd9fd9f35b1120b8563749820738814c927"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/tdd/agents/openai.yaml",
+          "sha256": "ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/tdd/mocking.md",
+          "sha256": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/tdd/tests.md",
+          "sha256": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/engineering/to-spec",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/engineering/to-spec",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/to-spec/SKILL.md",
+          "sha256": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/to-spec/agents/openai.yaml",
+          "sha256": "1c5b4d1e3d8e52287ef19cc2742fdbbfae1914ac75d33af3e4c8174f08cc55bb"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/engineering/to-tickets",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/engineering/to-tickets",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/to-tickets/SKILL.md",
+          "sha256": "5c9fba69845c2519b9b35b9af42ae5142c21f8ca15ac2123dc2722002c8058ae"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/to-tickets/agents/openai.yaml",
+          "sha256": "21bc6215fffcd7614e9f772bb1760e87cc5fc7dcc707e7d282bc9414267a6090"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/engineering/triage",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/engineering/triage",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/triage/AGENT-BRIEF.md",
+          "sha256": "7f5f87fed3033df1b06e083c480f3e847b1fbb0647746b8a4c6a50f9f26ef44f"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/triage/OUT-OF-SCOPE.md",
+          "sha256": "1fbf9b432130c6380aa65813b55553cfda150309b27c595e183f8e335b8a190d"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/triage/SKILL.md",
+          "sha256": "623a2ed692bdc77d2090e2a3dea3b627dd722ad3bbaca0be83aada75292c8fc4"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/triage/agents/openai.yaml",
+          "sha256": "2e683717720cf456d165d0bb1a68bb600d0b6a8ccb61841c172e50d26f95351c"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/engineering/wayfinder",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/engineering/wayfinder",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/wayfinder/SKILL.md",
+          "sha256": "fee6e1d0c50f0e736b4ef8a599060c959afae904c9a97d82c97f049fcc3aa0f1"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/wayfinder/agents/openai.yaml",
+          "sha256": "88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/engineering/wizard",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/engineering/wizard",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/wizard/SKILL.md",
+          "sha256": "bdf31d48211ea559878f95a4f344aeabf8d85897488ba564382bab0b000daac1"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/wizard/agents/openai.yaml",
+          "sha256": "98f44d682d58e262f160dc59a8befc365e0aa65820dd0261864af26aa8e59d83"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/engineering/wizard/template.sh",
+          "sha256": "33cbe9dfb1d0e9185b60248a52aabed14bc64785a00cac695e302e739dd6c153"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/in-progress/claude-handoff",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/claude-handoff",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/claude-handoff/SKILL.md",
+          "sha256": "6738e8b7c7899ea0038fb7a5c859ca1b90c7b1eb40123dcdbe94c51b5b119f12"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/claude-handoff/agents/openai.yaml",
+          "sha256": "2308a672978864633286fb9f0792b08657e501426b3f7883fc418d5d2eac5eb0"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/in-progress/implement-spec",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/implement-spec",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/implement-spec/SKILL.md",
+          "sha256": "f703b5f41df9c2202e19540d203e0d5fc32613572a838a070136cc22e712b129"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/implement-spec/agents/openai.yaml",
+          "sha256": "d457ae78ff282b8798380b0c2e393c9798bc2bf5ee7dfe9ca31607714c6cd7d3"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/in-progress/loop-me",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/loop-me",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/loop-me/SKILL.md",
+          "sha256": "e44d1cc3e760fb86ac42964c2a5f1fcac511715db50fb375f3f7be814de1eaa7"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/loop-me/agents/openai.yaml",
+          "sha256": "b66fa10079957051be6a812f45e55b67ac394b71d5ba88349962b4c9205802c3"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/in-progress/pr",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/pr",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/pr/CREDITS.md",
+          "sha256": "d316306f029b9dc9552d6aa5e5454bd95550da45c6325dbe41f86fc256f2dd14"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/pr/SKILL.md",
+          "sha256": "e91dc57fa0ee1d8d2fd35562425c943d377f0acdfba6245858a619990fcff0e8"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/pr/agents/openai.yaml",
+          "sha256": "2295b586624db4ef546f3fd4695492f039d941a46d8a1593a702ce3ca511b8ad"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/in-progress/retro",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/retro",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/retro/SKILL.md",
+          "sha256": "33fbc28568e3146f20fd908b12998bc0ab30aa4f4c87288199a40793efa94696"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/retro/agents/openai.yaml",
+          "sha256": "cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/in-progress/setup-ts-deep-modules",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/setup-ts-deep-modules",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/setup-ts-deep-modules/SKILL.md",
+          "sha256": "29acca66ac99d4532e2a6f0370d8125d7cba1e87c9ac66573203c75189d3e6c7"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/setup-ts-deep-modules/agents/openai.yaml",
+          "sha256": "159f680217d50747702620c05fd65734a152185b3219a8ca5ee4630878a354fa"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/setup-ts-deep-modules/dependency-cruiser.config.cjs",
+          "sha256": "3c4973bec69f73b2117654abf9e666a7c28665b213be20e6d39869e29842428e"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/in-progress/writing-beats",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/writing-beats",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/writing-beats/SKILL.md",
+          "sha256": "a96abafa2372eede8267d770138b322d6125da8adaa7ccf0a5e08e4ee13ee71e"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/writing-beats/agents/openai.yaml",
+          "sha256": "ddaef01da61d8e3c5f482c4403033c20cf5823f08a1dbf1d4c871670831d01e2"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/in-progress/writing-fragments",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/writing-fragments",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/writing-fragments/SKILL.md",
+          "sha256": "298b0edd23df229183630de592ed8aa4289233560f2040691f6eb77caeaad4ea"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/writing-fragments/agents/openai.yaml",
+          "sha256": "81167f25ee8ea1bb4b4958f12b6702ea972ad31b05e03ec91e39fa4bae0c2641"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/in-progress/writing-shape",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/writing-shape",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/writing-shape/SKILL.md",
+          "sha256": "f5e6c57bdd85178ace4a260c92f46da6b64ddee18215b461d875739c68976f72"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/in-progress/writing-shape/agents/openai.yaml",
+          "sha256": "56de45430e23104ff178415f5ecf7821d51a9cfabd8814b1607ebf39da2ef5cd"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/misc/git-guardrails-claude-code",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/misc/git-guardrails-claude-code",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/misc/git-guardrails-claude-code/SKILL.md",
+          "sha256": "69b291d655626a01602b998a1836fcb93c058ede68dfafddfd71e87f17074764"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/misc/git-guardrails-claude-code/agents/openai.yaml",
+          "sha256": "d53cd783fc0ac208dec9a4c267989284384785aab6422dccdaed42f9e40243ec"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh",
+          "sha256": "234922b83c0a1737ee7300806c21ac0f389b07aaeb65c2d71ccedafbc5e1ea4b"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/misc/migrate-to-shoehorn",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/misc/migrate-to-shoehorn",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/misc/migrate-to-shoehorn/SKILL.md",
+          "sha256": "de4da4c11d924fac79c924b2ee3d2db4a5cb98386eb490a599119463d036ae72"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/misc/migrate-to-shoehorn/agents/openai.yaml",
+          "sha256": "395c2db852e66a199f1cd07f7ed92d66cb6f0787460c5475926f1a5e778b699d"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/misc/scaffold-exercises",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/misc/scaffold-exercises",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/misc/scaffold-exercises/SKILL.md",
+          "sha256": "75f5c9d771606fb9762f16522efc954df11c324f87148d8ff069bce166257de9"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/misc/scaffold-exercises/agents/openai.yaml",
+          "sha256": "525b33913340bea7947ad2de17f2a7c5fb94be543345fe80ae753b9a44ba601d"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/misc/setup-pre-commit",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/misc/setup-pre-commit",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/misc/setup-pre-commit/SKILL.md",
+          "sha256": "c9819d7f1e3b198064edc1faa3154224ed67395e9f07f5d3cea4b67cf0a11a98"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/misc/setup-pre-commit/agents/openai.yaml",
+          "sha256": "acf41db398c5c43afe504008bb7d615a97b6498b0f1f6c5b2395254c0bfb57d1"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/productivity/grill-me",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/productivity/grill-me",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/grill-me/SKILL.md",
+          "sha256": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/grill-me/agents/openai.yaml",
+          "sha256": "c061e39c3e0f9d865fb1b97556d485704af2a8a58f4b8221a8917a5c2074a32b"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/productivity/grilling",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/productivity/grilling",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/grilling/SKILL.md",
+          "sha256": "10ff989e7498b23b5acb49d5048f11dcd906757d2f79c5cdf8a00001381296f2"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/grilling/agents/openai.yaml",
+          "sha256": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/productivity/handoff",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/productivity/handoff",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/handoff/SKILL.md",
+          "sha256": "7c62de979fdc7ac32fb5ddb2146156c917f80ee070d30fadc9d40343c4b6ed25"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/handoff/agents/openai.yaml",
+          "sha256": "5c479fd562c691851690e8b18c8501045bef0943c10743d636b2fae26add1d28"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/productivity/teach",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/productivity/teach",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/teach/GLOSSARY-FORMAT.md",
+          "sha256": "9b99859ec28437668130d8f2ce5a342938970f8a1ed4fd38c3eab4f4b5fff210"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/teach/LEARNING-RECORD-FORMAT.md",
+          "sha256": "701fa34b6748aa89e6c960ffb815257f481a7d77fb2900f9028f7edf3fdd6052"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/teach/MISSION-FORMAT.md",
+          "sha256": "8cacbb3c0644d3ae0ea4965564797099401a6930a23f7cf462918576587f2418"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/teach/RESOURCES-FORMAT.md",
+          "sha256": "e9cacf34026e11a8d1c8f9de88abe5bcbf654f4ebdb25cae8c0de0d5f48f44ec"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/teach/SKILL.md",
+          "sha256": "a32df9dcdfc0c4fdc1c98e1ed3940c5f56b84c1aa90ff60346f32b8b53915b43"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/teach/agents/openai.yaml",
+          "sha256": "5856f3ae8aec742f1499c640aecdd5f1d6af5fa210a7c6ec794de8263a6f733f"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/productivity/to-questionnaire",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/productivity/to-questionnaire",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/to-questionnaire/SKILL.md",
+          "sha256": "b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/to-questionnaire/agents/openai.yaml",
+          "sha256": "9e8a06c38c8842eea8d4922cb9d1ead8e3ace647bab259b943c994a1b4742bc2"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/productivity/wait-what",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/productivity/wait-what",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/wait-what/SKILL.md",
+          "sha256": "e3f44e3ccbc0e7b62f20ba70b295fc9c9f4aa3f96c77168faee1c71bacbf4215"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/wait-what/agents/openai.yaml",
+          "sha256": "b41faadf741d51e4ea184148b2d1854d93f947aaf754c7844f70a00f04194999"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "matt-pocock-skills",
+      "source_path": "repos/matt-pocock-skills/skills/productivity/writing-for-agents",
+      "dest_path": "docs/resources/skills/matt-pocock-skills/skills/productivity/writing-for-agents",
+      "source_commit": "c55ee46073ed923f86ce59a5eb3b6d895095d1b7",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2026 Matt Pocock",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/writing-for-agents/SKILL-MECHANICS.md",
+          "sha256": "c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/writing-for-agents/SKILL.md",
+          "sha256": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a"
+        },
+        {
+          "path": "docs/resources/skills/matt-pocock-skills/skills/productivity/writing-for-agents/agents/openai.yaml",
+          "sha256": "eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "security-audit-skill",
+      "source_path": "repos/security-audit-skill/skills/security-audit",
+      "dest_path": "docs/resources/skills/security-audit-skill/skills/security-audit",
+      "source_commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2025-2026 Cloudflare, Inc.",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/AI-AND-LLM.md",
+          "sha256": "7335a95c43554eadefcf03ece639291bb0e038c398a179299e3887ffe06bd2ef"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/ATTACK-CLASSES.md",
+          "sha256": "3ee4f00c6e8c9dcf6dd02dd5ac2a4ceb322e2085f3e9fbe79cf0c6330bc7ef83"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/CLIENT-SIDE.md",
+          "sha256": "613f6b98f86083e045525c5b60154ffdab122bac35f1e05eb17488e6e453370c"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/CLOUD-AND-DEPLOYMENT.md",
+          "sha256": "3c80f3088be22345e07b057c056d6ed99fe2b0304f794398964f7ccd5a496ca3"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md",
+          "sha256": "307dcb3e24d292715c4a041190e7bb135646a37eb6187619ae01d000a634a4ad"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+          "sha256": "58eae8ee0ca6a46611c501ec5a3ab47fdff88dd7db0d8d74789bbf8bb19d8cb2"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/HUNTING.md",
+          "sha256": "71c121decea1322c47c718f6e110f1a892980bb4266bd7ac55ef043a213ade09"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/MEMORY-SAFETY-AND-BINARY.md",
+          "sha256": "7c8b0dccfb35315cca2455509674d49632b2fe37e1f3aac16c1a496a7e9924a7"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/PROTOCOLS-RPC-AND-MESSAGING.md",
+          "sha256": "8b73816fa5b3697c9c40977f0c836b40f01d6e81929ff2720fe83ce089e9a619"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/RECONNAISSANCE.md",
+          "sha256": "02ca887aca84de8ae137f1891bd2f0a54f28d3fa6da92a27f54734382b3381a2"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+          "sha256": "4326fab5c92a0b4c420a70196254040105cd794026562130b59bf1a6db3e4baa"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/SKILL.md",
+          "sha256": "5e3e96a1e438d8f35fef0a1e38f02d4f00e2bdf910401b7dfe00e6779c6dac85"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/SUPPLY-CHAIN-AND-RELEASE.md",
+          "sha256": "f372e919940e335468ba1ae09f99026c3986a345f7fe26f8068f132e199f52a5"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/VALIDATION-AND-REPORTING.md",
+          "sha256": "b892470cb89bb31f33403e050d4bdfbe2cdaef940ade1496fa65e32b2e129449"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/WEB-PROTOCOL-AND-AUTH.md",
+          "sha256": "4f3066dffa23c5635859187be9b96c32f2aff29a688186b91ff0c63e47d62b5c"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/report-schema.json",
+          "sha256": "6575c9de4a62255699ea052ebf9a49ebfb373a32891bcd89af6f55cc84b35519"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/validate-coverage-ledger.cjs",
+          "sha256": "2eb280bd2e33c002916f86db9b29f9edfedb6454e5db973c766290465b868ac8"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/validate-coverage-ledger.test.cjs",
+          "sha256": "cfb9df26b03469a4279a70e7664a2a5434dd6f8c2c204e91f9b0aeb9dd71e648"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/validate-findings.cjs",
+          "sha256": "e85f232e36bfac0f866f244da50376692d6b45c690beadcb00608b0e6c8b5283"
+        },
+        {
+          "path": "docs/resources/skills/security-audit-skill/skills/security-audit/validate-findings.test.cjs",
+          "sha256": "b92001117a92c4161d43777a0ba2fa182a8a4d97f2304cc8c0cee5331497b73b"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "spec-kit",
+      "source_path": "repos/spec-kit/.github/skills/add-community-extension",
+      "dest_path": "docs/resources/skills/spec-kit/.github/skills/add-community-extension",
+      "source_commit": "6244a2ebc404b0645cccc626ef777be8fc1f544b",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright GitHub, Inc.",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/spec-kit/.github/skills/add-community-extension/SKILL.md",
+          "sha256": "3061dc39dfd4b3488be5f5d5a02938bfbfd15c80b2eafc8b9737e394ece1a3f6"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "spec-kit",
+      "source_path": "repos/spec-kit/.github/skills/code-review",
+      "dest_path": "docs/resources/skills/spec-kit/.github/skills/code-review",
+      "source_commit": "6244a2ebc404b0645cccc626ef777be8fc1f544b",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright GitHub, Inc.",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/spec-kit/.github/skills/code-review/SKILL.md",
+          "sha256": "29e05574a2c09029cf62b6ed7f0fafff8e1090b1db861e656924184692bae9ea"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "spec-kit",
+      "source_path": "repos/spec-kit/templates/commands",
+      "dest_path": "docs/resources/skills/spec-kit/templates/commands",
+      "source_commit": "6244a2ebc404b0645cccc626ef777be8fc1f544b",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright GitHub, Inc.",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/spec-kit/templates/commands/analyze.md",
+          "sha256": "ffe0640ebe778795737937f2d4ec6f0149d7d55b72692e25369a668f985d1dfe"
+        },
+        {
+          "path": "docs/resources/skills/spec-kit/templates/commands/checklist.md",
+          "sha256": "1192784f378fb977b408b72ca1bfb8fc55e129519f3f44bc5d0a7e152c480654"
+        },
+        {
+          "path": "docs/resources/skills/spec-kit/templates/commands/clarify.md",
+          "sha256": "5260d798c5671deb9ac7e59d6ffdb69b30c26fb28878d3cc25e30fb71cacc734"
+        },
+        {
+          "path": "docs/resources/skills/spec-kit/templates/commands/constitution.md",
+          "sha256": "a915ba6ae5fdbd499c143204eab3888b95a0ff0656e2c16b40282375acb5902c"
+        },
+        {
+          "path": "docs/resources/skills/spec-kit/templates/commands/converge.md",
+          "sha256": "4fb017b2869ad02d58aafe272a90077187ce4231f08effee6f340b0f3a07fc16"
+        },
+        {
+          "path": "docs/resources/skills/spec-kit/templates/commands/implement.md",
+          "sha256": "feab334232940cfd4ecbcdae41cf63ccb7d581a60380230837385f296f7b49bd"
+        },
+        {
+          "path": "docs/resources/skills/spec-kit/templates/commands/plan.md",
+          "sha256": "206a0386d20b3eed4c087a4d9de247a3e7b2b59348bf3c801fc74f63ca2726a5"
+        },
+        {
+          "path": "docs/resources/skills/spec-kit/templates/commands/specify.md",
+          "sha256": "7d5a88e6afa504f1d16503df6bf8664f30e3df812b83f9a456a2eaccaeb638ee"
+        },
+        {
+          "path": "docs/resources/skills/spec-kit/templates/commands/tasks.md",
+          "sha256": "2f9176c6e7c23d2a83d2bd018ffa1e67aee977389a57f2a3fe35fe987b425944"
+        },
+        {
+          "path": "docs/resources/skills/spec-kit/templates/commands/taskstoissues.md",
+          "sha256": "a4298d09f8737bb41abbad481589ecfa277cb222d042c7f244194a3b51828900"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "spec-kit",
+      "source_path": "repos/spec-kit/extensions/assess/commands",
+      "dest_path": "docs/resources/skills/spec-kit/extensions/assess/commands",
+      "source_commit": "6244a2ebc404b0645cccc626ef777be8fc1f544b",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright GitHub, Inc.",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/spec-kit/extensions/assess/commands/speckit.assess.decide.md",
+          "sha256": "3e427c50c90646bcd9ca590f889633ba7d16cb4880ffe9c6ca1df59c461638d4"
+        },
+        {
+          "path": "docs/resources/skills/spec-kit/extensions/assess/commands/speckit.assess.define.md",
+          "sha256": "cd75d8a4839efb189f1209bbb0d33a52ff0977742d1de8d6f8daf3e8bb4b043b"
+        },
+        {
+          "path": "docs/resources/skills/spec-kit/extensions/assess/commands/speckit.assess.intake.md",
+          "sha256": "e3d76bef113c041f28232f6d3ba37403d409e4a04671d0838fae74c6dedfe759"
+        },
+        {
+          "path": "docs/resources/skills/spec-kit/extensions/assess/commands/speckit.assess.research.md",
+          "sha256": "200dd254abfdb7cc93bed47a6fac9ca9ae0f01bb3f247fe3d73c3fd581245bdd"
+        },
+        {
+          "path": "docs/resources/skills/spec-kit/extensions/assess/commands/speckit.assess.shape.md",
+          "sha256": "6c2fd8c1687ac5b1e02891bcaf5c83f5ac408bd391b6dd7cfe09ad82272179ab"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "spec-kit",
+      "source_path": "repos/spec-kit/extensions/bug/commands",
+      "dest_path": "docs/resources/skills/spec-kit/extensions/bug/commands",
+      "source_commit": "6244a2ebc404b0645cccc626ef777be8fc1f544b",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright GitHub, Inc.",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/spec-kit/extensions/bug/commands/speckit.bug.assess.md",
+          "sha256": "6786963d1f89d129e63ac60e570ad28702d59813455fc95284d2facc1eb6b52f"
+        },
+        {
+          "path": "docs/resources/skills/spec-kit/extensions/bug/commands/speckit.bug.fix.md",
+          "sha256": "df8b28b3687617fa883998d060e5402a2baabd34023bef3d1fbcde9e014c5bf6"
+        },
+        {
+          "path": "docs/resources/skills/spec-kit/extensions/bug/commands/speckit.bug.test.md",
+          "sha256": "ac2ab5542b0a9b098af75baad0b23b49e3763b8893eda8497bf234fb5a0df2ff"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "superpowers",
+      "source_path": "repos/superpowers/skills/brainstorming",
+      "dest_path": "docs/resources/skills/superpowers/skills/brainstorming",
+      "source_commit": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2025 Jesse Vincent",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/superpowers/skills/brainstorming/SKILL.md",
+          "sha256": "74edf03ea6d24ef53db48677b93558d14a979bdf052ca3f57ecdca0c66791608"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/brainstorming/scripts/frame-template.html",
+          "sha256": "6a8a4e58bd6a44b904e2e3c57de774481d909204597e1498de53f1b2fecc4c4e"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/brainstorming/scripts/helper.js",
+          "sha256": "43c6d69954a46ec34a2a262bcc62a9a7e83e839c739f199cb72646d397c686e3"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/brainstorming/scripts/server.cjs",
+          "sha256": "2d2961ea8d11f56c5f4c3a1a68d22709efa5d7601a2246d8c880774e7e9e8412"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/brainstorming/scripts/start-server.sh",
+          "sha256": "a4e5ae84275bcaacd2f84345afeabe59cf7b00ba080e123da7cc1fb226f12847"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/brainstorming/scripts/stop-server.sh",
+          "sha256": "0b5ccbbd57f62d3ed88993f7940b5ee0e5c0fc9b21c550c623da4f6292e47daf"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/brainstorming/spec-document-reviewer-prompt.md",
+          "sha256": "95a0a195de9d984be2fffa95bab16fc8c563bc296a9cfc5e9c29cb3ece0d7457"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/brainstorming/visual-companion.md",
+          "sha256": "77eb44a4ec3408bb3dafb872288ecd94beb8cf21da4f2bafa54fd08255d7808b"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "superpowers",
+      "source_path": "repos/superpowers/skills/dispatching-parallel-agents",
+      "dest_path": "docs/resources/skills/superpowers/skills/dispatching-parallel-agents",
+      "source_commit": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2025 Jesse Vincent",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/superpowers/skills/dispatching-parallel-agents/SKILL.md",
+          "sha256": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "superpowers",
+      "source_path": "repos/superpowers/skills/executing-plans",
+      "dest_path": "docs/resources/skills/superpowers/skills/executing-plans",
+      "source_commit": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2025 Jesse Vincent",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/superpowers/skills/executing-plans/SKILL.md",
+          "sha256": "c4c3d8b628c51114cd165fb8246fe02744cd8be180032328391252e653028d9b"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "superpowers",
+      "source_path": "repos/superpowers/skills/finishing-a-development-branch",
+      "dest_path": "docs/resources/skills/superpowers/skills/finishing-a-development-branch",
+      "source_commit": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2025 Jesse Vincent",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/superpowers/skills/finishing-a-development-branch/SKILL.md",
+          "sha256": "8db5a922b242dd4e1bf824cb91c13b3e8d8e8a86d6ceaf7f0774eb9cce909d65"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "superpowers",
+      "source_path": "repos/superpowers/skills/receiving-code-review",
+      "dest_path": "docs/resources/skills/superpowers/skills/receiving-code-review",
+      "source_commit": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2025 Jesse Vincent",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/superpowers/skills/receiving-code-review/SKILL.md",
+          "sha256": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "superpowers",
+      "source_path": "repos/superpowers/skills/requesting-code-review",
+      "dest_path": "docs/resources/skills/superpowers/skills/requesting-code-review",
+      "source_commit": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2025 Jesse Vincent",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/superpowers/skills/requesting-code-review/SKILL.md",
+          "sha256": "d71cc01ba56d2325cf8af5f7c11837819b63ecd57de0bfdb812f7f3ff7751df8"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/requesting-code-review/code-reviewer.md",
+          "sha256": "5eca5fcfd48a50e0a526ce5ffd64bf625d6b81bb46d11795274dae451fe6ffd4"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "superpowers",
+      "source_path": "repos/superpowers/skills/subagent-driven-development",
+      "dest_path": "docs/resources/skills/superpowers/skills/subagent-driven-development",
+      "source_commit": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2025 Jesse Vincent",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/superpowers/skills/subagent-driven-development/SKILL.md",
+          "sha256": "8dd1b8e698edec3700c6d89517dbe96febd3bacd3f6ea21c1a3569c62ea104b5"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/subagent-driven-development/implementer-prompt.md",
+          "sha256": "81dd9d5a3fb0b09b96b5829f03b9796842f3199ef7591d1ba1c2db2a515f64d0"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/subagent-driven-development/re-review-prompt.md",
+          "sha256": "db0d5849478bc79cbde97b9b2cf0e58b50be8b8ed18464b0252c2bf27b6440a6"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/subagent-driven-development/scripts/review-package",
+          "sha256": "fac3d4bd7f94369e8037b9ead2a8a502dca6ab333902b560b9455dbb3c450ebe"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/subagent-driven-development/scripts/sdd-workspace",
+          "sha256": "95a09d9d3983ad1aafd093ca72b4587946dea885c6e302caa02a779a2f911c31"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/subagent-driven-development/scripts/task-brief",
+          "sha256": "d6954ef7841c7da3d77373e6ff5118b3f2f2e998606fd95d33e6527851bce044"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/subagent-driven-development/task-reviewer-prompt.md",
+          "sha256": "eea23e33ec570c3041f40e9569fa711d61b8029f9eecf908345138aa1c6e61ab"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "superpowers",
+      "source_path": "repos/superpowers/skills/systematic-debugging",
+      "dest_path": "docs/resources/skills/superpowers/skills/systematic-debugging",
+      "source_commit": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2025 Jesse Vincent",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/superpowers/skills/systematic-debugging/CREATION-LOG.md",
+          "sha256": "c24733a5b1821bd6bed1fc950261f0b9f4e90097e0bbb96459d8179713730789"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/systematic-debugging/SKILL.md",
+          "sha256": "808fc5717aa88ad65efff312b11c186294d3e6ee301afb584e2f86599b137787"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/systematic-debugging/condition-based-waiting-example.ts",
+          "sha256": "40ae5ebe497fdf310200e43fe986552546d0a22837c0d39e855db1cfd33eb88e"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/systematic-debugging/condition-based-waiting.md",
+          "sha256": "e89fec8400d6cd50f43407cec9fab50976ba4d55d0ec2eb51c0bd68036b54c26"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/systematic-debugging/defense-in-depth.md",
+          "sha256": "1e175fb86fc357e58c6aebf5441e481e1b7868b4380c0456b63a17eefbd18ba7"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/systematic-debugging/find-polluter.sh",
+          "sha256": "dd7b8f13c4cc2a24b33ff87b18da9248f3e1c80a085c3316224f69ff0fa5c43c"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/systematic-debugging/root-cause-tracing.md",
+          "sha256": "6b0622269e098ca1399e123e553fd385f0b6412d88ef0e9c4f5a8ea9cf1cec7b"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/systematic-debugging/test-academic.md",
+          "sha256": "fe2ba480d78ac0d686dc025f41c2a32a43d642bf533f91b0c6053a04d35d6486"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/systematic-debugging/test-pressure-1.md",
+          "sha256": "0b6a915db0054577819834c79be9eb614e97bddba10d73768e1fbe91cfed048a"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/systematic-debugging/test-pressure-2.md",
+          "sha256": "b2030aeffba07050e8ad573ddf87486457c4a016a786bb326235bebd856f2016"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/systematic-debugging/test-pressure-3.md",
+          "sha256": "96b50a52e2c7989c9cf20fb752c47c1e9a3a70dc362f8f7989f8f5b64dac7708"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "superpowers",
+      "source_path": "repos/superpowers/skills/test-driven-development",
+      "dest_path": "docs/resources/skills/superpowers/skills/test-driven-development",
+      "source_commit": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2025 Jesse Vincent",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/superpowers/skills/test-driven-development/SKILL.md",
+          "sha256": "bf1b8216e523851a411e91d429a7c1c2a173e79d88957bc78e348218d50edd54"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/test-driven-development/writing-good-tests.md",
+          "sha256": "51471c853306ff92ca8bb41dcaea05f31c0e46b03651f8f3c99754b7172f4ae1"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "superpowers",
+      "source_path": "repos/superpowers/skills/using-git-worktrees",
+      "dest_path": "docs/resources/skills/superpowers/skills/using-git-worktrees",
+      "source_commit": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2025 Jesse Vincent",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/superpowers/skills/using-git-worktrees/SKILL.md",
+          "sha256": "8cfb86f121269e8f7f12361e6795c4f6738828340e28964c9229d365666c9edd"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "superpowers",
+      "source_path": "repos/superpowers/skills/using-superpowers",
+      "dest_path": "docs/resources/skills/superpowers/skills/using-superpowers",
+      "source_commit": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2025 Jesse Vincent",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/superpowers/skills/using-superpowers/SKILL.md",
+          "sha256": "30f2ab78e20ddc27ee7158ae8d4a2abe161c360981c7cc3548070913142d3dc3"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/using-superpowers/references/antigravity-tools.md",
+          "sha256": "4880f6de3da4e32f9659ebe7a72b9e0ebfff04e028c2ed96173f86d0387a04c0"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/using-superpowers/references/codex-tools.md",
+          "sha256": "1a38ad9b188c393052f58d95657a1c35ea6aafc8b5a27f198f3922912f70bbe7"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/using-superpowers/references/gemini-tools.md",
+          "sha256": "62b9157bcb0ee3c6784e3d0da0798ddfa5872f9e0c34bea48f3079dabea71965"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/using-superpowers/references/hermes-tools.md",
+          "sha256": "e2185c976a3c87503910e05e2aea58cc89bc8e569bb624b93df9958ac47a9190"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/using-superpowers/references/pi-tools.md",
+          "sha256": "703dbc83d23ecab9c6f388460c38abc482e9dee2fe6772a8c7a255152ad3a4d5"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "superpowers",
+      "source_path": "repos/superpowers/skills/verification-before-completion",
+      "dest_path": "docs/resources/skills/superpowers/skills/verification-before-completion",
+      "source_commit": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2025 Jesse Vincent",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/superpowers/skills/verification-before-completion/SKILL.md",
+          "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "superpowers",
+      "source_path": "repos/superpowers/skills/writing-plans",
+      "dest_path": "docs/resources/skills/superpowers/skills/writing-plans",
+      "source_commit": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2025 Jesse Vincent",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/superpowers/skills/writing-plans/SKILL.md",
+          "sha256": "48508f44bbfd7d24b029fbf3a314f3cd14c9615599059366e922f47b8dc08cf2"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/writing-plans/plan-document-reviewer-prompt.md",
+          "sha256": "aa728b96aad603c8be28875a4305637f6c984aa81ffcadcb13e743202fa2a0c7"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "superpowers",
+      "source_path": "repos/superpowers/skills/writing-skills",
+      "dest_path": "docs/resources/skills/superpowers/skills/writing-skills",
+      "source_commit": "b36e0829c6d0140e93cfef2ca599b1b07d4a7797",
+      "source_dirty": false,
+      "licence": "MIT",
+      "copyright": "Copyright (c) 2025 Jesse Vincent",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/superpowers/skills/writing-skills/SKILL.md",
+          "sha256": "d34db5c8aed6a4e0440132bd0613aace70a693ec7819d5637ad77481d8e10d1b"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/writing-skills/anthropic-best-practices.md",
+          "sha256": "217629b356c09c9bd11017c9788e8fc654ca1b32c92d4a51cd490e16dd65e59a"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/writing-skills/examples/CLAUDE_MD_TESTING.md",
+          "sha256": "0b379a3415e185d3c434b3ad283d8aa132f3022c2a4f210f168865b5986bcef0"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/writing-skills/graphviz-conventions.dot",
+          "sha256": "e2890a593c91370e384b42f2f67b1a6232c9e69dddea7891a0c1c46d7b20b694"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/writing-skills/persuasion-principles.md",
+          "sha256": "a51bc9bf75189ea73a27b3fb504a2fdfdb966fb1f7f1cdf03203230a216ccc03"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/writing-skills/render-graphs.js",
+          "sha256": "c7f412cc629461c4d10287e668731874c0497707023e3e3f74a5355eb2cee196"
+        },
+        {
+          "path": "docs/resources/skills/superpowers/skills/writing-skills/testing-skills-with-subagents.md",
+          "sha256": "c711346852c911b24a84aa161e0cff06a4cd7f4e2fa9e9c0a266cead5afcbade"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "ai-vault",
+      "source_path": "repos/ai-vault/skills/creating-presentation-decks",
+      "dest_path": "docs/resources/skills/ai-vault/skills/creating-presentation-decks",
+      "source_commit": "95122b2eea86f6b17bb17942dfeaa0cc5b630499",
+      "source_dirty": false,
+      "licence": "none (owner's internal repository)",
+      "copyright": "",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/ai-vault/skills/creating-presentation-decks/DECK-CONTRACT.md",
+          "sha256": "8c64e0b59d606f4fbc9b83b98c699f0332bf5aed6c5c04cf2224e840717ce5ad"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/creating-presentation-decks/SCENARIOS.md",
+          "sha256": "c5f776fb29c48b987ffebe6e71784d4b6e248e5f0792dcbe5f7be86adcdf989c"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/creating-presentation-decks/SKILL.md",
+          "sha256": "13aa1ac3f3413a5a6b4393ffa00f969451c92a0f380556573d1507fe91e02af7"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/creating-presentation-decks/scripts/validate_reportlab_deck.py",
+          "sha256": "f76834fd4ab70756642423b854615e02d14b54b2c76f6de199ec7d6f05577ddf"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/creating-presentation-decks/templates/presentation_template.py",
+          "sha256": "2f374dabe168b72da95cea016882ca6f43224e04605b4f2a3dbce82dd762c884"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/creating-presentation-decks/templates/template_config.json",
+          "sha256": "33e395d0d98584e9d574586c22ef223fda701e808391176f9638db4280f787b2"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/creating-presentation-decks/tests/test_presentation_template.py",
+          "sha256": "ff8775acde75aa14cf24d4d2413fc0559b9dd1d0652d8f21b869c753cfa9c893"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/creating-presentation-decks/tests/test_validate_reportlab_deck.py",
+          "sha256": "36cf5e1de8aa7f10e07286217b7af528634dbfa7d48c0fb592728935bcdd39f4"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "ai-vault",
+      "source_path": "repos/ai-vault/skills/developer-protocol",
+      "dest_path": "docs/resources/skills/ai-vault/skills/developer-protocol",
+      "source_commit": "95122b2eea86f6b17bb17942dfeaa0cc5b630499",
+      "source_dirty": false,
+      "licence": "none (owner's internal repository)",
+      "copyright": "",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/ai-vault/skills/developer-protocol/SKILL.md",
+          "sha256": "f4ee1ee00a9f229afe333aac2420d9dd702f7e864ce25abb8ee745a55fd9ca8e"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "ai-vault",
+      "source_path": "repos/ai-vault/skills/devops-daily-protocol",
+      "dest_path": "docs/resources/skills/ai-vault/skills/devops-daily-protocol",
+      "source_commit": "95122b2eea86f6b17bb17942dfeaa0cc5b630499",
+      "source_dirty": true,
+      "licence": "none (owner's internal repository)",
+      "copyright": "",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/ai-vault/skills/devops-daily-protocol/SKILL.md",
+          "sha256": "661dc98d7e6c5cc75618b4cba269a6e91d874efb6b0dd3f1de2ffddb8b59290b"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/devops-daily-protocol/references/service-operators.md",
+          "sha256": "7abf37618b75cab5def04e2c9f4b7b3fd2901f0538c0a2af618809f914e0fc9f"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "ai-vault",
+      "source_path": "repos/ai-vault/skills/jenkins-pipeline-architect",
+      "dest_path": "docs/resources/skills/ai-vault/skills/jenkins-pipeline-architect",
+      "source_commit": "95122b2eea86f6b17bb17942dfeaa0cc5b630499",
+      "source_dirty": false,
+      "licence": "none (owner's internal repository)",
+      "copyright": "",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/ai-vault/skills/jenkins-pipeline-architect/SKILL.md",
+          "sha256": "78e1cf6bbeac5ec03a367aaabd78c40f12e7c80a3baf13fa154f63a6377f4734"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/jenkins-pipeline-architect/references/pipeline-patterns.md",
+          "sha256": "94828dfc9ff99201d4ad01f1cb5d10d8f73501b04da88359f1377531e8c03271"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/jenkins-pipeline-architect/scripts/syntax_check.groovy",
+          "sha256": "b983dcb5f165e6cf040a509833da7e05bb60b1f08ae38eb8dd34826303039462"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/jenkins-pipeline-architect/scripts/syntax_check.sh",
+          "sha256": "358007e692381cfc6d72981a2acf69b770b8caa030b0bb97c3636aabbb7bb0a7"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "ai-vault",
+      "source_path": "repos/ai-vault/skills/jira-worklog-processor",
+      "dest_path": "docs/resources/skills/ai-vault/skills/jira-worklog-processor",
+      "source_commit": "95122b2eea86f6b17bb17942dfeaa0cc5b630499",
+      "source_dirty": true,
+      "licence": "none (owner's internal repository)",
+      "copyright": "",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/ai-vault/skills/jira-worklog-processor/SKILL.md",
+          "sha256": "edd270875f96fe54a17bc751fe6c0ea7c861e8118feb75d24d43a9fbf20c3b18"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/jira-worklog-processor/examples.md",
+          "sha256": "817dfcdb790086b1874aa9a6c8bb3105fce095417bc937b78534fa2a71516f48"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/jira-worklog-processor/ticket-pickup.prompt",
+          "sha256": "49dcc802b204c76844b842be9f525d0af162d629fb4d1711ad411b3f84338365"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/jira-worklog-processor/worklog-reference.md",
+          "sha256": "0dc9042a2fbe0d07313893b82e190980f242755f4b4b330bde6c10c4e3fe5f03"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/jira-worklog-processor/worklog.template",
+          "sha256": "957c504b4b955ef11bbd625ae7da5e30f36c386dc62e2f8f3feaf901bf490672"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "ai-vault",
+      "source_path": "repos/ai-vault/skills/pr-review-comments",
+      "dest_path": "docs/resources/skills/ai-vault/skills/pr-review-comments",
+      "source_commit": "95122b2eea86f6b17bb17942dfeaa0cc5b630499",
+      "source_dirty": false,
+      "licence": "none (owner's internal repository)",
+      "copyright": "",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/ai-vault/skills/pr-review-comments/SKILL.md",
+          "sha256": "7c548d9cc9577c8602715344f75760b8feecbb9147a65ea56f467277f618a4fa"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/pr-review-comments/references/review-submission.md",
+          "sha256": "46f338d6f88b02938278389aab9022bb48f63438c6b6819cfcfd645596b8f0ba"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "ai-vault",
+      "source_path": "repos/ai-vault/skills/system-diagram-architect",
+      "dest_path": "docs/resources/skills/ai-vault/skills/system-diagram-architect",
+      "source_commit": "95122b2eea86f6b17bb17942dfeaa0cc5b630499",
+      "source_dirty": false,
+      "licence": "none (owner's internal repository)",
+      "copyright": "",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/SKILL.md",
+          "sha256": "cffedb7e2bb87fda5204688ab3a7b9780f316639a440ad87483882c961a012ce"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/references/analysis-method.md",
+          "sha256": "1d000f60d0a5c382553503eb646e328d59ace155a047ef850c894f7cfe4196e1"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/references/canvas-composer/board-format.md",
+          "sha256": "4e4980e714aeba5fff6b328c37a3489ba42e96a314bc51bc6ee0a1ec90a13cbd"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/references/canvas-composer/create-update-protocol.md",
+          "sha256": "cd52b7ad25a26d99455c1ee345616fba4bfb87ef04821c0c695d7404eab7b26e"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/references/canvas-composer/search-read.md",
+          "sha256": "20a853374db34f7f40a959a2086f22cb3fcdd6e9be9385c53698baadab1e4d56"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/references/canvas-composer/widgets.md",
+          "sha256": "563817c56b616d19447ec2ed0f45191f36efc068a6a62f3e59888c1d6e39273f"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/references/diagram-spec.md",
+          "sha256": "8a8fe1827e66d562206a183c1f4fbc623da9d2beb9a3bcba3ff256ea365409da"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/references/mermaid-output.md",
+          "sha256": "3d8d1388e7afde2110d72b98eafe7a97b80bb6a8d8c5efabfa330ae53ddd2aa8"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/references/miro-output.md",
+          "sha256": "1ad68fd4298591a9d8f8b24181e39bd8cbcee435bb10458603bc7b349e5a7d49"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/scripts/build_diagram.py",
+          "sha256": "212e02d8c4c5da7b3c6d08234871e09fe56f21539d715aac7fad747da020a83b"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/scripts/sysdiagram/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/scripts/sysdiagram/cli.py",
+          "sha256": "ffdb3e6f3c9bd3999a3c1bc4f72fb21a4974b6dd411d145c2884a98987f20a7d"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/scripts/sysdiagram/ledger.py",
+          "sha256": "87f142a4186b4f55b2ebf91f9361d88c64be472c1d6b473972a68f9ab95e0079"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/scripts/sysdiagram/markup.py",
+          "sha256": "37f57a4688fbcbfa1b56c3c63c8b0ba0f736a9d88149b65892b7526efba759e4"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/scripts/sysdiagram/mermaid_render.py",
+          "sha256": "ab6ce307f13f4d0ee9dfc9e368de8fea0a7a985e8dd99ef0d6541e95021da665"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/scripts/sysdiagram/miro_detail.py",
+          "sha256": "ad6caaa67ceb24872ee9d326b9f51771dbfd2830714a7690ce900636157413a3"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/scripts/sysdiagram/miro_overview.py",
+          "sha256": "d5ff0d12163b61fc6fcb8e262b637d1ff9f9c514679a6b19de0d12a21b9ccb6e"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/scripts/sysdiagram/miro_publish.py",
+          "sha256": "e5c76b157e20c16bad00972889552f5401dea508d2a68bf6c82bdaacb480093e"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/scripts/sysdiagram/miro_shapes.py",
+          "sha256": "a21b8eb3b93bfffd5dc4d3ac876ec95a06f5eeca8c4c2bdadbddea1fe4940fef"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/scripts/sysdiagram/model.py",
+          "sha256": "1cde1d7306891c86ba0b23c4685e00b49ce1c473d1d4ac133635c5319b90e50e"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/scripts/sysdiagram/palette.py",
+          "sha256": "6f74e5629c8dea213be71a5548f0c29c6b53be245cdbe02c01b6b01157525773"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/scripts/sysdiagram/spec_loader.py",
+          "sha256": "d50e7fe09f480d315c71a13db71c736e3cc2069bf0795b682cbf3a5f7c6705df"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/scripts/sysdiagram/text_fit.py",
+          "sha256": "fa41318a601d82d64290f2cbc23914eaa3f16db4d7d4785ae23c4e41ba4529e8"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/templates/example-spec.json",
+          "sha256": "3b1edef8f29ffe025ec279527c490660ae1113cc021e0ac80fde2695c2bb8f48"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/tests/test_cli.py",
+          "sha256": "4116daced8f113172ccd1d52ea4f74e918041c460391129d45c85e425ef56ae7"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/tests/test_mermaid.py",
+          "sha256": "d42101740e5f4ae3ca6ca1bd31c87885c3cf401a9296247ca23eda9766353977"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/tests/test_miro.py",
+          "sha256": "08b7b83dd312ff0cc9b591322b048efd1c7388bc625e04d37df5101c15ea46c0"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/system-diagram-architect/tests/test_spec.py",
+          "sha256": "b89307021af41ac29c81d28afaf52960ecec32deb2b3afa465b24ad28ca875f7"
+        }
+      ],
+      "modified": false
+    },
+    {
+      "repo": "ai-vault",
+      "source_path": "repos/ai-vault/skills/worklog-chat-memory",
+      "dest_path": "docs/resources/skills/ai-vault/skills/worklog-chat-memory",
+      "source_commit": "95122b2eea86f6b17bb17942dfeaa0cc5b630499",
+      "source_dirty": false,
+      "licence": "none (owner's internal repository)",
+      "copyright": "",
+      "excluded": [],
+      "files": [
+        {
+          "path": "docs/resources/skills/ai-vault/skills/worklog-chat-memory/SKILL.md",
+          "sha256": "d2c4b457f10ee7ad526cae44eea275b90707fafb0c0f090b52f24f064828be90"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/worklog-chat-memory/references/journal-writer-contract.json",
+          "sha256": "b8af910625efd89367f1e3cecd3e2ef3790ed9891fa97866f25e36354d6fe5b0"
+        },
+        {
+          "path": "docs/resources/skills/ai-vault/skills/worklog-chat-memory/scripts/record_turn.py",
+          "sha256": "d59c9ab5989b378dd97de0408b8e238e880c3f365ae48ce31a4c9c200ccd1cb0"
+        }
+      ],
+      "modified": false
+    }
+  ]
+}
