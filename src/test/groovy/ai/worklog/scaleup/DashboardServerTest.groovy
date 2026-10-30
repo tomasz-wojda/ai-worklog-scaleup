@@ -1,6 +1,7 @@
 package ai.worklog.scaleup
 
 import ai.worklog.scaleup.launch.Launchers
+import ai.worklog.scaleup.launch.Worktrees
 import ai.worklog.scaleup.lock.TicketLock
 import ai.worklog.scaleup.model.Json
 import ai.worklog.scaleup.server.DashboardMain
@@ -309,6 +310,71 @@ class DashboardServerTest extends GroovyTestCase {
             held.close()
         }
         assertTrue(launched.isEmpty())
+    }
+
+    void testAskWritesQuestionnaireAndMarksDecisionWaiting() {
+        Fixtures.writeState(workspace, 'KD-1', [decisions: [Fixtures.decision('D1', [proposed_answer: 'Use A'])]])
+        startServer { List<String> args ->
+            if (args[0..2] == ['state', 'set', 'KD-1'] && args[4] == 'decisions') {
+                File file = new File(workspace, '.ai-worklog/state/KD-1.json')
+                Map state = (Map) Json.read(file)
+                state.decisions = Json.parse(args[6])
+                Json.write(file, state)
+                return [rc: 0, out: 'Saved', err: '']
+            }
+            null
+        }
+        String page = http('GET', '/').body
+        assertTrue(page.contains('Prepare questionnaire'))
+        Map response = post('/decisions/KD-1/D1/ask', [person: 'Jane Doe'])
+        assertTrue(response.body, response.body.contains('waiting on Jane Doe'))
+        File file = new File(workspace, 'worklog/questionnaires/KD-1_D1.md')
+        assertTrue(file.isFile())
+        assertTrue(file.text.contains('# Questionnaire for Jane Doe: KD-1 D1'))
+        assertTrue(file.text.contains('Question: Question D1'))
+        assertTrue(file.text.contains('Proposed answer: Use A'))
+        assertEquals('Jane Doe', ((Map) Json.read(new File(workspace, '.ai-worklog/state/KD-1.json'))).decisions[0].waiting_on)
+        assertTrue(waitFor(3000) { http('GET', '/').body.contains('waiting on Jane Doe') })
+        assertTrue(post('/decisions/KD-1/D1/ask', [person: '  ']).body.contains('A person'))
+        assertTrue(post('/decisions/KD-1/D9/ask', [person: 'X']).body.contains('is not open'))
+    }
+
+    void testArchiveGoesThroughTheInboxAndMovesTheWorklog() {
+        Fixtures.writeState(workspace, 'KD-1', [lifecycle: 'queued'])
+        Fixtures.writeWorklog(workspace, 'KD-1', '[x] a', 'DONE')
+        startServer()
+        assertTrue(http('GET', '/').body.contains('Queue archive'))
+        Map request = post('/tickets/KD-1/archive-request')
+        assertTrue(request.body, request.body.contains('waiting in the approval inbox'))
+        assertTrue(new File(workspace, 'worklog/2026-10-30_KD-1.log').isFile())
+        assertTrue(post('/tickets/KD-1/archive-request').body.contains('already waiting'))
+        Map item = running.state.approvals.pending()[0]
+        assertEquals('local', item.system)
+        assertEquals('archive', item.operation)
+        Map approved = post('/approvals/approve', [ids: [item.id]])
+        assertTrue(approved.body, approved.body.contains('Approved 1 of 1'))
+        assertFalse(new File(workspace, 'worklog/2026-10-30_KD-1.log').exists())
+        assertTrue(new File(workspace, 'worklog/done/2026-10-30_KD-1.log').isFile())
+        assertNotNull(cliCalls.find { it.contains('lifecycle') && it.contains('"archived"') })
+        assertNotNull(cliCalls.find { it.contains('closeout.worklog_archived') })
+        assertEquals('done', running.state.approvals.get(item.id).status)
+        assertTrue(post('/tickets/KD-404/archive-request').body.contains('Unknown ticket'))
+        assertEquals(400, http('POST', '/approvals', ['Content-Type': 'application/json', 'X-Ai-Worklog': '1'],
+            '{"ticket_key":"KD-1","system":"local","operation":"archive","command":[]}').code)
+    }
+
+    void testWorktreeButtonUsesTheRepositoriesOfTheState() {
+        Fixtures.writeState(workspace, 'KD-1', [repositories: ['repo-a', 'repo-b']])
+        Fixtures.writeState(workspace, 'KD-2')
+        List<List<String>> gitCalls = []
+        Worktrees fake = new Worktrees(config, { List<String> command -> gitCalls << command; [rc: 0, out: ''] })
+        running = DashboardMain.start(config, { List<String> c -> [rc: 0, out: '{}', err: ''] }, null, false, fake)
+        port = running.server.app.port()
+        assertTrue(post('/tickets/KD-2/worktrees').body.contains('lists no repositories'))
+        assertTrue(post('/tickets/KD-404/worktrees').body.contains('Unknown ticket'))
+        Map response = post('/tickets/KD-1/worktrees')
+        assertTrue(response.body, response.body.contains('Repository not found: repos/repo-a'))
+        assertTrue(gitCalls.isEmpty())
     }
 
     void testPageNeverShowsCredentialLikeStateFields() {

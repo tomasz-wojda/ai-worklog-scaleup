@@ -7,6 +7,7 @@ import ai.worklog.scaleup.jira.CliRunner
 import ai.worklog.scaleup.jira.Intake
 import ai.worklog.scaleup.jira.TicketLists
 import ai.worklog.scaleup.launch.Launchers
+import ai.worklog.scaleup.launch.Worktrees
 import ai.worklog.scaleup.model.ApprovalStore
 import ai.worklog.scaleup.model.DashboardState
 import ai.worklog.scaleup.model.Json
@@ -45,7 +46,7 @@ class DashboardMain {
     }
 
     static Running start(Config config, Closure<Map> cliExecutor = null, Launchers launchers = null,
-                         boolean refreshLists = true) {
+                         boolean refreshLists = true, Worktrees worktrees = null) {
         CliRunner cli = new CliRunner(config, cliExecutor)
         TicketQueue queue = new TicketQueue(config.queueFile(), config.locksDir())
         TicketLists lists = new TicketLists(config, cli)
@@ -53,7 +54,7 @@ class DashboardMain {
         state.reloadAll()
         EventHub hub = new EventHub()
         Intake intake = new Intake(config, cli, queue)
-        Actions actions = new Actions(config, state, hub, cli, intake, launchers ?: new Launchers(config), queue)
+        Actions actions = new Actions(config, state, hub, cli, intake, launchers ?: new Launchers(config), queue, worktrees)
         DashboardServer server = new DashboardServer(config, state, hub, actions)
         server.start(config.port)
         MtimePoller poller = new MtimePoller(config,

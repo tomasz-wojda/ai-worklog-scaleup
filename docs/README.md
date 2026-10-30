@@ -30,7 +30,7 @@ All project text for ai-worklog-scaleup lives in this folder.
 | [specs/001-ticket-scaleup/contracts/lock-and-queue.md](specs/001-ticket-scaleup/contracts/lock-and-queue.md) | Per-ticket lock, shared queue, journal lock |
 | [specs/001-ticket-scaleup/contracts/ui.md](specs/001-ticket-scaleup/contracts/ui.md) | Palette, type, section order, calm updates, shortcuts |
 | [specs/001-ticket-scaleup/quickstart.md](specs/001-ticket-scaleup/quickstart.md) | Start, stop, launchd, validation scenarios V1–V13 |
-| [specs/001-ticket-scaleup/tasks.md](specs/001-ticket-scaleup/tasks.md) | 54 tasks in 9 phases; 46 done, 8 open (status on each line) |
+| [specs/001-ticket-scaleup/tasks.md](specs/001-ticket-scaleup/tasks.md) | 54 tasks in 9 phases; 50 done, 4 open (status on each line) |
 | [specs/001-ticket-scaleup/verification.md](specs/001-ticket-scaleup/verification.md) | Test results, real-workspace run, analysis findings, security review, what was not verified |
 
 ## Tooling and resources
@@ -48,9 +48,10 @@ All project text for ai-worklog-scaleup lives in this folder.
 | `build.gradle`, `settings.gradle` | Gradle project: Javalin 6.7.0, sqlite-jdbc, Groovy from `GROOVY_HOME`; `checkVendor` task |
 | `src/main/groovy/ai/worklog/scaleup/` | `server` (Javalin app, actions, main), `views`, `events` (SSE hub, file check), `model` (state reader, ranking, hygiene, approvals), `lock`, `queue`, `progress`, `ste`, `jira` (CLI runner, tier lists, intake), `launch` (Claude and Cursor launchers) |
 | `src/main/resources/public/` | `app.css`, `keys.js`, and `vendor/` (Bulma, htmx, htmx SSE extension, Bootstrap Icons with `SHA256SUMS`) |
-| `src/test/groovy/ai/worklog/scaleup/` | 64 tests |
+| `src/test/groovy/ai/worklog/scaleup/` | 72 tests |
 | `tools/launchd/com.ai-worklog.dashboard.plist` | `launchd` agent for 24/7 use |
 | `tools/check_skill_resources.py` | Copy and verify the skill resources |
+| `bin/ste-check` | Print the STE percentage and the "Remaining 20%" line of a text as JSON |
 
 Build and start: see `specs/001-ticket-scaleup/quickstart.md`.
 
@@ -67,7 +68,7 @@ Run spec-kit scripts with the spec-kit venv on `PATH`, because template composit
 
 ## Summary (STE)
 
-This index lists every document of the project. Governance and the writing standard come first. Research, the specification and the tools follow. The memory proposal and the state schema are in other repositories.
+This index lists every document of the project. Start with the constitution and the STE standard. Research, the specification and the tools follow. The memory proposal and the state schema are in other repositories.
 
 **Remaining 20% (not STE100):** file, path and tool names; the words "governance", "preset", "manifest" and "venv"; the tables.
 

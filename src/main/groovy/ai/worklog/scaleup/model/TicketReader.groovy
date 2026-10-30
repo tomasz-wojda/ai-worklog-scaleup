@@ -67,6 +67,7 @@ class TicketReader {
             blockers: blockers,
             jira: state.jira instanceof Map ? state.jira : [:],
             sessions: state.sessions instanceof List ? state.sessions : [],
+            repositories: state.repositories instanceof List ? state.repositories : [],
             lock: state.lock,
             ste: ste,
             status_line: statusLine,

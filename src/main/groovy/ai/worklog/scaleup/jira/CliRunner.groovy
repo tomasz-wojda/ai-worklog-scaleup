@@ -17,7 +17,7 @@ class CliRunner {
         if (executor) {
             return executor.call(command)
         }
-        ProcessBuilder builder = new ProcessBuilder(command)
+        ProcessBuilder builder = new ProcessBuilder(command.collect { it.toString() })
         builder.directory(config.workspace)
         builder.environment().put('AI_WORKLOG_DASHBOARD_NOTIFY', '0')
         Process process = builder.start()

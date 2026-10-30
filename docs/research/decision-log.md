@@ -36,10 +36,11 @@ All decisions are dated 2026-10-30 and made by the project owner in the INNOVATE
 | D-30 | Section-level SSE swaps (`decisions`, `lanes`, ...) instead of one event per row | Per-row events and a `decisions-order` event | Simpler and still under 1 s; the ranking has no random part, so the order is stable | Decided |
 | D-31 | Security checks: Host header must be `127.0.0.1:<port>` or `localhost:<port>` (421 otherwise); POST needs a same-origin `Origin` or the `X-Ai-Worklog` header from loopback; approvals run only `service ... --apply` commands | CSP only | Protects against DNS rebinding and cross-site POST from the browser | Decided |
 | D-32 | `ai-worklog dashboard` exists only in the Groovy runtime; the frozen Python tree is not changed | Add to Python | Matches the rule that `service` operators are Groovy only | Decided |
+| D-33 | Archive goes through the inbox as a `local` approval item; "ask" writes a questionnaire file; worktrees are created on demand by a button; `bin/ste-check` prints STE JSON for `state set` | Automatic actions; storing STE data on every change | Every local change that touches git or worklog files stays behind an explicit click, and the dashboard never rewrites state files on its own | Decided |
 
 ## Summary (STE)
 
-This log lists 32 decisions about the server, the UI, parallel work, state, memory, documents and licences. The owner made most of them. Four are leads that the plan uses until the owner changes them. D-24 to D-32 record choices made while building.
+This log lists 33 decisions about the server, the UI, parallel work, state, memory, documents and licences. The owner made most of them. Four are leads that the plan uses until the owner changes them. D-24 to D-33 record choices from the build.
 
 **Remaining 20% (not STE100):** product, command, colour and file names; the words "orchestrator", "backlog", "vendored", "preset" and "governance"; the table.
 

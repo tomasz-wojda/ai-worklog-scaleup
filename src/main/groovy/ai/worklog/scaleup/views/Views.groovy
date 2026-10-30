@@ -115,6 +115,7 @@ ${d.proposed_answer ? "<p class=\"proposed\">${icon('lightbulb')}&nbsp;Proposed:
     <div class="control"><button class="button is-small is-link" type="submit" data-primary>${blocker ? 'Resolve' : 'Answer'}</button></div>
   </div>
 </form>
+${blocker ? '' : "<form class=\"ask-form\" hx-post=\"/decisions/${tag}/${id}/ask\" hx-target=\"#notice\" hx-swap=\"innerHTML\"><div class=\"field has-addons\"><div class=\"control is-expanded\"><input class=\"input is-small\" type=\"text\" name=\"person\" placeholder=\"Ask another person (name)\" required autocomplete=\"off\"></div><div class=\"control\"><button class=\"button is-small is-light\" type=\"submit\">${icon('envelope')}&nbsp;Prepare questionnaire</button></div></div></form>"}
 </article>"""
         }
         html << '</div>'
@@ -164,7 +165,7 @@ ${d.proposed_answer ? "<p class=\"proposed\">${icon('lightbulb')}&nbsp;Proposed:
         """<article class="box lane" data-item data-ticket="${key}">
 <div class="level is-mobile mb-2">
   <div class="level-left"><span class="tag is-link">${key}</span>&nbsp;<span class="tag is-light">${esc(t.phase)}</span>&nbsp;<span class="tag ${lifecycle == 'waiting_decision' ? 'is-warning' : 'is-light'}">${lifecycle.replace('_', ' ')}</span>&nbsp;${lock}</div>
-  <div class="level-right"><button class="button is-small is-link js-continue" hx-post="/tickets/${key}/continue" hx-target="#notice" hx-swap="innerHTML" data-primary>${icon('play')}&nbsp;Continue</button></div>
+  <div class="level-right"><button class="button is-small is-light" hx-post="/tickets/${key}/worktrees" hx-target="#notice" hx-swap="innerHTML" title="Create one git worktree per repository listed in the state file">${icon('folder-plus')}&nbsp;Worktrees</button>&nbsp;<button class="button is-small is-link js-continue" hx-post="/tickets/${key}/continue" hx-target="#notice" hx-swap="innerHTML" data-primary>${icon('play')}&nbsp;Continue</button></div>
 </div>
 <p class="lane-title">${esc(clip(t.summary, 120))}</p>
 <div class="progress-row"${capped}><progress class="progress is-link is-small" value="${progress.percent}" max="100">${progress.percent}%</progress><span class="percent">${progress.percent}%</span></div>
@@ -207,9 +208,11 @@ ${error}
         if (!items) {
             return '<p class="empty">Nothing to clean up.</p>'
         }
-        StringBuilder html = new StringBuilder('<table class="table is-fullwidth"><thead><tr><th>Ticket</th><th>Kind</th><th>Detail</th></tr></thead><tbody>')
+        StringBuilder html = new StringBuilder('<table class="table is-fullwidth"><thead><tr><th>Ticket</th><th>Kind</th><th>Detail</th><th></th></tr></thead><tbody>')
         items.each { Map i ->
-            html << "<tr data-item><td><span class=\"tag is-link\">${esc(i.ticket)}</span></td><td>${esc((i.kind as String).replace('_', ' '))}</td><td>${esc(i.message)}</td></tr>"
+            String action = i.kind == 'done_not_archived' ?
+                "<button class=\"button is-small is-light\" hx-post=\"/tickets/${esc(i.ticket)}/archive-request\" hx-target=\"#notice\" hx-swap=\"innerHTML\" data-primary>${icon('archive')}&nbsp;Queue archive</button>" : ''
+            html << "<tr data-item><td><span class=\"tag is-link\">${esc(i.ticket)}</span></td><td>${esc((i.kind as String).replace('_', ' '))}</td><td>${esc(i.message)}</td><td>${action}</td></tr>"
         }
         html << '</tbody></table>'
         html.toString()

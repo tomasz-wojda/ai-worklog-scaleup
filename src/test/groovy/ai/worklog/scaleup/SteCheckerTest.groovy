@@ -50,4 +50,17 @@ class SteCheckerTest extends GroovyTestCase {
         Map result = SteChecker.check('Start the server. The file is deleted by the engineer. Stop the server.')
         assertEquals(67, result.ste_percent)
     }
+
+    void testIrregularPassiveIsFlagged() {
+        assertEquals(1, SteChecker.check('The tickets are shown by the server.').passive)
+        assertEquals(0, SteChecker.check('The server shows the tickets.').passive)
+    }
+
+    void testSteMainRendersTheJsonForStateSet() {
+        Map parsed = (Map) new groovy.json.JsonSlurper().parseText(
+            ai.worklog.scaleup.ste.SteMain.render('Start the server. The file is deleted by the engineer.\n'))
+        assertEquals(50, parsed.ste_percent)
+        assertEquals('Start the server. The file is deleted by the engineer.', parsed.text)
+        assertTrue(parsed.remaining.startsWith('Remaining 20% (not STE100):'))
+    }
 }

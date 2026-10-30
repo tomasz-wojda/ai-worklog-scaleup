@@ -14,7 +14,7 @@ description: "Task list for 001-ticket-scaleup"
 
 ## Build status (2026-10-30)
 
-Done: 46 of 54 tasks. Open or partial: T003, T018, T019, T027, T033, T034, T040, T047 (reasons on each line). The critical path to a usable dashboard was: T001, T002, T004–T006 (project, Javalin, vendored UI), T007–T011 (framework: state v2, Jira boards and backlog, `dashboard` command, write notice), T012–T017 (lock, queue, model, server, events, views), then US1 (intake), US2 (decisions), US3 (lanes), US4 (progress), US5 (approvals). Results: `verification.md`.
+Done: 50 of 54 tasks. Open: T003, T018, T019, T034 (reasons on each line). The critical path to a usable dashboard was: T001, T002, T004–T006 (project, Javalin, vendored UI), T007–T011 (framework: state v2, Jira boards and backlog, `dashboard` command, write notice), T012–T017 (lock, queue, model, server, events, views), then US1 (intake), US2 (decisions), US3 (lanes), US4 (progress), US5 (approvals). Results: `verification.md`.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -85,7 +85,7 @@ Done: 46 of 54 tasks. Open or partial: T003, T018, T019, T027, T033, T034, T040,
 
 - [x] T025 [P] [US2] `src/main/groovy/ai/worklog/scaleup/model/DecisionRanking.groovy` (stopped tasks × priority × age) with `DecisionRankingTest.groovy`
 - [x] T026 [US2] `POST /decisions/{key}/{id}/answer`: write through framework `state decision resolve`, enqueue the ticket, push `decision-*` and `counts`
-- [ ] T027 [US2] `POST /decisions/{key}/{id}/ask`: write a questionnaire file next to the ticket worklog in the format of the `to-questionnaire` skill (`docs/resources/skills/matt-pocock-skills/skills/productivity/to-questionnaire/`); set `waiting_on` _Open: the "ask" action and questionnaire file are not built._
+- [x] T027 [US2] `POST /decisions/{key}/{id}/ask`: write a questionnaire file next to the ticket worklog in the format of the `to-questionnaire` skill (`docs/resources/skills/matt-pocock-skills/skills/productivity/to-questionnaire/`); set `waiting_on` _Done as: "Prepare questionnaire" writes `worklog/questionnaires/<KEY>_<id>.md` and sets `waiting_on` on the decision through `state set --path decisions`._
 - [x] T028 [P] [US2] Median open-decision age in the header; daily record in `.ai-worklog/metrics/decision-age.jsonl` _Median age is shown in the header; the daily record file `.ai-worklog/metrics/decision-age.jsonl` is not written yet._
 - [x] T029 [US2] Decision cards and `decisions-order` event (at most once per minute) _Done as: ranked cards; the `decisions-order` event was dropped because the ranking is already stable._
 
@@ -102,7 +102,7 @@ Done: 46 of 54 tasks. Open or partial: T003, T018, T019, T027, T033, T034, T040,
 - [x] T030 [P] [US3] `src/main/groovy/ai/worklog/scaleup/launch/ClaudeLauncher.groovy`: `claude --bg --resume <id>`; new session `claude --bg -n <KEY>` with the ticket resume when no ID exists; record in `sessions[]`
 - [x] T031 [P] [US3] `launch/CursorLauncher.groovy`: versioned `cursor-agent` path from config key `cursor_agent_path`; `-p --resume <id> --workspace <worktree> --trust`; fallback per T003 result _Done as: `cursor-agent -p --resume <id> --workspace --trust`; the binary is found under `~/.local/share/cursor-agent/versions/*`. Resume of an IDE chat ID is not verified (T003)._
 - [x] T032 [US3] `launch/WorkerPool.groovy`: claim from the queue, hold the lock, start the launcher, release on exit; `dashboard.max_workers` (default 10) _Done as: the "Start next from queue" button; there is no automatic worker loop._
-- [ ] T033 [P] [US3] `launch/Worktrees.groovy`: `git worktree add ~/.ai-worklog/worktrees/<KEY>/<repo>` per ticket and repository; reuse when present _Open: worktrees per ticket and repository are not created by the dashboard yet._
+- [x] T033 [P] [US3] `launch/Worktrees.groovy`: `git worktree add ~/.ai-worklog/worktrees/<KEY>/<repo>` per ticket and repository; reuse when present _Done as: the "Worktrees" button on a lane runs `git worktree add -b ticket/<KEY>` under `~/.ai-worklog/worktrees/<KEY>/<repo>` for each repository in the state file (never automatic). The launchers do not start sessions inside the worktrees yet._
 - [ ] T034 [US3] [repos/ai-vault] Claude and Cursor session hooks that take the ticket lock at session start and release it at stop (own PLAN/EXECUTE) _Open: session lock hooks; they must be reconciled with the `.rules` ban on Claude hooks for capture (analysis finding G1)._
 - [x] T035 [US3] Lane fragments and `POST /tickets/{key}/continue`
 - [x] T036 [US3] Tests: two claims on one ticket (409 "Wait."), killed holder releases the lock (`LaneConcurrencyTest.groovy`)
@@ -120,7 +120,7 @@ Done: 46 of 54 tasks. Open or partial: T003, T018, T019, T027, T033, T034, T040,
 - [x] T037 [P] [US4] `src/main/groovy/ai/worklog/scaleup/progress/ProgressCalculator.groovy` per `data-model.md`; tests include 52% for 3 of 6 in PLAN and the 99% cap
 - [x] T038 [P] [US4] `progress/WorklogSections.groovy`: parse `[ ]`, `[~]`, `[x]` per phase section of PROPOSED ACTIONS
 - [x] T039 [P] [US4] `src/main/groovy/ai/worklog/scaleup/ste/SteChecker.groovy` with metrics from `docs/standards/ste100-summaries.md`; word list `src/main/resources/ste/approved-words.txt`; CLI `tools/ste-check` wrapper _Done as: heuristic checker (sentence length, passive, -ing words, long words, technical names); no approved-word list. Measured on the doc summaries: 75% to 100%._
-- [ ] T040 [US4] Store `summary_ste` (text, STE %, remaining line) through `ai-worklog state set`; agents write the text, the checker fills the numbers _Open: the dashboard computes the STE summary live; it does not store `summary_ste` yet._
+- [x] T040 [US4] Store `summary_ste` (text, STE %, remaining line) through `ai-worklog state set`; agents write the text, the checker fills the numbers _Done as: the dashboard computes the STE summary live, and `bin/ste-check "<text>"` prints the JSON for `state set --path summary_ste`; nothing is stored automatically._
 - [x] T041 [US4] Lane card three-line layout from `contracts/ui.md`
 
 ---
@@ -143,7 +143,7 @@ Done: 46 of 54 tasks. Open or partial: T003, T018, T019, T027, T033, T034, T040,
 **Independent Test**: quickstart V9.
 
 - [x] T046 [P] [US6] `model/HygieneScanner.groovy`: stale (no update in 14 days), done in Jira but not archived, invalid state (validator errors, unknown `schema_version`)
-- [ ] T047 [US6] Hygiene fragments; archive actions create approval items _Partly done: hygiene list works; the archive action through the approval inbox is not built._
+- [x] T047 [US6] Hygiene fragments; archive actions create approval items _Done as: "Queue archive" creates a `local` approval item; approving it moves the worklog to `worklog/done/` and sets `lifecycle` to archived and `closeout.worklog_archived` to true._
 
 ---
 
@@ -206,7 +206,7 @@ Task: "T033 Worktrees"
 
 ## Summary (STE)
 
-This list has 54 tasks in 9 phases. 46 are done. The open tasks are the Cursor resume test, the memory split, the ai-vault addendum, the questionnaire action, worktrees, session lock hooks, stored STE summaries and the archive action. Some of them change other repositories and need their own plan there.
+This list has 54 tasks in 9 phases. The build finished 50 of them. Four tasks remain: the Cursor resume test, the memory split, the ai-vault addendum and the session lock hooks. Three of them need a plan in another repository.
 
 **Remaining 20% (not STE100):** task IDs, file, class and command names; the words "checkpoint", "foundation", "lane", "queue", "worktree" and "inbox"; the lists of paths.
 

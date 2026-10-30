@@ -105,6 +105,11 @@ class DashboardServer {
             fragment(ctx, actions.answer(ctx.pathParam('key'), ctx.pathParam('id'),
                 ctx.formParam('answer') ?: '', ctx.formParam('accept') == '1'))
         }
+        app.post('/tickets/{key}/worktrees') { ctx -> fragment(ctx, actions.prepareWorktrees(ctx.pathParam('key'))) }
+        app.post('/tickets/{key}/archive-request') { ctx -> fragment(ctx, actions.requestArchive(ctx.pathParam('key'))) }
+        app.post('/decisions/{key}/{id}/ask') { ctx ->
+            fragment(ctx, actions.ask(ctx.pathParam('key'), ctx.pathParam('id'), ctx.formParam('person') ?: ''))
+        }
         app.post('/queue/next') { ctx -> fragment(ctx, actions.startNext()) }
         app.post('/approvals/approve') { ctx -> fragment(ctx, actions.approve(ctx.formParams('ids'))) }
         app.post('/approvals/reject') { ctx -> fragment(ctx, actions.reject(ctx.formParams('ids'))) }

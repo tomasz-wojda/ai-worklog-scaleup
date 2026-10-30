@@ -6,11 +6,12 @@ class SteChecker {
     static final int LONG_WORD = 14
 
     private static final java.util.regex.Pattern CODE = ~/`[^`]*`/
-    private static final java.util.regex.Pattern PASSIVE = ~/(?i)\b(?:is|are|was|were|be|been|being)\s+\w+(?:ed|en)\b/
+    private static final java.util.regex.Pattern PASSIVE = ~/(?i)\b(?:is|are|was|were|be|been|being)\s+(?:\w+(?:ed|en)|shown|written|made|kept|sent|found|given|taken|seen|known|built|held|done|run|set|put|read)\b/
     private static final java.util.regex.Pattern ING = ~/(?i)\b[a-z]{3,}ing\b/
     private static final java.util.regex.Pattern TECHNICAL = ~/\b(?:[a-z]+[A-Z][A-Za-z]*|[A-Za-z0-9][\w-]*(?:[\/_.][\w-]+)+|[A-Z]{2,}[-\w]*)\b/
     private static final Set<String> ING_ALLOWED = ['during', 'string', 'thing', 'nothing', 'something',
-        'anything', 'everything', 'morning', 'evening', 'ceiling', 'spring', 'king', 'ring'] as Set
+        'anything', 'everything', 'morning', 'evening', 'ceiling', 'spring', 'king', 'ring', 'sibling',
+        'bring', 'string', 'wing'] as Set
     private static final java.util.regex.Pattern IMPERATIVE_START = ~/(?i)^(?:use|do|make|start|stop|show|find|get|give|keep|put|read|write|set|move|open|close|add|remove|check|send|change|tell|run|create|delete|click|select|press)\b/
 
     static List<String> sentences(String text) {

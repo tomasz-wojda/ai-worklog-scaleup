@@ -40,23 +40,23 @@ Every summary ends with one line in this format:
 
 The line names the real categories in that summary. It does not use a fixed text.
 
-## Checker (planned)
+## Checker
 
-Spec `docs/specs/001-ticket-scaleup/` contains a task for a local checker. The checker measures:
+The local checker (`bin/ste-check "<text>"`, class `ai.worklog.scaleup.ste.SteChecker`) measures:
 
 | Metric | Method |
 |---|---|
 | Sentence length | Words per sentence; count over R1 and R2 limits |
 | Passive voice | Pattern match of "be" forms followed by a past participle |
 | -ing forms | Words that end in "-ing" outside code spans and names |
-| Unapproved words | Words not in the local approved list and not in a technical-name list |
+| Long words | Words of 14 letters or more (reported as unapproved words) |
 | STE percentage | Sentences with no rule violation ÷ all sentences, as a percentage |
 
 The checker reports the STE percentage and the list for the remaining-20% line. The dashboard shows both values for each ticket summary.
 
 ## Summary (STE)
 
-This standard sets the writing rules for all summaries in this project. Each summary uses short, active sentences with simple words. Each summary ends with a line that names the parts that do not follow the rules. A local checker will measure the STE percentage later.
+This standard sets the rules for all summaries in this project. Each summary uses short, active sentences with simple words. Each summary ends with a line that names the parts that do not follow the rules. A local checker measures the STE percentage.
 
 **Remaining 20% (not STE100):** rule names and limits in tables; the words "checker", "pattern", "participle" and "dashboard"; the table cells.
 

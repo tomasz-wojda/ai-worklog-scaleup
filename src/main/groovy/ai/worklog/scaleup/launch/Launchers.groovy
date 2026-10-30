@@ -59,7 +59,7 @@ class Launchers {
         File logDir = new File(config.workspace, '.ai-worklog/logs')
         logDir.mkdirs()
         File log = new File(logDir, "${logName}.log")
-        ProcessBuilder builder = new ProcessBuilder(command)
+        ProcessBuilder builder = new ProcessBuilder(command.collect { it.toString() })
         builder.directory(directory)
         builder.redirectErrorStream(true)
         if (!waitForExit) {

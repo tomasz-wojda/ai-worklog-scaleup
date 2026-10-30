@@ -31,6 +31,24 @@ class ApprovalStore {
         item
     }
 
+    Map createLocal(String ticketKey, String operation, String preview) {
+        if (operation != 'archive') {
+            throw new IllegalArgumentException("Unknown local operation: ${operation}")
+        }
+        String stamp = java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'")
+            .withZone(java.time.ZoneOffset.UTC).format(Instant.now())
+        byte[] random = new byte[4]
+        new SecureRandom().nextBytes(random)
+        String id = "${stamp}-${random.encodeHex()}"
+        Map item = [
+            id: id, ticket_key: ticketKey, system: 'local', operation: operation,
+            preview: preview, command: [], created_at: Instant.now().toString(),
+            status: 'pending', result: '', decided_at: ''
+        ]
+        Json.write(new File(dir, "${id}.json"), item)
+        item
+    }
+
     Map get(String id) {
         if (!ID.matcher(id).matches()) {
             return null

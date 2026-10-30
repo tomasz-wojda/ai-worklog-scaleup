@@ -5,6 +5,7 @@ import ai.worklog.scaleup.events.EventHub
 import ai.worklog.scaleup.jira.CliRunner
 import ai.worklog.scaleup.jira.Intake
 import ai.worklog.scaleup.launch.Launchers
+import ai.worklog.scaleup.launch.Worktrees
 import ai.worklog.scaleup.lock.LockBusyException
 import ai.worklog.scaleup.lock.TicketLock
 import ai.worklog.scaleup.model.DashboardState
@@ -26,6 +27,7 @@ class Actions {
     final Intake intake
     final Launchers launchers
     final TicketQueue queue
+    final Worktrees worktrees
     private final ExecutorService executor = Executors.newFixedThreadPool(4) { Runnable r ->
         Thread thread = new Thread(r, 'dashboard-action')
         thread.daemon = true
@@ -33,7 +35,7 @@ class Actions {
     }
 
     Actions(Config config, DashboardState state, EventHub hub, CliRunner cli, Intake intake,
-            Launchers launchers, TicketQueue queue) {
+            Launchers launchers, TicketQueue queue, Worktrees worktrees = null) {
         this.config = config
         this.state = state
         this.hub = hub
@@ -41,6 +43,7 @@ class Actions {
         this.intake = intake
         this.launchers = launchers
         this.queue = queue
+        this.worktrees = worktrees ?: new Worktrees(config)
     }
 
     void broadcastAll() {
@@ -112,6 +115,91 @@ class Actions {
         queue.enqueue(key)
         ticketChanged(key)
         Views.notice(true, "${key}: ${id} resolved")
+    }
+
+    String ask(String key, String id, String person) {
+        String who = (person ?: '').trim()
+        if (!who || who.length() > 80) {
+            return Views.notice(false, 'A person (up to 80 characters) is required')
+        }
+        if (!ID.matcher(id).matches() || !state.tickets.containsKey(key)) {
+            return Views.notice(false, 'Unknown ticket or decision')
+        }
+        File stateFile = new File(config.stateDir(), "${key}.json")
+        Object raw = Json.read(stateFile, [:])
+        List<Map> decisions = ((raw instanceof Map && raw.decisions instanceof List) ? raw.decisions : []) as List<Map>
+        Map decision = decisions.find { it.id == id && it.status == 'open' }
+        if (decision == null) {
+            return Views.notice(false, "Decision ${id} is not open")
+        }
+        File dir = new File(config.worklogDir(), 'questionnaires')
+        dir.mkdirs()
+        File file = new File(dir, "${key}_${id}.md")
+        file.setText(questionnaire(key, (state.tickets[key].summary ?: '').toString(), decision, who), 'UTF-8')
+        decision.waiting_on = who
+        Map result = cli.run(['state', 'set', key, '--path', 'decisions', '--value', JsonOutput.toJson(decisions), '--apply'], 60)
+        if ((result.rc as int) != 0) {
+            return Views.notice(false, "Questionnaire written, but the state was not saved: ${((result.out ?: result.err ?: '') as String).readLines().find { it.trim() } ?: 'command failed'}")
+        }
+        ticketChanged(key)
+        Views.notice(true, "${key}: ${id} is waiting on ${who}; questionnaire: worklog/questionnaires/${file.name}")
+    }
+
+    static String questionnaire(String key, String summary, Map decision, String person) {
+        List<String> lines = ["# Questionnaire for ${person}: ${key} ${decision.id}", '',
+                              "Ticket: ${key} - ${summary}", '', "Question: ${decision.description}"]
+        if (decision.proposed_answer) {
+            lines += ['', "Proposed answer: ${decision.proposed_answer}"]
+        }
+        lines += ['', 'Please reply with one line:', '- [ ] Accept the proposed answer', '- [ ] Other (write it here):', '']
+        lines.join('\n')
+    }
+
+    String requestArchive(String key) {
+        Map ticket = state.tickets[key]
+        if (ticket == null) {
+            return Views.notice(false, "Unknown ticket ${key}")
+        }
+        File worklog = state.reader.findWorklog(key)
+        if (worklog == null) {
+            return Views.notice(false, "${key} has no worklog to archive")
+        }
+        if (state.approvals.pending().any { it.ticket_key == key && it.system == 'local' && it.operation == 'archive' }) {
+            return Views.notice(false, "Archive of ${key} is already waiting in the inbox")
+        }
+        state.approvals.createLocal(key, 'archive', "Move worklog/${worklog.name} to worklog/done/ and mark ${key} archived")
+        broadcastAll()
+        Views.notice(true, "Archive of ${key} is waiting in the approval inbox")
+    }
+
+    Map archive(String key) {
+        File worklog = state.reader.findWorklog(key)
+        if (worklog == null) {
+            return [ok: false, message: "No worklog for ${key}"]
+        }
+        File target = new File(config.doneDir(), worklog.name)
+        if (target.exists()) {
+            return [ok: false, message: "worklog/done/${worklog.name} already exists"]
+        }
+        config.doneDir().mkdirs()
+        java.nio.file.Files.move(worklog.toPath(), target.toPath())
+        cli.run(['state', 'set', key, '--path', 'lifecycle', '--value', JsonOutput.toJson('archived'), '--apply'], 60)
+        cli.run(['state', 'set', key, '--path', 'closeout.worklog_archived', '--value', 'true', '--apply'], 60)
+        [ok: true, message: "worklog/${worklog.name} moved to worklog/done/"]
+    }
+
+    String prepareWorktrees(String key) {
+        Map ticket = state.tickets[key]
+        if (ticket == null) {
+            return Views.notice(false, "Unknown ticket ${key}")
+        }
+        List<String> repositories = (ticket.repositories ?: []) as List<String>
+        if (!repositories) {
+            return Views.notice(false, "${key} lists no repositories in its state file")
+        }
+        List<Map> results = worktrees.ensureAll(key, repositories)
+        boolean ok = results.every { it.ok }
+        Views.notice(ok, "${key}: " + results.collect { "${it.repo}: ${it.message}" }.join('; '))
     }
 
     String startNext() {
@@ -214,6 +302,12 @@ class Actions {
             Map item = state.approvals.get(id)
             if (item == null || item.status != 'pending') {
                 problems << "${id}: not pending"
+                return
+            }
+            if (item.system == 'local') {
+                Map local = item.operation == 'archive' ? archive(item.ticket_key.toString()) : [ok: false, message: 'Unknown local operation']
+                state.approvals.decide(id, local.ok ? 'done' : 'failed', local.message.toString())
+                local.ok ? done++ : problems << "${id}: ${local.message}"
                 return
             }
             List<String> command = (item.command ?: []) as List<String>
