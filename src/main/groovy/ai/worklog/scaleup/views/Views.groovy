@@ -26,8 +26,9 @@ class Views {
 
     static String page(Map snapshot) {
         """<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
+<meta name="color-scheme" content="light">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false,"allowScriptTags":false,"selfRequestsOnly":true}'>

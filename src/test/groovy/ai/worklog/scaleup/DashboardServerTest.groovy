@@ -91,6 +91,41 @@ class DashboardServerTest extends GroovyTestCase {
         ['h-decisions', 'h-approvals', 'h-lanes', 'h-tier1', 'h-tier2', 'h-hygiene'].each { assertTrue(it, page.body.contains(it)) }
     }
 
+    void testPageForcesTheLightThemeAndCssKeepsTextLargeAndDark() {
+        startServer()
+        String page = http('GET', '/').body
+        assertTrue(page.contains('<html lang="en" data-theme="light">'))
+        assertTrue(page.contains('<meta name="color-scheme" content="light">'))
+        String css = http('GET', '/app.css').body
+        assertTrue(css.contains('color-scheme: light'))
+        assertTrue(css.find(/html \{ font-size: (1[7-9]|[2-9]\d)px;/) != null)
+        assertFalse(css.contains('prefers-color-scheme: dark'))
+        assertTrue(css.contains('.button, .button.is-small, .input, .input.is-small { font-size: 1rem; }'))
+        assertTrue(css.contains('.tag, .tag:not(body) { font-size: .9rem;'))
+    }
+
+    void testContrastOfTheMainColourPairsMeetsWcagAa() {
+        Closure<Double> luminance = { String hex ->
+            List<Double> channels = (0..2).collect { int i ->
+                double c = Integer.parseInt(hex.substring(1 + 2 * i, 3 + 2 * i), 16) / 255d
+                c <= 0.03928d ? c / 12.92d : Math.pow((c + 0.055d) / 1.055d, 2.4d)
+            }
+            0.2126d * channels[0] + 0.7152d * channels[1] + 0.0722d * channels[2]
+        }
+        Closure<Double> contrast = { String a, String b ->
+            double l1 = luminance(a)
+            double l2 = luminance(b)
+            (Math.max(l1, l2) + 0.05d) / (Math.min(l1, l2) + 0.05d)
+        }
+        [['#1f2328', '#ffffff'], ['#1f2328', '#eef1f4'], ['#3d4650', '#ffffff'], ['#3d4650', '#eef1f4'],
+         ['#ffffff', '#0b4fb3'], ['#0b3f8f', '#dbe9fb'], ['#1f2328', '#e6e9ed'], ['#1f2328', '#dbeafe'],
+         ['#7a4600', '#fdebc8'], ['#1b5e20', '#dcf1de'], ['#8e1b1b', '#fde4e4'], ['#57606a', '#ffffff'],
+         ['#0b4fb3', '#ffffff']].each { List<String> pair ->
+            double ratio = contrast(pair[0], pair[1])
+            assertTrue("${pair} = ${ratio}", ratio >= 4.5d)
+        }
+    }
+
     void testStaticAssetsAreServedLocallyWithSecurityHeaders() {
         startServer()
         ['/vendor/htmx/htmx.min.js', '/vendor/htmx/sse.min.js', '/vendor/bulma/bulma.min.css',

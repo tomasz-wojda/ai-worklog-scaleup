@@ -12,7 +12,7 @@
   --wl-bad: #c62828;
 }
 
-html { font-size: 15px; }
+html { font-size: 17px; color-scheme: light; }
 
 body {
   background: var(--wl-page);
@@ -74,3 +74,61 @@ main.container { padding: 1rem; }
 @media (max-width: 40rem) {
   .lanes { grid-template-columns: 1fr; }
 }
+
+/* Readability: force the light theme and use larger, high-contrast text.
+   Bulma follows the system dark mode unless data-theme="light" is set, and its
+   .is-small classes shrink text to about 11px. */
+:root {
+  --bulma-body-background-color: var(--wl-page);
+  --bulma-text: var(--wl-text);
+  --bulma-text-strong: var(--wl-text);
+  --bulma-text-weak: var(--wl-muted);
+  --bulma-link-text: #0b4fb3;
+  --bulma-body-size: 1rem;
+}
+
+body, .box, .card, .table, .notification, .title, .subtitle, label, p, td, th, li { color: var(--wl-text); }
+.meta, .empty, .percent, code, .preview { color: #3d4650; }
+.meta { font-size: .95rem; }
+.empty { font-size: 1rem; }
+a { color: #0b4fb3; }
+
+.box, .card, .table { background: var(--wl-card); }
+.table th { color: #1f2328; font-weight: 700; background: #f6f8fa; }
+.table td, .table th { border-color: var(--wl-border); padding: .55em .75em; }
+.table.is-hoverable tbody tr:hover { background: var(--wl-hover); }
+
+.title.is-5 { font-size: 1.35rem; font-weight: 700; }
+.question { font-size: 1.1rem; }
+.lane-title { font-size: 1.1rem; }
+.summary, .next, .proposed { font-size: 1rem; }
+
+.tag, .tag:not(body) { font-size: .9rem; height: auto; min-height: 1.9em; padding: .15em .7em; font-weight: 600; }
+.tag.is-light { background: #e6e9ed; color: #1f2328; }
+.tag.is-link { background: #0b4fb3; color: #ffffff; }
+.tag.is-link.is-light { background: #dbe9fb; color: #0b3f8f; }
+.tag.is-success.is-light { background: #dcf1de; color: #1b5e20; }
+.tag.is-warning, .tag.is-warning.is-light { background: #fdebc8; color: #7a4600; }
+
+.button, .button.is-small, .input, .input.is-small { font-size: 1rem; }
+.button.is-small { height: 2.4em; padding: .35em .9em; font-weight: 600; }
+.input, .input.is-small { height: 2.5em; color: var(--wl-text); background: #ffffff; border-color: #8c959f; }
+.input::placeholder { color: #57606a; opacity: 1; }
+.button.is-link { background: #0b4fb3; color: #ffffff; border-color: transparent; }
+.button.is-link:hover { background: #093f8f; }
+.button.is-link.is-light { background: #dbe9fb; color: #0b3f8f; border-color: #b6d1f5; }
+.button.is-light { background: #eceff2; color: #1f2328; border-color: #c5ccd3; }
+.button.is-link.is-light:hover, .button.is-light:hover { background: #cfe0f8; color: #0b3f8f; }
+.button:focus-visible, .input:focus-visible, a:focus-visible { outline: 3px solid #0b4fb3; outline-offset: 2px; }
+
+.notification.is-link.is-light { background: #dbe9fb; color: #0b3f8f; border: 1px solid #b6d1f5; }
+.notification.is-danger.is-light { background: #fde4e4; color: #8e1b1b; border: 1px solid #f3b4b4; }
+.notification.is-warning.is-light { background: #fdebc8; color: #5c3600; border: 1px solid #f0c987; }
+
+.navbar, .navbar-item { color: var(--wl-text); }
+.app-bar { font-size: 1rem; }
+.progress { background: #d0d7de; }
+.progress.is-link::-webkit-progress-value { background: #0b4fb3; }
+.progress.is-link::-moz-progress-bar { background: #0b4fb3; }
+.progress-row .percent { font-size: 1rem; font-weight: 700; color: #1f2328; }
+.has-text-danger { color: #8e1b1b !important; }
