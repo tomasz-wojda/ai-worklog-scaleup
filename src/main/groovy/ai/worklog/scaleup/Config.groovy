@@ -25,6 +25,8 @@ class Config {
     File stateDir() { new File(workspace, '.ai-worklog/state') }
     File locksDir() { new File(workspace, '.ai-worklog/locks') }
     File approvalsDir() { new File(workspace, '.ai-worklog/approvals') }
+    File logsDir() { new File(workspace, '.ai-worklog/logs') }
+    File actionLogFile() { new File(logsDir(), 'dashboard-actions.jsonl') }
     File metricsDir() { new File(workspace, '.ai-worklog/metrics') }
     File worklogDir() { new File(workspace, 'worklog') }
     File doneDir() { new File(worklogDir(), 'done') }

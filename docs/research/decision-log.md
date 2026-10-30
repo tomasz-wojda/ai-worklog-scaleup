@@ -37,10 +37,11 @@ All decisions are dated 2026-10-30 and made by the project owner in the INNOVATE
 | D-31 | Security checks: Host header must be `127.0.0.1:<port>` or `localhost:<port>` (421 otherwise); POST needs a same-origin `Origin` or the `X-Ai-Worklog` header from loopback; approvals run only `service ... --apply` commands | CSP only | Protects against DNS rebinding and cross-site POST from the browser | Decided |
 | D-32 | `ai-worklog dashboard` exists only in the Groovy runtime; the frozen Python tree is not changed | Add to Python | Matches the rule that `service` operators are Groovy only | Decided |
 | D-33 | Archive goes through the inbox as a `local` approval item; "ask" writes a questionnaire file; worktrees are created on demand by a button; `bin/ste-check` prints STE JSON for `state set` | Automatic actions; storing STE data on every change | Every local change that touches git or worklog files stays behind an explicit click, and the dashboard never rewrites state files on its own | Decided |
+| D-34 | Every dashboard action is logged to `.ai-worklog/logs/dashboard-actions.jsonl`, shown in "Recent actions", and written to the worklog ACTION LOG; a blocker note is stored in the blocker (`resolution`, `resolved_at`); the blocker index is the position in the full list | Log nothing; keep notes only in the notice | The first real use showed that a resolved blocker left no trace and its note was lost; the old index counted only active blockers and could close the wrong one | Decided |
 
 ## Summary (STE)
 
-This log lists 33 decisions about the server, the UI, parallel work, state, memory, documents and licences. The owner made most of them. Four are leads that the plan uses until the owner changes them. D-24 to D-33 record choices from the build.
+This log lists 34 decisions about the server, the UI, parallel work, state, memory, documents and licences. The owner made most of them. Four are leads that the plan uses until the owner changes them. D-24 to D-34 record choices from the build.
 
 **Remaining 20% (not STE100):** product, command, colour and file names; the words "orchestrator", "backlog", "vendored", "preset" and "governance"; the table.
 

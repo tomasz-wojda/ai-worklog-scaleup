@@ -13,6 +13,7 @@ class DashboardState {
     final HygieneScanner hygiene
     final ConcurrentHashMap<String, Map> tickets = new ConcurrentHashMap<>()
     final long startedAt = System.currentTimeMillis()
+    ActionLog actionLog
 
     DashboardState(Config config, ApprovalStore approvals, TicketLists lists) {
         this.config = config
@@ -62,6 +63,7 @@ class DashboardState {
             tier1: lists.tier1,
             tier2: lists.tier2,
             hygiene: hygiene.scan(tickets),
+            activity: actionLog ? actionLog.latest() : [],
             counts: [
                 decisions: ranked.size(),
                 approvals: pending.size(),

@@ -18,6 +18,12 @@ Validation guide for the finished feature. Commands refer to [contracts/cli.md](
 
 Keys in the page: `j` and `k` move, `Enter` presses the main button, `c` continues the selected ticket, `a` approves the selected inbox items, `d` goes to the answer field, `/` searches.
 
+## Logs
+
+- `.ai-worklog/logs/dashboard-actions.jsonl` records every action, including failures. The page shows the latest 15 in "Recent actions".
+- The ticket worklog gets a line in its `ACTION LOG` section for every successful action.
+- `.ai-worklog/logs/dashboard.log` holds the process output and Java errors.
+
 ## Run 24/7 with launchd
 
 1. Copy `tools/launchd/com.ai-worklog.dashboard.plist` to `~/Library/LaunchAgents/` (it runs `ai-worklog --workspace /Users/twojda/workspace dashboard start --no-open` in the foreground, with `RunAtLoad` and `KeepAlive`; the log is `.ai-worklog/logs/dashboard.launchd.log`).

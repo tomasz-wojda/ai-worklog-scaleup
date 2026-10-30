@@ -48,7 +48,7 @@ All project text for ai-worklog-scaleup lives in this folder.
 | `build.gradle`, `settings.gradle` | Gradle project: Javalin 6.7.0, sqlite-jdbc, Groovy from `GROOVY_HOME`; `checkVendor` task |
 | `src/main/groovy/ai/worklog/scaleup/` | `server` (Javalin app, actions, main), `views`, `events` (SSE hub, file check), `model` (state reader, ranking, hygiene, approvals), `lock`, `queue`, `progress`, `ste`, `jira` (CLI runner, tier lists, intake), `launch` (Claude and Cursor launchers) |
 | `src/main/resources/public/` | `app.css`, `keys.js`, and `vendor/` (Bulma, htmx, htmx SSE extension, Bootstrap Icons with `SHA256SUMS`) |
-| `src/test/groovy/ai/worklog/scaleup/` | 72 tests |
+| `src/test/groovy/ai/worklog/scaleup/` | 80 tests |
 | `tools/launchd/com.ai-worklog.dashboard.plist` | `launchd` agent for 24/7 use |
 | `tools/check_skill_resources.py` | Copy and verify the skill resources |
 | `bin/ste-check` | Print the STE percentage and the "Remaining 20%" line of a text as JSON |

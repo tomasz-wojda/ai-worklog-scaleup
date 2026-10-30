@@ -6,7 +6,7 @@ Date: 2026-10-30. Environment: macOS, OpenJDK 27, Groovy 6.0.0-beta-3, Gradle 9.
 
 | Command | Result |
 |---|---|
-| `gradle clean test jar` in `repos/ai-worklog-scaleup` | 72 tests, 0 failures, 0 errors; `checkVendor` passed; jar and class path file written |
+| `gradle clean test jar` in `repos/ai-worklog-scaleup` | 80 tests, 0 failures, 0 errors; `checkVendor` passed; jar and class path file written |
 | `gradle -p groovy test` in `repos/ai-worklog-framework` | 489 tests, 0 failures, 0 errors |
 | `.venv/bin/python -m pytest -c python/pyproject.toml tests/ -q` in the framework | 335 passed, 190 skipped (the parity tests are skipped by design) |
 | `ai-worklog dashboard start --daemon --no-open --port 8765` (real workspace) | started; `status` exit 0; second `start` exit 1 ("already running"); `status --json` showed `healthy: true`, 16 tickets, 10 lanes; `stop` exit 0 |
@@ -29,6 +29,12 @@ Each scenario has an automated test (named in `quickstart.md`) and all pass. Mea
 | V11 speed | 1,000 requests with 10 lanes: p95 under 50 ms (test asserts it) |
 | V12 push | a state file change reaches the SSE stream in under 1 s (test asserts it; the file check runs every 250 ms) |
 | V5 lock | a killed holder process frees the lock (child JVM test) |
+
+## Fixes after the first real use (2026-10-30)
+
+- The page followed the system dark mode and used small text. Fixed: light theme forced, 17px base size, explicit colours (13 colour pairs tested for WCAG AA).
+- Resolving a blocker left no trace: the note was dropped, nothing reached the worklog, and no action log existed. Fixed: every action is logged (`dashboard-actions.jsonl`, "Recent actions"), successful actions add a line to the worklog ACTION LOG, and a blocker note is stored in the blocker.
+- The blocker index counted only active blockers, while the CLI counts all of them, so a resolved blocker in front could make the dashboard close the wrong one. Fixed and tested.
 
 ## Open tasks
 
@@ -60,7 +66,7 @@ Checked in code and tests: bind to `127.0.0.1` only; Host header check against D
 
 ## Summary (STE)
 
-All tests pass: 72 in the new project and 489 plus 335 in the framework. The dashboard ran on the real workspace with real data. The list below the table names what was not checked. The most important gap is that nobody looked at the page in a browser yet.
+All tests pass: 80 in the new project and 489 plus 335 in the framework. The dashboard ran on the real workspace with real data. The list below the table names what was not checked. The most important gap is that nobody looked at the page in a browser yet.
 
 **Remaining 20% (not STE100):** command, test, file and header names; the words "SSE", "CSP", "stub", "launchd" and "heuristic"; the tables.
 

@@ -43,8 +43,9 @@ class TicketReader {
             .findAll { it instanceof Map && it.status == 'open' }
             .collect { Map d -> decisionView(key, d, state) }
         List<Map> blockers = ((state.blockers instanceof List ? state.blockers : []) as List<Map>)
-            .findAll { it instanceof Map && it.status == 'active' }
-            .withIndex().collect { Map b, int i -> blockerView(key, b, i, state) }
+            .withIndex()
+            .findAll { Object b, int i -> b instanceof Map && b.status == 'active' }
+            .collect { Map b, int i -> blockerView(key, b, i, state) }
 
         String lifecycle = lifecycleOf(state, statusLine, archived, decisions, blockers)
         String phase = phaseOf(state, lifecycle)

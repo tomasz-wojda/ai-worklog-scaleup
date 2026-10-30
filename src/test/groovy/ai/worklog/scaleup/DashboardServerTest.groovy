@@ -241,6 +241,62 @@ class DashboardServerTest extends GroovyTestCase {
         assertEquals(['state', 'blocker', 'resolve', 'KD-1', '--index', '0', '--apply'], cliCalls.last())
     }
 
+    void testBlockerNoteIsStoredLoggedAndWrittenToTheWorklogAndTheRawIndexIsUsed() {
+        Fixtures.writeState(workspace, 'KD-1', [blockers: [
+            [description: 'Old blocker', status: 'resolved', owner: 'X'],
+            [description: 'PR 732 not merged', status: 'active', owner: 'Dev', since: '2026-10-30T10:00:00Z']
+        ]])
+        Fixtures.writeWorklog(workspace, 'KD-1', '[ ] a')
+        startServer { List<String> args ->
+            if (args[0..2] == ['state', 'blocker', 'resolve']) {
+                File file = new File(workspace, '.ai-worklog/state/KD-1.json')
+                Map state = (Map) Json.read(file)
+                state.blockers[args[args.indexOf('--index') + 1] as int].status = 'resolved'
+                Json.write(file, state)
+                return [rc: 0, out: 'Saved', err: '']
+            }
+            if (args[0..2] == ['state', 'set', 'KD-1'] && args[4] == 'blockers') {
+                File file = new File(workspace, '.ai-worklog/state/KD-1.json')
+                Map state = (Map) Json.read(file)
+                state.blockers = Json.parse(args[6])
+                Json.write(file, state)
+                return [rc: 0, out: 'Saved', err: '']
+            }
+            null
+        }
+        assertTrue(http('GET', '/').body.contains('PR 732 not merged'))
+        Map response = post('/decisions/KD-1/B1/answer', [answer: 'we will check the merged scripts on Monday'])
+        assertTrue(response.body, response.body.contains('KD-1: B1 resolved'))
+        List<String> resolve = cliCalls.find { it[0..2] == ['state', 'blocker', 'resolve'] }
+        assertEquals('1', resolve[resolve.indexOf('--index') + 1])
+        Map saved = (Map) Json.read(new File(workspace, '.ai-worklog/state/KD-1.json'))
+        assertEquals('resolved', saved.blockers[1].status)
+        assertEquals('we will check the merged scripts on Monday', saved.blockers[1].resolution)
+        assertNotNull(saved.blockers[1].resolved_at)
+        assertNull(saved.blockers[0].resolution)
+        String worklog = new File(workspace, 'worklog/2026-10-30_KD-1.log').text
+        assertTrue(worklog, worklog.contains('Dashboard: blocker B1 resolved on KD-1: PR 732 not merged Note: we will check the merged scripts on Monday'))
+        assertTrue(worklog.contains('  ACTION LOG'))
+        List<String> auditLines = config.actionLogFile().readLines()
+        Map audit = (Map) new groovy.json.JsonSlurper().parseText(auditLines.last())
+        assertEquals('answer', audit.action)
+        assertEquals('KD-1', audit.ticket)
+        assertEquals('B1', audit.id)
+        assertTrue(audit.ok)
+        String page = http('GET', '/').body
+        assertTrue(page.contains('Recent actions'))
+        assertTrue(page.contains('KD-1 B1'))
+    }
+
+    void testFailedActionsAreLoggedToo() {
+        Fixtures.writeState(workspace, 'KD-1', [decisions: [Fixtures.decision('D1')]])
+        startServer { List<String> args -> [rc: 1, out: 'Decision not found: D1', err: ''] }
+        post('/decisions/KD-1/D1/answer', [answer: 'yes'])
+        Map audit = (Map) new groovy.json.JsonSlurper().parseText(config.actionLogFile().readLines().last())
+        assertFalse(audit.ok)
+        assertTrue(audit.message.contains('Not saved'))
+    }
+
     void testCliFailureIsShownAndDecisionStaysOpen() {
         Fixtures.writeState(workspace, 'KD-1', [decisions: [Fixtures.decision('D1')]])
         startServer { List<String> args -> [rc: 1, out: 'Decision not found: D1', err: ''] }

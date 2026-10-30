@@ -67,6 +67,10 @@ class Views {
   <h2 id="h-tier2" class="title is-5">${icon('inbox')}&nbsp;Tier 2: backlog (boards 336 and 480)</h2>
   <div id="tier2" sse-swap="tier2" hx-swap="innerHTML settle:1s">${tier(snapshot.tier2 as Map, 'tier2')}</div>
 </section>
+<section class="block" aria-labelledby="h-activity">
+  <h2 id="h-activity" class="title is-5">${icon('clock-history')}&nbsp;Recent actions (log: .ai-worklog/logs/dashboard-actions.jsonl)</h2>
+  <div id="activity" sse-swap="activity" hx-swap="innerHTML settle:1s">${activity(snapshot.activity as List<Map>)}</div>
+</section>
 <section class="block" aria-labelledby="h-hygiene">
   <h2 id="h-hygiene" class="title is-5">${icon('wrench')}&nbsp;Hygiene</h2>
   <div id="hygiene" sse-swap="hygiene" hx-swap="innerHTML settle:1s">${hygiene(snapshot)}</div>
@@ -214,6 +218,19 @@ ${error}
             String action = i.kind == 'done_not_archived' ?
                 "<button class=\"button is-small is-light\" hx-post=\"/tickets/${esc(i.ticket)}/archive-request\" hx-target=\"#notice\" hx-swap=\"innerHTML\" data-primary>${icon('archive')}&nbsp;Queue archive</button>" : ''
             html << "<tr data-item><td><span class=\"tag is-link\">${esc(i.ticket)}</span></td><td>${esc((i.kind as String).replace('_', ' '))}</td><td>${esc(i.message)}</td><td>${action}</td></tr>"
+        }
+        html << '</tbody></table>'
+        html.toString()
+    }
+
+    static String activity(List<Map> items) {
+        if (!items) {
+            return '<p class="empty">No actions yet in this session.</p>'
+        }
+        StringBuilder html = new StringBuilder('<table class="table is-fullwidth"><thead><tr><th>Time</th><th>Action</th><th>Ticket</th><th>Result</th></tr></thead><tbody>')
+        items.each { Map a ->
+            String time = (a.at ?: '').toString().replaceFirst(/^\d{4}-\d{2}-\d{2}T/, '').replaceFirst(/\..*$/, '').replace('Z', '')
+            html << "<tr data-item><td>${esc(time)}</td><td>${esc(a.action)}</td><td>${a.ticket ? esc(a.ticket) + (a.id ? ' ' + esc(a.id) : '') : '-'}</td><td>${a.ok ? icon('check-circle') : icon('x-circle')}&nbsp;${esc(clip(a.message, 160))}</td></tr>"
         }
         html << '</tbody></table>'
         html.toString()
