@@ -45,7 +45,7 @@ The current design states it: "Multiple agent instances write simultaneously | N
 - Only `ai-worklog service jira summary` lists tickets, with fixed JQL `assignee = currentUser() ORDER BY status ASC, updated DESC` (`shared/jira-operator-rules.json`).
 - No JQL parameter, no Agile (board, backlog, sprint) API, no change polling.
 - Board columns in `WS/integrations/jira/jira-operator.json`: Do zrobienia, Zablokowane, W trakcie, Testy, Gotowe, Odrzucone, Inne. No backlog column and no board ID.
-- Backlog boards given by the owner: rapidView 336 and rapidView 480 with quickFilter 3021 (DEVOPS and KD). Which ID belongs to which project is unverified; `GET /rest/agile/1.0/board/{id}` (`location.projectKey`) confirms it.
+- Backlog boards given by the owner: rapidView 336 and rapidView 480 with quickFilter 3021. Verified on 2026-10-30 with `service jira board`: 336 = "DevOps kanban", 480 = "Tech Titans - DevOps kanban"; both are kanban boards and neither returns a project key. Agile `/backlog` answers HTTP 400 for them; the board work data call works (see `contracts/cli.md`).
 - No Jira MCP is configured. ServiceNow SCTASK tickets have no `ai-worklog` operator.
 
 ## 5. Agent CLIs for background work

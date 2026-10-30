@@ -9,42 +9,44 @@ Base URL: `http://127.0.0.1:<port>` (default port 8765; set in workspace config 
 | `Content-Security-Policy` | `default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; frame-ancestors 'none'` |
 | `X-Content-Type-Options` | `nosniff` |
 | `Referrer-Policy` | `no-referrer` |
-| `Cache-Control` | `no-store` for HTML and fragments; `max-age=31536000, immutable` for `/vendor/*` |
+| `Cache-Control` | `no-store` for HTML, fragments and JSON; `no-cache` for static files (the browser re-checks, so a new build shows at once) |
 
 ## Endpoints
 
 | Method | Path | Request | Response | Notes |
 |---|---|---|---|---|
-| GET | `/` | — | Full HTML page | Sections in order: decisions, approvals, lanes, tier1, tier2, hygiene |
-| GET | `/events` | — | `text/event-stream` | One stream per tab; heartbeat comment every 15 s |
-| POST | `/events` | JSON `{ticket_key, kind}` | `204` | Sent by CLI writes and agent hooks; only from `127.0.0.1`; triggers a reload of that ticket |
-| POST | `/tickets/{key}/pickup` | — | `202` + lane fragment | Runs ungated intake (read-only external, local worklog and state) |
-| POST | `/tickets/{key}/continue` | form `tool=claude|cursor` (optional; default = last session tool) | `202` + lane fragment | Background resume of the recorded session |
-| POST | `/decisions/{key}/{id}/answer` | form `answer` (text) or `accept=1` (proposed answer) | `200` + decision fragment | Writes `decisions[]` in state; wakes the worker |
-| POST | `/decisions/{key}/{id}/ask` | form `person` | `200` + fragment | Creates a questionnaire file under the ticket's worklog folder; sets `waiting_on` |
-| POST | `/approvals/approve` | form `ids` (repeated) | `200` + inbox fragment | Runs only the selected pending writes |
-| POST | `/approvals/{id}/reject` | — | `200` + inbox fragment | |
-| GET | `/healthz` | — | JSON `{status, uptime_s, tickets, lanes, last_jira_refresh}` | Used by `ai-worklog dashboard status` |
-| GET | `/vendor/*` | — | Static file | Vendored assets only |
+| GET | `/` | none | Full HTML page | Sections in order: decisions, approvals, lanes, tier 1, tier 2, hygiene |
+| GET | `/events` | none | `text/event-stream` | One stream per tab; heartbeat comment every 15 s; the client must send `Accept: text/event-stream` (browsers do) |
+| POST | `/events` | JSON `{ticket_key, kind}` | `204` | Sent by CLI writes and agent hooks; only from `127.0.0.1` and with header `X-Ai-Worklog: 1`; reloads that ticket and pushes all sections |
+| POST | `/approvals` | JSON `{ticket_key, system, operation, preview, command[]}` | `201` + the stored item as JSON | How a worker queues an external write (closes analysis finding U1). Same caller rules as `POST /events`. Secrets in `preview` and `command` are masked (`token=`, `password=`, `Bearer ...`). `system` is one of jira, jenkins, automox, github, argocd, tempo, newrelic. `400` for a bad key or system |
+| POST | `/tickets/{key}/pickup` | none | `200` + notice fragment | Starts ungated intake in the background (read-only external calls, then local worklog, state and queue entry) |
+| POST | `/tickets/{key}/continue` | form `tool=claude\|cursor` (optional) | `200` + notice fragment | Takes the ticket lock, then resumes or starts the recorded session in the background; records the session in `sessions[]`. A held lock gives "Ticket KEY is held by HOLDER ... Wait." |
+| POST | `/queue/next` | none | `200` + notice fragment | Claims the next queued ticket (priority, then age), launches it like "continue", then removes it from the queue. Refuses above `maxWorkers` (10) running lanes |
+| POST | `/decisions/{key}/{id}/answer` | form `answer` or `accept=1` | `200` + notice fragment | Decision `D..`: `state decision resolve`. Blocker `B<n>`: `state blocker resolve --index n`. Enqueues the ticket |
+| POST | `/approvals/approve` | form `ids` (repeated) | `200` + notice fragment | Runs only the selected pending items. Policy: the stored command must start with `service` and contain `--apply`; anything else is marked failed and not run |
+| POST | `/approvals/reject` | form `ids` (repeated) | `200` + notice fragment | Marks the selected pending items rejected |
+| GET | `/healthz` | none | JSON `{status, uptime_s, tickets, lanes, clients, last_jira_refresh}` | Used by `ai-worklog dashboard status` |
+| GET | `/vendor/*`, `/app.css`, `/keys.js` | none | Static file | Served from the jar; nothing else is served |
 
-All POST endpoints require the header `HX-Request: true` or `X-Ai-Worklog: 1`, and reject any `Origin` other than the server's own.
+Every request must carry `Host: 127.0.0.1:<port>` or `Host: localhost:<port>`; any other host gets `421` (protection against DNS rebinding). Every POST must also come from the loopback address and either send an `Origin` equal to the server's own origin, or (for non-browser callers) send no `Origin` and the header `X-Ai-Worklog: 1`. A foreign `Origin` gets `403`. htmx adds `X-Ai-Worklog: 1` to every request through `hx-headers` on `<body>`.
 
 ## SSE event names
 
 | Event | Payload | When |
 |---|---|---|
-| `counts` | header fragment (open decisions, pending approvals, active lanes) | Any change; also sets the tab title `(<n>) Worklog` |
-| `decision-<KEY>-<id>` | decision card | Decision added, answered or aged |
-| `decisions-order` | ordered list of decision IDs | At most once per minute or on refresh (stable order rule) |
-| `approval-<id>` | inbox row | Approval added or decided |
-| `lane-<KEY>` | lane row | Any state change of the ticket |
-| `tier1` | tier 1 list | Jira refresh |
-| `tier2` | tier 2 list | Jira refresh |
-| `hygiene` | hygiene list | State scan |
+| `counts` | Header tags (open decisions, median age, approvals, lanes) | Any change; the tab title shows `(<open decisions>) Worklog` |
+| `decisions` | The whole decision section | Any ticket or decision change |
+| `approvals` | The whole inbox | Approval added or decided |
+| `lanes` | The whole lane section | Any state, worklog or lock change |
+| `tier1`, `tier2` | The list tables | Jira refresh (every 300 s) or a pick up |
+| `hygiene` | The hygiene table | Any ticket change |
+| `notice` | A notification box | Result of a background action (pick up, resume) |
+
+A change replaces a whole section, not one row. The order is stable because the ranking has no random part. Section HTML is sent on one line, so it does not need multi-line SSE data.
 
 ## Error format
 
-Fragment with class `notification is-danger` and a text in STE; HTTP status `400` (bad input), `409` (lock held: "Ticket <KEY> is held by <holder>. Wait."), `423` (pending approval required), `500` (system error; details in the server log without credentials).
+Action results are returned as a notification fragment (`notification is-link is-light` for success, `is-danger is-light` for a problem) with HTTP `200`, so that htmx shows them. Protocol errors use HTTP status: `400` (bad input), `403` (origin or caller), `421` (host), `404` (unknown path). A held lock is a notification ("Ticket KEY is held by HOLDER (pid P, since T). Wait."), not an HTTP error.
 
 ## Summary (STE)
 

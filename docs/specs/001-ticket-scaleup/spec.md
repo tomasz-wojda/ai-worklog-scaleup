@@ -131,7 +131,7 @@ The dashboard lists stale tickets, tickets done but not archived, and state file
 - **FR-012**: System MUST compute progress with the approved formula and cap it below 100% while unknown or skipped checks exist.
 - **FR-013**: System MUST show for each active ticket: phase, progress, summary, STE percentage, "Remaining 20%" line and next step.
 - **FR-014**: System MUST group pending external writes by ticket and allow batch approval of a selection.
-- **FR-015**: System MUST list stale tickets, tickets done but not archived, and invalid state files.
+- **FR-015**: System MUST list stale tickets (an active, queued or waiting ticket whose state file has not changed for 14 days), tickets done but not archived, and invalid state files.
 - **FR-016**: System MUST show a state change in the browser within 1 second.
 - **FR-017**: System MUST run fully on the local machine, accept connections from the local machine only, and load no resource from another host.
 - **FR-018**: System MUST NOT show or log credentials.

@@ -27,10 +27,19 @@ All decisions are dated 2026-10-30 and made by the project owner in the INNOVATE
 | D-21 | `.rules` backup: skipped; ai-vault already versions it | Copy into resources | Owner choice | Decided |
 | D-22 | Summaries: about 80% STE100 with a "Remaining 20%" line, always | — | Owner standard | Decided |
 | D-23 | Low-fatigue UI rules: stable sort, no row jumps, 1 s soft highlight, no sounds or pop-ups, decision count in tab title, keyboard shortcuts `j k Enter c a d /` | — | 24/7 use | Decided |
+| D-24 | Javalin 6.7.0 (not 7.x); JSON built with Groovy `JsonOutput`, no Jackson | Javalin 7.2.4, JDK `HttpServer` | Smoke test on JDK 27 passes (HTTP and SSE); 6.x API is the known one. SSE needs the `Accept: text/event-stream` header, which browsers send | Decided |
+| D-25 | HTML is built by plain Groovy string views with escaping, not `MarkupTemplateEngine` | `MarkupTemplateEngine`, jte | No new dependency, fastest to test, one place for escaping (`Views.esc`) | Decided |
+| D-26 | The dashboard reads state files directly and writes only through the framework CLI (`state ... --apply`, `service ...`) | Use `ai-worklog.jar` as a library | The framework stays the only owner of state rules and operators; no class path coupling | Decided |
+| D-27 | The dashboard finds the scaleup build next to the framework (`repos/ai-worklog-scaleup`, or `AI_WORKLOG_SCALEUP_ROOT`); `config set-scaleup-root` dropped | New global config key | Less code and no change to the strict global config schema | Decided |
+| D-28 | Tier 2 reads board work data (`/rest/greenhopper/1.0/xboard/work/allData.json`) with `--columns` | Agile `/backlog`, JQL search | Boards 336 and 480 are kanban; `/backlog` answers 400 and the Agile API has no quick filter JQL on this Jira. Boards: 336 "DevOps kanban" column "Do zrobienia"; 480 "Tech Titans - DevOps kanban" columns "Otwarty" and "Do Podjecia" with quick filter 3021 | Decided |
+| D-29 | Ticket lock lease details are mirrored in `<KEY>.lease.json` | Read the lease row from SQLite | A process that holds `BEGIN EXCLUSIVE` blocks every reader, so the row cannot be read | Decided |
+| D-30 | Section-level SSE swaps (`decisions`, `lanes`, ...) instead of one event per row | Per-row events and a `decisions-order` event | Simpler and still under 1 s; the ranking has no random part, so the order is stable | Decided |
+| D-31 | Security checks: Host header must be `127.0.0.1:<port>` or `localhost:<port>` (421 otherwise); POST needs a same-origin `Origin` or the `X-Ai-Worklog` header from loopback; approvals run only `service ... --apply` commands | CSP only | Protects against DNS rebinding and cross-site POST from the browser | Decided |
+| D-32 | `ai-worklog dashboard` exists only in the Groovy runtime; the frozen Python tree is not changed | Add to Python | Matches the rule that `service` operators are Groovy only | Decided |
 
 ## Summary (STE)
 
-This log lists 23 decisions about the server, the UI, parallel work, state, memory, documents and licences. The owner made most of them. Four are leads that the plan uses until the owner changes them.
+This log lists 32 decisions about the server, the UI, parallel work, state, memory, documents and licences. The owner made most of them. Four are leads that the plan uses until the owner changes them. D-24 to D-32 record choices made while building.
 
 **Remaining 20% (not STE100):** product, command, colour and file names; the words "orchestrator", "backlog", "vendored", "preset" and "governance"; the table.
 

@@ -1,47 +1,53 @@
 # Quickstart: Ticket Scale-up
 
-Validation guide for the finished feature. Commands refer to [contracts/cli.md](contracts/cli.md); data to [data-model.md](data-model.md).
+Validation guide for the finished feature. Commands refer to [contracts/cli.md](contracts/cli.md); data to [data-model.md](data-model.md). Results of the last run are in [verification.md](verification.md).
 
 ## Prerequisites
 
-1. JDK 27 and Groovy 6.0.0-beta-3 are installed.
-2. `repos/ai-worklog-framework` is built: `gradle -p groovy classes`.
-3. This repository is built: `gradle build` (produces `build/libs/ai-worklog-scaleup.jar`).
-4. Tell the framework where the jar is: `ai-worklog config set-scaleup-root ~/workspace/repos/ai-worklog-scaleup`.
+1. JDK 27, Gradle and Groovy 6.0.0-beta-3 (`GROOVY_HOME=/opt/groovy/current`).
+2. Build the framework: `gradle -p ~/workspace/repos/ai-worklog-framework/groovy classes`.
+3. Build this project: `gradle -p ~/workspace/repos/ai-worklog-scaleup jar`. This writes `build/libs/ai-worklog-scaleup.jar` and `build/ai-worklog-scaleup.classpath`.
+4. The Jira credentials of the `ai-worklog` Jira operator must work (`ai-worklog service jira whoami`).
 
 ## Start, use, stop
 
-1. Start: `ai-worklog dashboard start`. Expected: the browser opens `http://127.0.0.1:8765`.
-2. Check: `ai-worklog dashboard status`. Expected: URL, PID, uptime, ticket count.
-3. Stop: `ai-worklog dashboard stop`. Expected: exit 0; `status` then exits 1.
+1. Start: `ai-worklog dashboard start --daemon`. Expected: the URL `http://127.0.0.1:8765`, and the browser opens (add `--no-open` to prevent that).
+2. Check: `ai-worklog dashboard status`. Expected: URL, PID, uptime, ticket count; exit code 0.
+3. Open again: `ai-worklog dashboard open`.
+4. Stop: `ai-worklog dashboard stop`. Expected: exit 0; `status` then exits 1.
+
+Keys in the page: `j` and `k` move, `Enter` presses the main button, `c` continues the selected ticket, `a` approves the selected inbox items, `d` goes to the answer field, `/` searches.
 
 ## Run 24/7 with launchd
 
-1. Create `~/Library/LaunchAgents/com.ai-worklog.dashboard.plist` with `ProgramArguments` = `ai-worklog dashboard start --no-open`, `RunAtLoad` = true, `KeepAlive` = true.
+1. Copy `tools/launchd/com.ai-worklog.dashboard.plist` to `~/Library/LaunchAgents/` (it runs `ai-worklog --workspace /Users/twojda/workspace dashboard start --no-open` in the foreground, with `RunAtLoad` and `KeepAlive`; the log is `.ai-worklog/logs/dashboard.launchd.log`).
 2. Load it: `launchctl load ~/Library/LaunchAgents/com.ai-worklog.dashboard.plist`.
-3. Expected: after a login or a crash, `ai-worklog dashboard status` exits 0.
+3. Expected: after a login or a crash, `ai-worklog dashboard status` exits 0 within about 15 seconds.
+4. Remove it: `launchctl unload ~/Library/LaunchAgents/com.ai-worklog.dashboard.plist`.
 
 ## Validation scenarios
 
-| # | Scenario | Expected result | Spec |
-|---|---|---|---|
-| V1 | Pick up a tier 1 ticket | Worklog and state exist in under 2 minutes; no external write in the audit | US1, SC-004 |
-| V2 | Pick up a tier 2 ticket from board 480 | Same as V1; `jira.board` = 480 | US1 |
-| V3 | Three tickets with open decisions | Order by stopped tasks × priority × age; answer stored in under 1 s | US2, SC-003 |
-| V4 | Two sessions claim the same ticket | Second gets HTTP 409 / "Wait." | US3 |
-| V5 | Kill the holder process | Next claim succeeds | US3 |
-| V6 | Continue a Claude ticket | `claude --bg --resume <id>` runs; lane shows running | US3 |
-| V7 | Ticket in PLAN with 3 of 6 items checked | Progress 52% | US4 |
-| V8 | Approve 2 of 3 pending writes | Only 2 run | US5 |
-| V9 | State file with `schema_version: 99` | Listed in hygiene; file unchanged | US6 |
-| V10 | Open browser dev tools, reload | Zero requests to other hosts; CSP header present | SC-005 |
-| V11 | 10 lanes active, 1,000 page requests | p95 under 50 ms | SC-001, SC-002 |
+| # | Scenario | Expected result | Spec | Automated test |
+|---|---|---|---|---|
+| V1 | Pick up a tier 1 ticket | Worklog and state exist; no external write in the audit | US1, SC-004 | `JiraListsAndIntakeTest`, `DashboardServerTest.testPickUp...` |
+| V2 | Pick up a tier 2 ticket from board 480 | Same as V1; `jira.board` = 480 | US1 | `JiraListsAndIntakeTest.testIntakeUsesReadOnlyCalls...` |
+| V3 | Three tickets with open decisions | Ranked by stops × priority × age; the answer is stored in under 1 s | US2, SC-003 | `DecisionRankingTest`, `DashboardServerTest.testAnswerDecision...` |
+| V4 | Two sessions claim the same ticket | The second gets "Ticket KEY is held by ... Wait." | US3 | `LockAndQueueTest`, `DashboardServerTest.testContinueUsesTheLock...` |
+| V5 | Kill the holder process | The next claim succeeds | US3 | `LockAndQueueTest.testKilledHolderProcessReleasesTheLock` |
+| V6 | Continue a Claude ticket | `claude --bg --resume <id>` (or `-n KEY` for a new session) runs; the session is recorded | US3 | `JiraListsAndIntakeTest.testLauncherCommandShapes` |
+| V7 | Ticket in PLAN with 3 of 6 items checked | Progress 52% | US4 | `ProgressCalculatorTest.testPlanWithHalfTheItemsGivesFiftyTwoPercent` |
+| V8 | Approve 2 of 3 pending writes | Only the selected `service ... --apply` items run | US5 | `DashboardServerTest.testApprovalInbox...` |
+| V9 | State file with `schema_version: 99` | Listed in hygiene; file unchanged | US6 | `TicketReaderTest.testUnsupportedVersion...` |
+| V10 | Reload with the browser tools open | Zero requests to other hosts; CSP header present | SC-005 | `DashboardServerTest.testPageHasSecurityHeaders...` |
+| V11 | 10 lanes active, 1,000 requests | p95 under 50 ms | SC-001, SC-002 | `DashboardServerTest.testResponseTimeP95...` |
+| V12 | Change a state file | The page section changes in under 1 s | FR-016, SC-003 | `DashboardServerTest.testWriteIsPushed...`, `MtimePollerTest` |
+| V13 | State with credential-like fields | The page shows none of them | FR-018 | `DashboardServerTest.testPageNeverShowsCredentialLikeStateFields` |
 
 ## Summary (STE)
 
-Build both projects. Start the dashboard with one command. Use `launchd` to keep it on all day. Then do the 11 checks in the table to prove that the feature works.
+Build both projects. Start the dashboard with one command. Use `launchd` to keep it on all day. The table lists 13 checks, and each one has an automated test.
 
-**Remaining 20% (not STE100):** command, file and key names; the words "launchd", "plist", "dashboard" and "lane"; the table.
+**Remaining 20% (not STE100):** command, file, test and key names; the words "launchd", "plist", "dashboard" and "lane"; the table.
 
 ---
 

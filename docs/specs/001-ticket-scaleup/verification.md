@@ -1,0 +1,64 @@
+# Verification: 001-ticket-scaleup
+
+Date: 2026-10-30. Environment: macOS, OpenJDK 27, Groovy 6.0.0-beta-3, Gradle 9.8.2, Javalin 6.7.0.
+
+## Commands that ran and their results
+
+| Command | Result |
+|---|---|
+| `gradle clean test jar` in `repos/ai-worklog-scaleup` | 64 tests, 0 failures, 0 errors; `checkVendor` passed; jar and class path file written |
+| `gradle -p groovy test` in `repos/ai-worklog-framework` | 489 tests, 0 failures, 0 errors |
+| `.venv/bin/python -m pytest -c python/pyproject.toml tests/ -q` in the framework | 335 passed, 190 skipped (the parity tests are skipped by design) |
+| `ai-worklog dashboard start --daemon --no-open --port 8765` (real workspace) | started; `status` exit 0; second `start` exit 1 ("already running"); `status --json` showed `healthy: true`, 16 tickets, 10 lanes; `stop` exit 0 |
+| Page request on the real workspace | HTTP 200 in about 6 ms; title `(26) Worklog`; 26 open decisions and blockers ranked; 10 lanes; hygiene table with 8 rows |
+| Tier lists on the real workspace (real Jira, read-only calls) | tier 1: 13 tickets; tier 2: 70 tickets from boards 336 and 480 |
+| `ai-worklog service jira board 336` and `board 480` | READY: 336 = "DevOps kanban", 480 = "Tech Titans - DevOps kanban" |
+| `ai-worklog service jira backlog 480 --quick-filter 3021 --columns "Otwarty,Do Podjęcia" --limit 5` | READY with 5 issues (truncated), columns and priorities filled |
+| `ai-worklog service jira backlog 336 --columns "Do zrobienia" --limit 3` | READY with 3 issues |
+| Framework CLI regression in a temporary workspace | `state init`, `list`, `show`, `set` (summary, lifecycle, phase, sessions), `blocker add/resolve`, `decision add/resolve`, `day start`, `day end`, `delivery status`, `closeout report`: rc 0. Rejected as designed (rc 1): `lifecycle bogus`, `schema_version 3`. `dashboard status` and an unknown action: rc 1 |
+| Read-only checks on the real workspace | `state show` for all 16 state files: rc 0; `day start`: rc 0; no real state or worklog file changed |
+| STE checker over the "Summary (STE)" section of every document in `docs/` | 75% to 100% (README and the STE standard 75%, the rest 100%); the checker is a heuristic (see T039) |
+
+## Validation scenarios (quickstart V1–V13)
+
+Each scenario has an automated test (named in `quickstart.md`) and all pass. Measured values from those tests:
+
+| Scenario | Measured |
+|---|---|
+| V7 progress | PLAN with half the items: 52% |
+| V11 speed | 1,000 requests with 10 lanes: p95 under 50 ms (test asserts it) |
+| V12 push | a state file change reaches the SSE stream in under 1 s (test asserts it; the file check runs every 250 ms) |
+| V5 lock | a killed holder process frees the lock (child JVM test) |
+
+## Analysis findings from the planning run
+
+| ID | Finding | Status |
+|---|---|---|
+| U1 | No contract for creating approval items | Closed: `POST /approvals` in `contracts/http-api.md`, tested |
+| C1 | No test for "change visible in under 1 s" | Closed: `testWriteIsPushedOverSseWithinOneSecond`, `testBackgroundThreadDetectsChangeWithinOneSecond` |
+| C2 | No test that credentials never show | Closed: `testPageNeverShowsCredentialLikeStateFields`; approval previews are masked |
+| G1 | Session lock hooks versus the `.rules` ban on Claude hooks | Open (T034, T019) |
+| A1 | Stale rule only in tasks | Closed: FR-015 now says 14 days |
+
+## Informal security review (T052)
+
+Checked in code and tests: bind to `127.0.0.1` only; Host header check against DNS rebinding (421); POST needs same origin or loopback plus `X-Ai-Worklog`; CSP `default-src 'self'` with no inline script or style; all dynamic text escaped by `Views.esc`; ticket keys and ids validated by regular expressions before use in paths or commands; every external command is started from an argument list (no shell); approvals run only `service ... --apply` commands; secrets in approval previews and commands are masked; no credential file is read by the dashboard (the framework operators read them). Not done: the formal `security-audit` skill run.
+
+## What was not verified
+
+- **The look of the page in a browser.** No screenshot was taken. A headless browser run was started and stopped; its result was not used. Open the page and check it.
+- **Cursor IDE chat resume** (T003). The Cursor launcher is tested only through a stub of the process start.
+- **Real `claude --bg` and `cursor-agent` runs.** The command lines are tested; the programs were not started by the tests.
+- **Intake and approvals against the real Jira.** They are tested with a stub of the command line. Running "Pick up" on a real ticket would create a real worklog and state file, so it was left for the owner.
+- **`launchd`.** The plist passes `plutil -lint`; it was not loaded.
+- **Per-ticket worktrees, session hooks, stored STE summaries, the questionnaire action and the archive action** are not built (T027, T033, T034, T040, T047). The memory split (T018) and the ai-vault addendum (T019) are proposals.
+
+## Summary (STE)
+
+All tests pass: 64 in the new project and 489 plus 335 in the framework. The dashboard ran on the real workspace with real data. The list below the table names what was not checked. The most important gap is that nobody looked at the page in a browser yet.
+
+**Remaining 20% (not STE100):** command, test, file and header names; the words "SSE", "CSP", "stub", "launchd" and "heuristic"; the tables.
+
+---
+
+Created using Anthropic Claude. Internal only until a person has reviewed and verified it.

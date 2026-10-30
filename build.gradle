@@ -1,0 +1,105 @@
+plugins {
+    id 'groovy'
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+def groovyLib = file("${System.getenv('GROOVY_HOME') ?: '/opt/groovy/current'}/lib")
+if (!groovyLib.isDirectory()) {
+    throw new GradleException("Groovy library directory not found: ${groovyLib}. Set GROOVY_HOME.")
+}
+def groovyRuntimeJars = files(groovyLib.listFiles().findAll {
+    it.name ==~ /groovy-(\d.*|json-.*|sql-.*|nio-.*|datetime-.*|dateutil-.*)\.jar/
+})
+
+dependencies {
+    implementation groovyRuntimeJars
+    implementation 'io.javalin:javalin:6.7.0'
+    implementation 'org.xerial:sqlite-jdbc:3.45.1.0'
+    runtimeOnly 'org.slf4j:slf4j-nop:2.0.16'
+    testImplementation fileTree(dir: groovyLib, include: ['groovy-*.jar', 'junit-4*.jar', 'hamcrest-core-*.jar'])
+}
+
+application {
+    mainClass = 'ai.worklog.scaleup.server.DashboardMain'
+    applicationDefaultJvmArgs = ['-XX:TieredStopAtLevel=1', '-XX:+UseSerialGC', '--enable-native-access=ALL-UNNAMED']
+}
+
+tasks.withType(Test).configureEach {
+    useJUnit()
+    jvmArgs '--enable-native-access=ALL-UNNAMED'
+}
+
+tasks.named('jar') {
+    archiveFileName = 'ai-worklog-scaleup.jar'
+}
+
+tasks.register('runtimeClasspathFile') {
+    def output = layout.buildDirectory.file('ai-worklog-scaleup.classpath')
+    def jarFile = tasks.named('jar').flatMap { it.archiveFile }
+    def runtime = configurations.runtimeClasspath
+    inputs.files(runtime)
+    inputs.file(jarFile)
+    outputs.file(output)
+    doLast {
+        def entries = [jarFile.get().asFile] + runtime.files.toList()
+        output.get().asFile.text = entries*.absolutePath.join(File.pathSeparator) + '\n'
+    }
+}
+
+tasks.register('checkVendor') {
+    def vendorDir = file('src/main/resources/public/vendor')
+    def publicDir = file('src/main/resources/public')
+    def templatesDir = file('src/main/resources/templates')
+    inputs.dir(publicDir)
+    doLast {
+        def sums = new File(vendorDir, 'SHA256SUMS')
+        if (!sums.isFile()) {
+            throw new GradleException('Missing SHA256SUMS in vendor directory')
+        }
+        def problems = []
+        sums.readLines().findAll { it.trim() }.each { line ->
+            def (hash, path) = line.trim().split(/\s+/, 2)
+            def file = new File(vendorDir, path.replaceFirst(/^\.\//, ''))
+            if (!file.isFile()) {
+                problems << "Missing vendored file: ${path}"
+            } else {
+                def digest = java.security.MessageDigest.getInstance('SHA-256').digest(file.bytes).encodeHex().toString()
+                if (digest != hash) {
+                    problems << "Checksum mismatch: ${path}"
+                }
+            }
+        }
+        def remoteCss = ~/(?i)(url\(\s*["']?https?:|@import\s+(url\()?\s*["']?https?:)/
+        def remoteHtml = ~/(?i)(src|href|action)\s*=\s*["']?(https?:)?\/\//
+        publicDir.eachFileRecurse { f ->
+            if (f.name.endsWith('.css') && remoteCss.matcher(f.text).find()) {
+                problems << "Remote URL in CSS: ${f}"
+            }
+            if (f.name.endsWith('.html') && remoteHtml.matcher(f.text).find()) {
+                problems << "Remote URL in HTML: ${f}"
+            }
+        }
+        if (templatesDir.isDirectory()) {
+            templatesDir.eachFileRecurse { f ->
+                if (remoteHtml.matcher(f.text).find()) {
+                    problems << "Remote URL in template: ${f}"
+                }
+            }
+        }
+        if (problems) {
+            throw new GradleException(problems.join('\n'))
+        }
+    }
+}
+
+tasks.named('processResources') {
+    dependsOn 'checkVendor'
+}
+
+tasks.named('jar') {
+    finalizedBy 'runtimeClasspathFile'
+}

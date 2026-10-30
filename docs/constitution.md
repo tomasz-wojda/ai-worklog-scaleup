@@ -63,8 +63,8 @@ Rationale: short, exact text is faster to read 24/7 and has fewer wrong readings
 
 ### VII. Simple and Fast
 
-- The dashboard runs as Groovy with Javalin in the same JVM as `ai-worklog.jar`, started by `ai-worklog dashboard start`.
-- The UI uses Bulma, htmx with server-sent events, Bootstrap Icons and Groovy `MarkupTemplateEngine`. No UI build step and no client framework.
+- The dashboard runs as Groovy with Javalin, started by `ai-worklog dashboard start`. It reads state files and writes only through the framework command line.
+- The UI uses Bulma, htmx with server-sent events, Bootstrap Icons and server-built HTML. No UI build step and no client framework.
 - The UI follows the low-fatigue rules: light grey page, white cards, near-black text, light-blue accent, calm updates without row jumps, keyboard shortcuts.
 
 Rationale: an in-memory model with pushed fragments answers in milliseconds and stays easy to read.

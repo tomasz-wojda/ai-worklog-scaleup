@@ -26,11 +26,12 @@ All project text for ai-worklog-scaleup lives in this folder.
 | [specs/001-ticket-scaleup/research.md](specs/001-ticket-scaleup/research.md) | Phase 0 decisions |
 | [specs/001-ticket-scaleup/data-model.md](specs/001-ticket-scaleup/data-model.md) | Ticket state v2, progress formula, queue, lock, approvals, events |
 | [specs/001-ticket-scaleup/contracts/http-api.md](specs/001-ticket-scaleup/contracts/http-api.md) | Dashboard endpoints, headers, SSE events |
-| [specs/001-ticket-scaleup/contracts/cli.md](specs/001-ticket-scaleup/contracts/cli.md) | `ai-worklog dashboard`, `config set-scaleup-root`, Jira board and backlog |
+| [specs/001-ticket-scaleup/contracts/cli.md](specs/001-ticket-scaleup/contracts/cli.md) | `ai-worklog dashboard`, Jira boards, board and backlog, write notice |
 | [specs/001-ticket-scaleup/contracts/lock-and-queue.md](specs/001-ticket-scaleup/contracts/lock-and-queue.md) | Per-ticket lock, shared queue, journal lock |
 | [specs/001-ticket-scaleup/contracts/ui.md](specs/001-ticket-scaleup/contracts/ui.md) | Palette, type, section order, calm updates, shortcuts |
-| [specs/001-ticket-scaleup/quickstart.md](specs/001-ticket-scaleup/quickstart.md) | Start, stop, launchd, validation scenarios V1–V11 |
-| [specs/001-ticket-scaleup/tasks.md](specs/001-ticket-scaleup/tasks.md) | 54 tasks in 9 phases |
+| [specs/001-ticket-scaleup/quickstart.md](specs/001-ticket-scaleup/quickstart.md) | Start, stop, launchd, validation scenarios V1–V13 |
+| [specs/001-ticket-scaleup/tasks.md](specs/001-ticket-scaleup/tasks.md) | 54 tasks in 9 phases; 46 done, 8 open (status on each line) |
+| [specs/001-ticket-scaleup/verification.md](specs/001-ticket-scaleup/verification.md) | Test results, real-workspace run, analysis findings, security review, what was not verified |
 
 ## Tooling and resources
 
@@ -40,10 +41,23 @@ All project text for ai-worklog-scaleup lives in this folder.
 | [resources/skills/SKILL-MAP.md](resources/skills/SKILL-MAP.md) | Map of 73 copied skills and 3 spec-kit command folders |
 | [resources/skills/manifest.json](resources/skills/manifest.json) | Source commit, licence and SHA-256 per copied file; verify with `python3 tools/check_skill_resources.py --check` |
 
+## Source code (outside `docs/`)
+
+| Path | Purpose |
+|---|---|
+| `build.gradle`, `settings.gradle` | Gradle project: Javalin 6.7.0, sqlite-jdbc, Groovy from `GROOVY_HOME`; `checkVendor` task |
+| `src/main/groovy/ai/worklog/scaleup/` | `server` (Javalin app, actions, main), `views`, `events` (SSE hub, file check), `model` (state reader, ranking, hygiene, approvals), `lock`, `queue`, `progress`, `ste`, `jira` (CLI runner, tier lists, intake), `launch` (Claude and Cursor launchers) |
+| `src/main/resources/public/` | `app.css`, `keys.js`, and `vendor/` (Bulma, htmx, htmx SSE extension, Bootstrap Icons with `SHA256SUMS`) |
+| `src/test/groovy/ai/worklog/scaleup/` | 64 tests |
+| `tools/launchd/com.ai-worklog.dashboard.plist` | `launchd` agent for 24/7 use |
+| `tools/check_skill_resources.py` | Copy and verify the skill resources |
+
+Build and start: see `specs/001-ticket-scaleup/quickstart.md`.
+
 ## Related documents in other repositories
 
 - `repos/ai-memory-ingester/docs/per-ticket-memory-split-specification.md` (with `-checklist.md` and `-evidence.md`)
-- `repos/ai-worklog-framework/schemas/ticket-state.schema.json` (`schema_version`)
+- `repos/ai-worklog-framework`: `schemas/ticket-state.schema.json` (`schema_version`, version 2 fields), `commands/DashboardCommands.groovy`, `adapters/JiraBoardAdapter.groovy` (`boards`, `board`, `backlog`), `docs/operators/jira.md`
 
 ## spec-kit usage in this repository
 
