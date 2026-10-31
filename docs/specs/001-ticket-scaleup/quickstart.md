@@ -24,6 +24,17 @@ Keys in the page: `j` and `k` move, `Enter` presses the main button, `c` continu
 - The ticket worklog gets a line in its `ACTION LOG` section for every successful action.
 - `.ai-worklog/logs/dashboard.log` holds the process output and Java errors.
 
+## Lock a ticket from a manual session
+
+Use this when you work on a ticket in a Claude or Cursor chat and the dashboard must not start it a second time.
+
+1. Take the lock: `bin/ticket-lock acquire KD-1234 --holder claude-chat --workspace ~/workspace`. Add `--watch-pid <pid>` to release it when that process stops.
+2. The lane of the ticket shows as running. "Continue" and "Start next" skip it.
+3. Release it: `bin/ticket-lock release KD-1234 --workspace ~/workspace`.
+4. Check it: `bin/ticket-lock status KD-1234 --workspace ~/workspace`.
+
+A lock that nobody releases ends after 12 hours.
+
 ## Run 24/7 with launchd
 
 1. Copy `tools/launchd/com.ai-worklog.dashboard.plist` to `~/Library/LaunchAgents/` (it runs `ai-worklog --workspace /Users/twojda/workspace dashboard start --no-open` in the foreground, with `RunAtLoad` and `KeepAlive`; the log is `.ai-worklog/logs/dashboard.launchd.log`).

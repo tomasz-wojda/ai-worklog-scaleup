@@ -14,7 +14,7 @@ description: "Task list for 001-ticket-scaleup"
 
 ## Build status (2026-10-30)
 
-Done: 50 of 54 tasks. Open: T003, T018, T019, T034 (reasons on each line). The critical path to a usable dashboard was: T001, T002, T004–T006 (project, Javalin, vendored UI), T007–T011 (framework: state v2, Jira boards and backlog, `dashboard` command, write notice), T012–T017 (lock, queue, model, server, events, views), then US1 (intake), US2 (decisions), US3 (lanes), US4 (progress), US5 (approvals). Results: `verification.md`.
+Done: 53 of 54 tasks. Open: T003 (reason on its line). The critical path to a usable dashboard was: T001, T002, T004–T006 (project, Javalin, vendored UI), T007–T011 (framework: state v2, Jira boards and backlog, `dashboard` command, write notice), T012–T017 (lock, queue, model, server, events, views), then US1 (intake), US2 (decisions), US3 (lanes), US4 (progress), US5 (approvals). Results: `verification.md`.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -30,7 +30,7 @@ Done: 50 of 54 tasks. Open: T003, T018, T019, T034 (reasons on each line). The c
 
 - [x] T001 Create `settings.gradle` and `build.gradle` (Groovy plugin; Groovy 6.0.0-beta-3 from `GROOVY_HOME` as in the framework; `sqlite-jdbc:3.45.1.0`; `files('../ai-worklog-framework/groovy/build/libs/ai-worklog.jar')`; jar name `ai-worklog-scaleup.jar`)
 - [x] T002 [P] Create the package tree `src/main/groovy/ai/worklog/scaleup/{server,views,events,queue,lock,progress,ste,jira,launch,model}/` and `src/test/groovy/ai/worklog/scaleup/`
-- [ ] T003 [P] Test resume of a Cursor IDE chat by ID: start a throw-away chat in the IDE, then run `~/.local/share/cursor-agent/versions/2026.05.01-eea359f/cursor-agent -p --resume <id> "reply OK"`; record the result in `docs/research/2026-10-30-scaleup-research.md` §5 _Open: needs one throw-away Cursor IDE chat from the owner; running a resume on a real chat would change that chat._
+- [ ] T003 [P] Test resume of a Cursor IDE chat by ID: start a throw-away chat in the IDE, then run `~/.local/share/cursor-agent/versions/2026.05.01-eea359f/cursor-agent -p --resume <id> "reply OK"`; record the result in `docs/research/2026-10-30-scaleup-research.md` §5 _Open: needs one throw-away Cursor IDE chat from the owner; running a resume on a real chat would change that chat. Checked on 2026-10-31: `cursor-agent status` prints "Not logged in", so no resume test can run until the owner runs `cursor-agent login`._
 - [x] T004 [P] Javalin build test on JDK 27: add the newest Javalin release to `build.gradle`, start a server on `127.0.0.1` with one SSE route in `src/test/groovy/ai/worklog/scaleup/JavalinSmokeTest.groovy`; pin the version that passes; fallback decision recorded in `docs/research/decision-log.md` if none passes
 - [x] T005 [P] Vendor UI assets into `src/main/resources/public/vendor/` (Bulma 1.x CSS, htmx 2.x, htmx SSE extension `sse.js`, Bootstrap Icons font or sprite) and write `src/main/resources/public/vendor/SHA256SUMS`; record versions in `docs/research/decision-log.md`
 - [x] T006 Add Gradle task `checkVendor` in `build.gradle`: verify `SHA256SUMS` and fail on `http://`, `https://` or remote `@import url(` in `src/main/resources/public/`; make `build` depend on it
@@ -54,8 +54,8 @@ Done: 50 of 54 tasks. Open: T003, T018, T019, T034 (reasons on each line). The c
 - [x] T015 `src/main/groovy/ai/worklog/scaleup/server/DashboardMain.groovy` and `DashboardServer.groovy`: bind `127.0.0.1`, headers from `contracts/http-api.md`, origin check, `/healthz`, `/vendor/*`, `.ai-worklog/dashboard.json`; contract test `DashboardServerTest.groovy`
 - [x] T016 `src/main/groovy/ai/worklog/scaleup/events/EventHub.groovy` (SSE, 15 s heartbeat), `events/EventIntake.groovy` (`POST /events`), `events/MtimePoller.groovy` (250 ms); tests `EventHubTest.groovy`
 - [x] T017 [P] Base views: `src/main/resources/templates/layout.tpl`, `src/main/resources/public/app.css` (palette and calm-update rules from `contracts/ui.md`), `src/main/resources/public/keys.js` (shortcuts only); `views/Views.groovy` _Done as: Groovy string views (`Views.groovy`) replace `MarkupTemplateEngine`; there is no template folder._
-- [ ] T018 [P] [repos/ai-memory-ingester] Per-ticket memory split per `repos/ai-memory-ingester/docs/per-ticket-memory-split-specification.md` (own PLAN/EXECUTE) _Open: proposal only (`repos/ai-memory-ingester/docs/per-ticket-memory-split-*.md`); needs its own PLAN and EXECUTE._
-- [ ] T019 [P] [repos/ai-vault] Governance addendum: per-ticket mode, ungated intake scope, approval inbox; references to changed R-numbers (own PLAN/EXECUTE) _Open: needs its own plan in ai-vault._
+- [x] T018 [P] [repos/ai-memory-ingester] Per-ticket memory split per `repos/ai-memory-ingester/docs/per-ticket-memory-split-specification.md` (own PLAN/EXECUTE) _Done as: `lib/MemoryLock.groovy`, per-ticket resume and index form of `RESUME.md` in `lib/ResumeDigest.groovy`, sweep wiring in `07_sweep_memory.groovy`, `tickets=` on the `record-event` line, `resume --ticket KEY`, the lock in `record_turn.py`, rebuilt jar. Deviations are listed in the specification of the ingester (Implementation notes)._
+- [x] T019 [P] [repos/ai-vault] Governance addendum: per-ticket mode, ungated intake scope, approval inbox; references to changed R-numbers (own PLAN/EXECUTE) _Done as: `repos/ai-vault/docs/ai-worklog-scaleup-addendum.md` (status: proposed, not in force until the owner adds the reference line to `.rules`), `skills/worklog-chat-memory/SKILL.md` 1.4.0 and `skills/CROSS_SKILL_INTEGRATION.md` §5.4. `.rules` was not edited._
 
 **Checkpoint**: server starts with `ai-worklog dashboard start`, serves an empty layout with CSP, and pushes events.
 
@@ -103,7 +103,7 @@ Done: 50 of 54 tasks. Open: T003, T018, T019, T034 (reasons on each line). The c
 - [x] T031 [P] [US3] `launch/CursorLauncher.groovy`: versioned `cursor-agent` path from config key `cursor_agent_path`; `-p --resume <id> --workspace <worktree> --trust`; fallback per T003 result _Done as: `cursor-agent -p --resume <id> --workspace --trust`; the binary is found under `~/.local/share/cursor-agent/versions/*`. Resume of an IDE chat ID is not verified (T003)._
 - [x] T032 [US3] `launch/WorkerPool.groovy`: claim from the queue, hold the lock, start the launcher, release on exit; `dashboard.max_workers` (default 10) _Done as: the "Start next from queue" button; there is no automatic worker loop._
 - [x] T033 [P] [US3] `launch/Worktrees.groovy`: `git worktree add ~/.ai-worklog/worktrees/<KEY>/<repo>` per ticket and repository; reuse when present _Done as: the "Worktrees" button on a lane runs `git worktree add -b ticket/<KEY>` under `~/.ai-worklog/worktrees/<KEY>/<repo>` for each repository in the state file (never automatic). The launchers do not start sessions inside the worktrees yet._
-- [ ] T034 [US3] [repos/ai-vault] Claude and Cursor session hooks that take the ticket lock at session start and release it at stop (own PLAN/EXECUTE) _Open: session lock hooks; they must be reconciled with the `.rules` ban on Claude hooks for capture (analysis finding G1)._
+- [x] T034 [US3] [repos/ai-worklog-scaleup] Take and release the ticket lock from a manual Claude or Cursor session (planned as hooks in repos/ai-vault, own PLAN/EXECUTE) _Done as: `bin/ticket-lock acquire|release|status` (`lock/LockMain.groovy`), because organization policy blocks Claude hooks (finding G1, decision D-36). A detached holder process keeps the lock until `release`, until the watched process stops, or until the TTL ends. Cursor hooks were not tried._
 - [x] T035 [US3] Lane fragments and `POST /tickets/{key}/continue`
 - [x] T036 [US3] Tests: two claims on one ticket (409 "Wait."), killed holder releases the lock (`LaneConcurrencyTest.groovy`)
 
@@ -206,7 +206,7 @@ Task: "T033 Worktrees"
 
 ## Summary (STE)
 
-This list has 54 tasks in 9 phases. The build finished 50 of them. Four tasks remain: the Cursor resume test, the memory split, the ai-vault addendum and the session lock hooks. Three of them need a plan in another repository.
+This list has 54 tasks in 9 phases. The build finished 53 of them. One task remains: the Cursor resume test. It needs a logged-in `cursor-agent` and one throw-away Cursor chat from the owner.
 
 **Remaining 20% (not STE100):** task IDs, file, class and command names; the words "checkpoint", "foundation", "lane", "queue", "worktree" and "inbox"; the lists of paths.
 

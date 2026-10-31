@@ -38,7 +38,7 @@ Each scenario has an automated test (named in `quickstart.md`) and all pass. Mea
 
 ## Open tasks
 
-T003 (Cursor IDE chat resume, needs a throw-away chat), T018 (memory split, proposal), T019 (ai-vault addendum, own plan), T034 (session lock hooks, tied to G1). The other 50 tasks are done (see `tasks.md`).
+T003 (Cursor IDE chat resume). `cursor-agent` is not logged in, and the test needs one throw-away Cursor chat from the owner. The other 53 tasks are done (see `tasks.md`).
 
 ## Analysis findings from the planning run
 
@@ -47,7 +47,7 @@ T003 (Cursor IDE chat resume, needs a throw-away chat), T018 (memory split, prop
 | U1 | No contract for creating approval items | Closed: `POST /approvals` in `contracts/http-api.md`, tested |
 | C1 | No test for "change visible in under 1 s" | Closed: `testWriteIsPushedOverSseWithinOneSecond`, `testBackgroundThreadDetectsChangeWithinOneSecond` |
 | C2 | No test that credentials never show | Closed: `testPageNeverShowsCredentialLikeStateFields`; approval previews are masked |
-| G1 | Session lock hooks versus the `.rules` ban on Claude hooks | Open (T034, T019) |
+| G1 | Session lock hooks versus the `.rules` ban on Claude hooks | Closed: no hooks; `bin/ticket-lock` (D-36, T034) and addendum rule A4 (T019) |
 | A1 | Stale rule only in tasks | Closed: FR-015 now says 14 days |
 
 ## Informal security review (T052)
@@ -57,12 +57,21 @@ Checked in code and tests: bind to `127.0.0.1` only; Host header check against D
 ## What was not verified
 
 - **The look of the page in a browser.** No screenshot was taken. A headless browser run was started and stopped; its result was not used. Open the page and check it.
-- **Cursor IDE chat resume** (T003). The Cursor launcher is tested only through a stub of the process start.
+- **Cursor IDE chat resume** (T003). The Cursor launcher is tested only through a stub of the process start. `cursor-agent status` prints "Not logged in", so a Cursor "Continue" would fail today.
 - **Real `claude --bg` and `cursor-agent` runs.** The command lines are tested; the programs were not started by the tests.
 - **Intake and approvals against the real Jira.** They are tested with a stub of the command line. Running "Pick up" on a real ticket would create a real worklog and state file, so it was left for the owner.
 - **`launchd`.** The plist passes `plutil -lint`; it was not loaded.
 - **The worktree button, the questionnaire action and the archive request** are tested with temporary git repositories and a stub of the command line, not with your real repositories.
-- **Session lock hooks** (T034) are not built. The memory split (T018) and the ai-vault addendum (T019) are proposals.
+- **The addendum is not in force.** `repos/ai-vault/docs/ai-worklog-scaleup-addendum.md` is a proposal until the owner adds the reference line to `.rules`.
+- **The new ingester jar and the lock were checked on generated data only.** The copy of the real journal and worklogs into a scratch folder was not done; the first real run is the next sweep and `record_turn.py` call on the real workspace.
+- **`ticket-lock` from a Cursor chat.** It was run only from Claude Code. The command is the same, but a Cursor session was not tested.
+
+## Memory split, addendum and ticket lock (T018, T019, T034)
+
+- `repos/ai-memory-ingester`: new suite `tests/test_memory_lock_suite.groovy` (34 checks: lock, busy lock, active tickets, per-ticket resume, budgets, currency check, index form, atomic write). The existing suites pass unchanged: journal 25, retrieval 31, query 68, chatlog 100, reconciliation 32, shadow validation 44, worklog 42.
+- End-to-end on a generated workspace with the rebuilt jar: `sweep-memory` finished with `failures=0` and wrote the ticket resume and the index; a second sweep without changes wrote none (`ticket_resumes=0`); `AI_MEMORY_RESUME_MODE=global` restored the old format; `resume --ticket` printed the ticket resume; 13 other commands exited 0.
+- `repos/ai-vault`: `tests/test_harness_record_turn.py` has 4 new tests (busy lock exits 75 and records nothing, wait for a short lock, off switch, 20 parallel entries of 200 KB stay whole). All 105 tests pass. `scripts/validate-skills.sh` passes.
+- `repos/ai-worklog-scaleup`: `LockMainTest` has 7 tests (acquire, busy, release, watched process, TTL, refusal of a dashboard lock, stale lease, status, usage errors). Total: 92 tests, 0 failures. `bin/ticket-lock` was run by hand: the holder survived between tool calls.
 
 ## Shared repositories and worktree names
 
@@ -73,7 +82,7 @@ Checked in code and tests: bind to `127.0.0.1` only; Host header check against D
 
 ## Summary (STE)
 
-All tests pass: 85 in the new project and 489 plus 335 in the framework. The dashboard ran on the real workspace with real data. The list below the table names what was not checked. The most important gap is that nobody looked at the page in a browser yet.
+All tests pass: 92 in the new project and 489 plus 335 in the framework. The dashboard ran on the real workspace with real data. The list below the table names what was not checked. The most important gap is that nobody looked at the page in a browser yet.
 
 **Remaining 20% (not STE100):** command, test, file and header names; the words "SSE", "CSP", "stub", "launchd" and "heuristic"; the tables.
 

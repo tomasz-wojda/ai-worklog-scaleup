@@ -92,8 +92,8 @@ ai-worklog-scaleup/
 Changes in other repositories (each through its own PLAN/EXECUTE):
 
 - `repos/ai-worklog-framework` (done): `ai-worklog dashboard start|status|stop|open` (`DashboardCommands`), the contract entry, `DashboardNotifier` after state writes, ticket state schema version 2 fields with `migrateToCurrent`, and the Jira operator reads `boards`, `board` and `backlog`.
-- `repos/ai-memory-ingester` (open, T018): per-ticket memory split (`docs/per-ticket-memory-split-specification.md`).
-- `repos/ai-vault` (open, T019): governance addendum for per-ticket mode and the approval inbox.
+- `repos/ai-memory-ingester` (done, T018): per-ticket memory split (`docs/per-ticket-memory-split-specification.md`).
+- `repos/ai-vault` (done, T019): governance addendum for per-ticket mode and the approval inbox (proposed, not in force until the owner references it).
 
 **Structure Decision**: single Groovy project in this repository. It reads state files itself and calls the `ai-worklog` command line for writes and external reads; the framework keeps ownership of operators and state rules (decision D-26).
 

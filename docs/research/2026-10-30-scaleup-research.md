@@ -52,7 +52,7 @@ The current design states it: "Multiple agent instances write simultaneously | N
 
 - `cursor-agent` 2026.05.01-eea359f: `-p/--print`, `--resume [chatId]`, `--output-format stream-json`, `--workspace`, `--trust`, `create-chat`, `ls`, `-w/--worktree`, `--worktree-base`.
 - The launchers `~/.local/bin/cursor-agent` and `~/.local/bin/agent` fail: they are copies that look for `~/.local/bin/node`. The binary in `~/.local/share/cursor-agent/versions/2026.05.01-eea359f/` works.
-- Cursor IDE transcripts: 133 in `~/.cursor/projects/Users-twojda-workspace/agent-transcripts/`. Resume of an IDE chat ID with `cursor-agent --resume` is unverified.
+- Cursor IDE transcripts: 133 in `~/.cursor/projects/Users-twojda-workspace/agent-transcripts/`. Resume of an IDE chat ID with `cursor-agent --resume` is unverified. On 2026-10-31 `cursor-agent status` printed "Not logged in"; the test (T003) needs `cursor-agent login` and one throw-away IDE chat from the owner.
 - Claude Code 2.1.314: `--bg`, `--resume <session-id>` (background continue), `claude agents`, `attach`, `logs`, `stop`, `--fork-session`, `--worktree`, `--tmux`, `-n/--name`.
 
 ## 6. Methods taken from rea (`repos/rea`)

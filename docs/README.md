@@ -14,7 +14,7 @@ All project text for ai-worklog-scaleup lives in this folder.
 | Document | Purpose |
 |---|---|
 | [research/2026-10-30-scaleup-research.md](research/2026-10-30-scaleup-research.md) | Measured facts: bottlenecks, existing state, Jira access, agent CLIs, rea methods, spec-kit |
-| [research/decision-log.md](research/decision-log.md) | 35 dated decisions with options and reasons |
+| [research/decision-log.md](research/decision-log.md) | 37 dated decisions with options and reasons |
 
 ## Specification 001: Ticket scale-up
 
@@ -30,7 +30,7 @@ All project text for ai-worklog-scaleup lives in this folder.
 | [specs/001-ticket-scaleup/contracts/lock-and-queue.md](specs/001-ticket-scaleup/contracts/lock-and-queue.md) | Per-ticket lock, shared queue, journal lock |
 | [specs/001-ticket-scaleup/contracts/ui.md](specs/001-ticket-scaleup/contracts/ui.md) | Palette, type, section order, calm updates, shortcuts |
 | [specs/001-ticket-scaleup/quickstart.md](specs/001-ticket-scaleup/quickstart.md) | Start, stop, launchd, validation scenarios V1–V13 |
-| [specs/001-ticket-scaleup/tasks.md](specs/001-ticket-scaleup/tasks.md) | 54 tasks in 9 phases; 50 done, 4 open (status on each line) |
+| [specs/001-ticket-scaleup/tasks.md](specs/001-ticket-scaleup/tasks.md) | 54 tasks in 9 phases; 53 done, 1 open (status on each line) |
 | [specs/001-ticket-scaleup/future-ideas.md](specs/001-ticket-scaleup/future-ideas.md) | Ideas that are not planned yet (FI-001: worker limit slider) |
 | [specs/001-ticket-scaleup/verification.md](specs/001-ticket-scaleup/verification.md) | Test results, real-workspace run, analysis findings, security review, what was not verified |
 

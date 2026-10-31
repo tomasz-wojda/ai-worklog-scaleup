@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd -P "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+CLASSPATH_FILE="$ROOT/build/ai-worklog-scaleup.classpath"
+if [ ! -f "$CLASSPATH_FILE" ]; then
+  echo "Not built. Run: gradle -p $ROOT jar" >&2
+  exit 1
+fi
+exec java -XX:TieredStopAtLevel=1 -XX:+UseSerialGC --enable-native-access=ALL-UNNAMED \
+  -cp "$(cat "$CLASSPATH_FILE")" ai.worklog.scaleup.lock.LockMain "$@"
