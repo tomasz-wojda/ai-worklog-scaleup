@@ -40,6 +40,18 @@ Each scenario has an automated test (named in `quickstart.md`) and all pass. Mea
 
 T003 (Cursor IDE chat resume). `cursor-agent` is not logged in, and the test needs one throw-away Cursor chat from the owner. The other 53 tasks are done (see `tasks.md`).
 
+## Success criteria (SC-001 to SC-007)
+
+| SC | Status | Evidence |
+|---|---|---|
+| SC-001 10 tickets, no lock conflict | Tested in parts | Different tickets do not block each other (`LockAndQueueTest`); the page and the p95 test run with 10 lanes. Ten real sessions were not run. |
+| SC-002 p95 under 50 ms | Met | `testResponseTimeP95...` asserts it with 10 lanes and 1,000 requests |
+| SC-003 change visible in under 1 s | Met | `testWriteIsPushedOverSseWithinOneSecond`, `MtimePollerTest` |
+| SC-004 intake without a human step, under 2 minutes | Not measured | Intake is tested with a stub of the command line. No real ticket was picked up, so the real time is unknown. |
+| SC-005 zero requests to other hosts | Met | CSP `default-src 'self'` and a test that rejects any external URL in the page |
+| SC-006 every summary at 80% STE or more | Tool built, rule not yet met by old text | The checker runs on every lane card and shows the percentage and the "Remaining 20%" line. Summaries that sessions wrote before the standard measure 0% to 100%. New summaries must pass. |
+| SC-007 median age shown and recorded each day | Met since 2026-10-31 | Shown in the top bar; recorded in `.ai-worklog/metrics/decision-age.jsonl` (`DecisionMetricsTest`, 3 tests). The baseline of 2026-10-30 was not recorded, because the record did not exist yet. |
+
 ## Analysis findings from the planning run
 
 | ID | Finding | Status |
@@ -56,7 +68,7 @@ Checked in code and tests: bind to `127.0.0.1` only; Host header check against D
 
 ## What was not verified
 
-- **The look of the page in a browser.** No screenshot was taken. A headless browser run was started and stopped; its result was not used. Open the page and check it.
+- **The look of the page in a browser.** The owner looked at it on 2026-10-31, found the dark-mode contrast, the small text and the overlapping lane buttons, and confirmed the page after the fixes ("reload looks fine"). No screenshot test exists.
 - **Cursor IDE chat resume** (T003). The Cursor launcher is tested only through a stub of the process start. `cursor-agent status` prints "Not logged in", so a Cursor "Continue" would fail today.
 - **Real `claude --bg` and `cursor-agent` runs.** The command lines are tested; the programs were not started by the tests.
 - **Intake and approvals against the real Jira.** They are tested with a stub of the command line. Running "Pick up" on a real ticket would create a real worklog and state file, so it was left for the owner.
@@ -82,7 +94,7 @@ Checked in code and tests: bind to `127.0.0.1` only; Host header check against D
 
 ## Summary (STE)
 
-All tests pass: 92 in the new project and 489 plus 335 in the framework. The dashboard ran on the real workspace with real data. The list below the table names what was not checked. The most important gap is that nobody looked at the page in a browser yet.
+All tests pass: 95 in the new project and 489 plus 335 in the framework. The dashboard ran on the real workspace with real data. The list below the table names what was not checked. The most important gaps are that no real Continue run and no real intake were done, and that the Cursor resume test (T003) waits for the owner.
 
 **Remaining 20% (not STE100):** command, test, file and header names; the words "SSE", "CSP", "stub", "launchd" and "heuristic"; the tables.
 

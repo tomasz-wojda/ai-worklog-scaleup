@@ -23,6 +23,7 @@ Keys in the page: `j` and `k` move, `Enter` presses the main button, `c` continu
 - `.ai-worklog/logs/dashboard-actions.jsonl` records every action, including failures. The page shows the latest 15 in "Recent actions".
 - The ticket worklog gets a line in its `ACTION LOG` section for every successful action.
 - `.ai-worklog/logs/dashboard.log` holds the process output and Java errors.
+- `.ai-worklog/metrics/decision-age.jsonl` records the median age of open decisions (SC-007). One line is written when a value changes, at most every 30 minutes. Each line has the time, the date, `median_age_seconds`, `open_decisions`, `lanes` and `running`.
 
 ## Lock a ticket from a manual session
 

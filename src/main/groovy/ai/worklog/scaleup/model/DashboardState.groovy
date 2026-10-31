@@ -14,6 +14,7 @@ class DashboardState {
     final ConcurrentHashMap<String, Map> tickets = new ConcurrentHashMap<>()
     final long startedAt = System.currentTimeMillis()
     ActionLog actionLog
+    final DecisionMetrics metrics
 
     DashboardState(Config config, ApprovalStore approvals, TicketLists lists) {
         this.config = config
@@ -21,6 +22,7 @@ class DashboardState {
         this.approvals = approvals
         this.lists = lists
         this.hygiene = new HygieneScanner(config, reader)
+        this.metrics = new DecisionMetrics(new File(config.metricsDir(), 'decision-age.jsonl'))
     }
 
     void reloadAll() {
@@ -55,9 +57,11 @@ class DashboardState {
         List<Map> lanes = SharedRepos.annotate(all.findAll { it.lifecycle in ['queued', 'active', 'waiting_decision'] }
             .sort { it.key })
         List<Map> pending = approvals.pending()
+        long medianAge = DecisionRanking.medianAgeSeconds(ranked)
+        metrics.record([decisions: ranked.size(), lanes: lanes.size(), running: lanes.count { it.running }], medianAge)
         [
             decisions: ranked,
-            median_age: DecisionRanking.medianAgeSeconds(ranked),
+            median_age: medianAge,
             lanes: lanes,
             approvals: pending,
             tier1: lists.tier1,
