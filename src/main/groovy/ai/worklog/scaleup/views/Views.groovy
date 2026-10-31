@@ -168,16 +168,14 @@ ${blocker ? '' : "<form class=\"ask-form\" hx-post=\"/decisions/${tag}/${id}/ask
         String capped = progress.capped_reason ? " title=\"Capped below 100%: ${esc(progress.capped_reason)}\"" : ''
         String error = t.state_error ? "<p class=\"has-text-danger\">${icon('x-octagon')}&nbsp;${esc(t.state_error)}</p>" : ''
         """<article class="box lane" data-item data-ticket="${key}">
-<div class="level is-mobile mb-2">
-  <div class="level-left"><span class="tag is-link">${key}</span>&nbsp;<span class="tag is-light">${esc(t.phase)}</span>&nbsp;<span class="tag ${lifecycle == 'waiting_decision' ? 'is-warning' : 'is-light'}">${lifecycle.replace('_', ' ')}</span>&nbsp;${lock}</div>
-  <div class="level-right"><button class="button is-small is-light" hx-post="/tickets/${key}/worktrees" hx-target="#notice" hx-swap="innerHTML" title="Create one git worktree per repository listed in the state file">${icon('folder-plus')}&nbsp;Worktrees</button>&nbsp;<button class="button is-small is-link js-continue" hx-post="/tickets/${key}/continue" hx-target="#notice" hx-swap="innerHTML" data-primary>${icon('play')}&nbsp;Continue</button></div>
-</div>
+<div class="lane-head"><span class="tag is-link">${key}</span><span class="tag is-light">${esc(t.phase)}</span><span class="tag ${lifecycle == 'waiting_decision' ? 'is-warning' : 'is-light'}">${lifecycle.replace('_', ' ')}</span>${lock}</div>
 <p class="lane-title">${esc(clip(t.summary, 120))}</p>
 <div class="progress-row"${capped}><progress class="progress is-link is-small" value="${progress.percent}" max="100">${progress.percent}%</progress><span class="percent">${progress.percent}%</span></div>
 ${error}
 <p class="summary">${esc(clip(ste.text ?: t.summary, 220))}</p>
 <p class="meta"><span class="tag is-light">STE ${ste.ste_percent}%</span> ${esc(clip(ste.remaining, 200))}</p>
 <p class="next">${icon('arrow-right-circle')}&nbsp;<strong>Next:</strong> ${esc(clip(t.next_action ?: 'not set', 200))}</p>
+<div class="lane-actions"><button class="button is-small is-link js-continue" hx-post="/tickets/${key}/continue" hx-target="#notice" hx-swap="innerHTML" data-primary>${icon('play')}&nbsp;Continue</button><button class="button is-small is-light" hx-post="/tickets/${key}/worktrees" hx-target="#notice" hx-swap="innerHTML" title="Create one git worktree per repository listed in the state file">${icon('folder-plus')}&nbsp;Worktrees</button></div>
 </article>"""
     }
 
