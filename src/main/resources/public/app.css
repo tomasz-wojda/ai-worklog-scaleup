@@ -135,3 +135,5 @@ a { color: #0b4fb3; }
 .progress.is-link::-moz-progress-bar { background: #0b4fb3; }
 .progress-row .percent { font-size: 1rem; font-weight: 700; color: #1f2328; }
 .has-text-danger { color: #8e1b1b !important; }
+
+.lane-shared { margin-top: .5rem; padding: .35rem .6rem; border-radius: 4px; background: #fdebc8; color: #5c3600; border: 1px solid #f0c987; font-size: .95rem; }

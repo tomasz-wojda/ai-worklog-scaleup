@@ -4,6 +4,12 @@ import ai.worklog.scaleup.Config
 
 class Worktrees {
     static final java.util.regex.Pattern NAME = ~/[A-Za-z0-9][A-Za-z0-9._-]{0,127}/
+    static final java.util.regex.Pattern QUALIFIED = ~/(?:[A-Za-z0-9][A-Za-z0-9._-]{0,127}\/)?([A-Za-z0-9][A-Za-z0-9._-]{0,127})/
+
+    static String repoName(String name) {
+        java.util.regex.Matcher matcher = QUALIFIED.matcher(name ?: '')
+        matcher.matches() ? matcher.group(1) : null
+    }
 
     final Config config
     final Closure<Map> git
@@ -17,9 +23,10 @@ class Worktrees {
         new File(new File(config.worktreesDir(), ticketKey), repoName)
     }
 
-    Map ensure(String ticketKey, String repoName) {
-        if (!NAME.matcher(ticketKey).matches() || !NAME.matcher(repoName).matches()) {
-            return [ok: false, repo: repoName, message: "Invalid name: ${repoName}"]
+    Map ensure(String ticketKey, String qualifiedName) {
+        String repoName = repoName(qualifiedName)
+        if (!NAME.matcher(ticketKey).matches() || repoName == null) {
+            return [ok: false, repo: qualifiedName, message: "Invalid name: ${qualifiedName}"]
         }
         File repo = new File(config.workspace, "repos/${repoName}")
         if (!new File(repo, '.git').exists()) {

@@ -64,9 +64,16 @@ Checked in code and tests: bind to `127.0.0.1` only; Host header check against D
 - **The worktree button, the questionnaire action and the archive request** are tested with temporary git repositories and a stub of the command line, not with your real repositories.
 - **Session lock hooks** (T034) are not built. The memory split (T018) and the ai-vault addendum (T019) are proposals.
 
+## Shared repositories and worktree names
+
+- A lane card shows "Shares repo X with KD-Y" when another active or running lane lists the same repository. Names with an owner prefix, such as `owner/repo`, match the plain name.
+- The Worktrees button now accepts `owner/repo` names and uses the part after the slash. KD-8130 and SCTASK1759003 list such names.
+- Tests: 85 pass in the new project (5 new: name handling, three overlap cases, one page test).
+- Not checked: the warning in a browser, and the Worktrees button on the real repositories.
+
 ## Summary (STE)
 
-All tests pass: 80 in the new project and 489 plus 335 in the framework. The dashboard ran on the real workspace with real data. The list below the table names what was not checked. The most important gap is that nobody looked at the page in a browser yet.
+All tests pass: 85 in the new project and 489 plus 335 in the framework. The dashboard ran on the real workspace with real data. The list below the table names what was not checked. The most important gap is that nobody looked at the page in a browser yet.
 
 **Remaining 20% (not STE100):** command, test, file and header names; the words "SSE", "CSP", "stub", "launchd" and "heuristic"; the tables.
 

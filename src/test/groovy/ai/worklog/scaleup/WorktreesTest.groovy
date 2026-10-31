@@ -41,6 +41,16 @@ class WorktreesTest extends GroovyTestCase {
         assertTrue(new File(workspace, 'wt/KD-2/demo-repo').isDirectory())
     }
 
+    void testOwnerQualifiedRepositoryUsesTheRepositoryName() {
+        initRepo('demo-repo')
+        Map result = new Worktrees(config).ensure('KD-4', 'some-owner/demo-repo')
+        assertTrue(result.message, result.ok)
+        assertTrue(new File(workspace, 'wt/KD-4/demo-repo/a.txt').isFile())
+        assertEquals('demo-repo', Worktrees.repoName('some-owner/demo-repo'))
+        assertNull(Worktrees.repoName('a/b/c'))
+        assertNull(Worktrees.repoName('../x'))
+    }
+
     void testRejectsBadNamesAndMissingRepositories() {
         Worktrees worktrees = new Worktrees(config)
         assertFalse(worktrees.ensure('KD-1', '../x').ok)

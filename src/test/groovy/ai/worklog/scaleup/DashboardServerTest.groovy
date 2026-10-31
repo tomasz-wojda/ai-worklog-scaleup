@@ -91,6 +91,17 @@ class DashboardServerTest extends GroovyTestCase {
         ['h-decisions', 'h-approvals', 'h-lanes', 'h-tier1', 'h-tier2', 'h-hygiene'].each { assertTrue(it, page.body.contains(it)) }
     }
 
+    void testLaneShowsSharedRepositoryWarning() {
+        Fixtures.writeState(workspace, 'KD-1', [repositories: ['owner/TVN-a']])
+        Fixtures.writeState(workspace, 'KD-2', [repositories: ['TVN-a']])
+        Fixtures.writeState(workspace, 'KD-3', [repositories: ['TVN-z']])
+        startServer()
+        String body = http('GET', '/').body
+        assertTrue(body.contains('Shares repo TVN-a with KD-2'))
+        assertTrue(body.contains('Shares repo TVN-a with KD-1'))
+        assertEquals(2, body.split('class="lane-shared"').length - 1)
+    }
+
     void testPageForcesTheLightThemeAndCssKeepsTextLargeAndDark() {
         startServer()
         String page = http('GET', '/').body

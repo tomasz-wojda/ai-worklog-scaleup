@@ -52,8 +52,8 @@ class DashboardState {
         List<Map> decisionItems = all.findAll { it.lifecycle in ['active', 'waiting_decision', 'queued'] }
             .collectMany { Map t -> (t.decisions as List<Map>) + (t.blockers as List<Map>) }
         List<Map> ranked = DecisionRanking.rank(decisionItems)
-        List<Map> lanes = all.findAll { it.lifecycle in ['queued', 'active', 'waiting_decision'] }
-            .sort { it.key }
+        List<Map> lanes = SharedRepos.annotate(all.findAll { it.lifecycle in ['queued', 'active', 'waiting_decision'] }
+            .sort { it.key })
         List<Map> pending = approvals.pending()
         [
             decisions: ranked,

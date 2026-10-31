@@ -167,6 +167,7 @@ ${blocker ? '' : "<form class=\"ask-form\" hx-post=\"/decisions/${tag}/${id}/ask
         String lifecycle = esc(t.lifecycle)
         String capped = progress.capped_reason ? " title=\"Capped below 100%: ${esc(progress.capped_reason)}\"" : ''
         String error = t.state_error ? "<p class=\"has-text-danger\">${icon('x-octagon')}&nbsp;${esc(t.state_error)}</p>" : ''
+        String shared = sharedRepos(t)
         """<article class="box lane" data-item data-ticket="${key}">
 <div class="lane-head"><span class="tag is-link">${key}</span><span class="tag is-light">${esc(t.phase)}</span><span class="tag ${lifecycle == 'waiting_decision' ? 'is-warning' : 'is-light'}">${lifecycle.replace('_', ' ')}</span>${lock}</div>
 <p class="lane-title">${esc(clip(t.summary, 120))}</p>
@@ -175,8 +176,20 @@ ${error}
 <p class="summary">${esc(clip(ste.text ?: t.summary, 220))}</p>
 <p class="meta"><span class="tag is-light">STE ${ste.ste_percent}%</span> ${esc(clip(ste.remaining, 200))}</p>
 <p class="next">${icon('arrow-right-circle')}&nbsp;<strong>Next:</strong> ${esc(clip(t.next_action ?: 'not set', 200))}</p>
-<div class="lane-actions"><button class="button is-small is-link js-continue" hx-post="/tickets/${key}/continue" hx-target="#notice" hx-swap="innerHTML" data-primary>${icon('play')}&nbsp;Continue</button><button class="button is-small is-light" hx-post="/tickets/${key}/worktrees" hx-target="#notice" hx-swap="innerHTML" title="Create one git worktree per repository listed in the state file">${icon('folder-plus')}&nbsp;Worktrees</button></div>
+${shared}<div class="lane-actions"><button class="button is-small is-link js-continue" hx-post="/tickets/${key}/continue" hx-target="#notice" hx-swap="innerHTML" data-primary>${icon('play')}&nbsp;Continue</button><button class="button is-small is-light" hx-post="/tickets/${key}/worktrees" hx-target="#notice" hx-swap="innerHTML" title="Create one git worktree per repository listed in the state file">${icon('folder-plus')}&nbsp;Worktrees</button></div>
 </article>"""
+    }
+
+    static String sharedRepos(Map t) {
+        List<Map> shared = (t.shared_repos ?: []) as List<Map>
+        if (!shared) {
+            return ''
+        }
+        String shown = shared.take(3).collect { Map s ->
+            "${esc(s.repo)} with ${esc((s.tickets as List).join(', '))}${s.running ? ' (running)' : ''}"
+        }.join('; ')
+        String more = shared.size() > 3 ? " +${shared.size() - 3} more" : ''
+        "<p class=\"lane-shared\">${icon('exclamation-triangle')}&nbsp;Shares repo ${shown}${more}</p>\n"
     }
 
     static String tier(Map list, String name) {
