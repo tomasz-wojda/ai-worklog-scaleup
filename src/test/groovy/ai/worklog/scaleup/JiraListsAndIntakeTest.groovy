@@ -166,14 +166,18 @@ class JiraListsAndIntakeTest extends GroovyTestCase {
         assertEquals(['claude', '--bg', '--resume', 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'], started[1].take(4))
     }
 
-    void testCursorNeedsBinaryAndRecordedSession() {
+    void testCursorStartsANewSessionAndNeverResumesAChatId() {
         Launchers launchers = new Launchers(config, { List<String> c -> [ok: true] })
         assertFalse(launchers.cursor([key: 'KD-1'], 'abc').ok)
         config.cursorAgentPath = '/x/cursor-agent'
-        assertFalse(launchers.cursor([key: 'KD-1'], null).ok)
         List<List<String>> started = []
-        Launchers real = new Launchers(config, { List<String> c -> started << c; [ok: true] })
-        real.cursor([key: 'KD-1', governance_mode: 'plan'], 'chat-1')
-        assertEquals(['/x/cursor-agent', '-p', '--resume', 'chat-1', '--workspace', workspace.canonicalPath, '--trust'], started[0].take(7))
+        Launchers real = new Launchers(config, { List<String> c -> started << c; [ok: true, message: 'Started'] })
+        Map result = real.cursor([key: 'KD-1', governance_mode: 'plan'], 'chat-1')
+        assertEquals(['/x/cursor-agent', '-p', '--workspace', workspace.canonicalPath, '--trust'], started[0].take(5))
+        assertFalse(started[0].contains('--resume'))
+        assertFalse(started[0].contains('chat-1'))
+        assertNull(result.session_id)
+        assertTrue(result.message, result.message.contains('cannot be resumed'))
+        assertTrue(real.cursor([key: 'KD-1'], null).ok)
     }
 }

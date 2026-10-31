@@ -104,7 +104,7 @@ Changes in other repositories (each through its own PLAN/EXECUTE):
 | Groovy 6.0.0-beta-3 is a beta | Same runtime as the framework | Pin the version; `@CompileStatic` on hot paths; tests |
 | Javalin on JDK 27 untested | Best fit for SSE and static files | Build test first (T004); fallback JDK `HttpServer` |
 | Jira rate limits | Two boards plus assigned list | Fixed refresh interval, call budget per cycle, stale data with age |
-| Cursor IDE chat resume unverified | Owner wants Cursor resume | Test first (T003); fallback: new background session with ticket resume |
+| Cursor IDE chat resume | Owner wanted Cursor resume | Tested (T003): not possible; the fallback is in use: a new background session with the ticket resume (D-38) |
 
 ## Summary (STE)
 

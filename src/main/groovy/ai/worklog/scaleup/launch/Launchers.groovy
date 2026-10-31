@@ -40,16 +40,13 @@ class Launchers {
         result + [tool: 'claude', session_id: sessionId ?: found]
     }
 
-    Map cursor(Map ticket, String sessionId) {
+    Map cursor(Map ticket, String ignoredSessionId = null) {
         if (!config.cursorAgentPath) {
             return [ok: false, tool: 'cursor', message: 'cursor-agent binary not found; set CURSOR_AGENT']
         }
-        if (!sessionId) {
-            return [ok: false, tool: 'cursor', message: 'No recorded Cursor session for this ticket']
-        }
-        List<String> command = [config.cursorAgentPath, '-p', '--resume', sessionId,
-                                '--workspace', config.workspace.path, '--trust', prompt(ticket)]
-        start(command, config.workspace, "${ticket.key}-cursor", false) + [tool: 'cursor', session_id: sessionId]
+        List<String> command = [config.cursorAgentPath, '-p', '--workspace', config.workspace.path, '--trust', prompt(ticket)]
+        Map result = start(command, config.workspace, "${ticket.key}-cursor", false)
+        result + [tool: 'cursor', message: "${result.message} A new Cursor session; Cursor chats cannot be resumed from the command line.".toString()]
     }
 
     Map start(List<String> command, File directory, String logName, boolean waitForExit) {

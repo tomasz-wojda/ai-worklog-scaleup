@@ -13,7 +13,7 @@ All decisions are dated 2026-10-30 and made by the project owner in the INNOVATE
 | D-07 | Live updates: writers send `POST /events`; server checks state-file mtimes every 250 ms | JDK `WatchService`, JNA native events | macOS JDK uses `PollingWatchService` with a delay of seconds | Lead |
 | D-08 | Ticket lists: tier 1 = assigned to me; tier 2 = backlog of boards 336 and 480 (quick filter 3021) | Assigned only | Owner choice; new work is visible without a search | Decided |
 | D-09 | Parallel work: one shared queue for orchestrator, Claude and Cursor sessions; one lock per ticket released on process exit | Sessions only; orchestrator only | Owner choice (both plus Cursor); lock prevents two holders | Decided |
-| D-10 | Continue from dashboard: background resume of the existing session (`claude --bg --resume <id>`, `cursor-agent -p --resume <id>`) | Copy prompt to clipboard; new session | Owner choice | Decided |
+| D-10 | Continue from dashboard (Cursor part superseded by D-38): background resume of the existing session (`claude --bg --resume <id>`, `cursor-agent -p --resume <id>`) | Copy prompt to clipboard; new session | Owner choice | Decided |
 | D-11 | Intake without Write Gate: read-only external calls, then local worklog and state creation | Gate per step | Owner choice; removes human wait from intake | Decided |
 | D-12 | Progress %: phase weights intake 10, research 25, innovate 10, plan 15, execute 25, verify 10, closeout 5; current phase filled by checkbox ratio; unknown or skipped checks cap below 100 | Phase only; checkboxes only | Owner approved | Decided |
 | D-13 | Ticket state gets `schema_version` (current format = 1; absent means 1) | Second state file | Schema has `additionalProperties: false`; tools must know the format | Decided |
@@ -41,10 +41,11 @@ All decisions are dated 2026-10-30 and made by the project owner in the INNOVATE
 | D-35 | Worktrees stay an optional button, not a requirement of Continue; a lane card warns when another active lane lists the same repository (owner prefix ignored); the Worktrees button accepts `owner/repo` names | Make worktrees the default for every ticket | The owner commits by hand from `repos/<name>`, most tickets do not edit code, and only a few repositories overlap; a warning covers the same risk at lower cost | Decided |
 | D-36 | The session lock for manual Claude and Cursor sessions is a command, `bin/ticket-lock acquire\|release\|status`, not a hook; a detached process holds the lock | Claude and Cursor session hooks (T034 as planned) | Organization policy blocks Claude hooks and `.rules` forbids them for capture; one command works the same in both IDEs and the operating system frees the lock if the holder stops | Decided |
 | D-37 | The memory lock waits 10 seconds (not 2) and the sweep builds files before it takes the lock; `AI_MEMORY_LOCK=0` and `AI_MEMORY_RESUME_MODE=global` are the rollback switches | Wait 2 seconds as the proposal said | `record-event` starts a JVM, so a short wait could fail a turn while a sweep writes; a failed lock records nothing (exit 75) | Decided |
+| D-38 | A Cursor Continue starts a new headless session with the ticket resume as its prompt and never uses `--resume` with a chat ID | Resume the recorded IDE chat (the owner's first wish) | T003: the resumed chat has no earlier context and its transcript file is overwritten | Decided |
 
 ## Summary (STE)
 
-This log lists 37 decisions about the server, the UI, parallel work, state, memory, documents and licences. The owner made most of them. Four are leads that the plan uses until the owner changes them. D-24 to D-37 record choices from the build.
+This log lists 38 decisions about the server, the UI, parallel work, state, memory, documents and licences. The owner made most of them. Four are leads that the plan uses until the owner changes them. D-24 to D-38 record choices from the build.
 
 **Remaining 20% (not STE100):** product, command, colour and file names; the words "orchestrator", "backlog", "vendored", "preset" and "governance"; the table.
 

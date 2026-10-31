@@ -38,7 +38,7 @@ Each scenario has an automated test (named in `quickstart.md`) and all pass. Mea
 
 ## Open tasks
 
-T003 (Cursor IDE chat resume). `cursor-agent` is not logged in, and the test needs one throw-away Cursor chat from the owner. The other 53 tasks are done (see `tasks.md`).
+None. T003 finished on 2026-10-31 (see below). All 54 tasks are done (see `tasks.md`).
 
 ## Success criteria (SC-001 to SC-007)
 
@@ -69,7 +69,7 @@ Checked in code and tests: bind to `127.0.0.1` only; Host header check against D
 ## What was not verified
 
 - **The look of the page in a browser.** The owner looked at it on 2026-10-31, found the dark-mode contrast, the small text and the overlapping lane buttons, and confirmed the page after the fixes ("reload looks fine"). No screenshot test exists.
-- **Cursor IDE chat resume** (T003). The Cursor launcher is tested only through a stub of the process start. `cursor-agent status` prints "Not logged in", so a Cursor "Continue" would fail today.
+- **A Cursor session started by the dashboard.** The new-session command line is tested through a stub. The dashboard never started a real `cursor-agent` run. Resume of a chat that the command line created is untested (`create-chat` hung).
 - **Real `claude --bg` and `cursor-agent` runs.** The command lines are tested; the programs were not started by the tests.
 - **Intake and approvals against the real Jira.** They are tested with a stub of the command line. Running "Pick up" on a real ticket would create a real worklog and state file, so it was left for the owner.
 - **`launchd`.** The plist passes `plutil -lint`; it was not loaded.
@@ -77,6 +77,12 @@ Checked in code and tests: bind to `127.0.0.1` only; Host header check against D
 - **The addendum is not in force.** `repos/ai-vault/docs/ai-worklog-scaleup-addendum.md` is a proposal until the owner adds the reference line to `.rules`.
 - **The new ingester jar and the lock were checked on generated data only.** The copy of the real journal and worklogs into a scratch folder was not done; the first real run is the next sweep and `record_turn.py` call on the real workspace.
 - **`ticket-lock` from a Cursor chat.** It was run only from Claude Code. The command is the same, but a Cursor session was not tested.
+
+## Cursor resume test (T003)
+
+- With a throw-away IDE chat, `cursor-agent -p --resume <id> --workspace <workspace> --trust` answered "OK".
+- The resumed model did not know the earlier messages of the chat. The IDE transcript file of the chat was rewritten (10,217 to 286 bytes, then 699 bytes after a second call).
+- Result: decision D-38. The Cursor launcher starts a new session and never resumes a chat ID. One launcher test was rewritten; 95 tests pass.
 
 ## Memory split, addendum and ticket lock (T018, T019, T034)
 
@@ -94,7 +100,7 @@ Checked in code and tests: bind to `127.0.0.1` only; Host header check against D
 
 ## Summary (STE)
 
-All tests pass: 95 in the new project and 489 plus 335 in the framework. The dashboard ran on the real workspace with real data. The list below the table names what was not checked. The most important gaps are that no real Continue run and no real intake were done, and that the Cursor resume test (T003) waits for the owner.
+All tests pass: 95 in the new project and 489 plus 335 in the framework. The dashboard ran on the real workspace with real data. The list below the table names what was not checked. The most important gaps are that no real Continue run and no real intake were done, and that Cursor tickets start a new session instead of resuming a chat (T003, D-38).
 
 **Remaining 20% (not STE100):** command, test, file and header names; the words "SSE", "CSP", "stub", "launchd" and "heuristic"; the tables.
 

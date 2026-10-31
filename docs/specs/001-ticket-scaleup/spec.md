@@ -168,7 +168,7 @@ The dashboard lists stale tickets, tickets done but not archived, and state file
 
 - Owner-fixed technical choices (from `docs/research/decision-log.md`): Groovy with Javalin in the same JVM as `ai-worklog.jar`, Bulma, htmx with SSE, Bootstrap Icons, `ai-worklog dashboard start`, `launchd`.
 - Boards: rapidView 336 and rapidView 480 with quickFilter 3021 are the DEVOPS and KD boards; which ID is which project is not verified yet.
-- Resume of a Cursor IDE chat by ID through `cursor-agent --resume` is not verified yet; Claude Code background resume is available (`claude --bg --resume`).
+- Resume of a Cursor IDE chat by ID through `cursor-agent --resume` does not work (T003, D-38): the context is lost and the chat transcript is rewritten. A Cursor ticket starts a new background session. Claude Code background resume is available (`claude --bg --resume`).
 - One engineer uses the system on one machine. Other users are out of scope; their access needs Privacy Legal approval first.
 - ServiceNow SCTASK tickets are out of scope for the ticket lists in this feature.
 - The ai-vault rules change (per-ticket mode, approval inbox) is delivered by a separate governance addendum.

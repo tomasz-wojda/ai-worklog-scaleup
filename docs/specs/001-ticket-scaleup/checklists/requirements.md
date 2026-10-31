@@ -33,7 +33,7 @@
 
 - Implementation choices fixed by the owner (Groovy, Javalin, Bulma, htmx, Bootstrap Icons, `ai-worklog dashboard start`, `launchd`) appear only in Assumptions, as constraints, not in requirements or success criteria.
 - FR-010 names Claude and Cursor sessions because the owner fixed them as the agents in scope; this is a scope boundary, not an implementation detail.
-- Two facts are unverified and are tracked as tasks, not as clarifications: the board-to-project mapping and Cursor IDE chat resume.
+- Two facts are unverified and are tracked as tasks, not as clarifications: the board-to-project mapping and Cursor IDE chat resume (the second was tested on 2026-10-31: not possible, D-38).
 - Validation pass 1: all items pass.
 
 ## Summary (STE)

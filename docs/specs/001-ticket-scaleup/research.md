@@ -10,7 +10,7 @@ The full decision record is in [`docs/research/decision-log.md`](../../research/
 | Change detection | `POST /events` from writers plus 250 ms mtime poll of state files | JDK on macOS uses `PollingWatchService` with a delay of seconds | `WatchService`, JNA native events |
 | Lock | SQLite `BEGIN EXCLUSIVE` per ticket file, held by the worker process | OS releases the lock on process exit (rea `run-exclusive-command.mjs`) | PID files, lock directories |
 | Queue | SQLite table in `.ai-worklog/queue.sqlite` | Atomic claim; same library as the lock | JSON file, in-memory only |
-| Background resume | `claude --bg --resume <id>`; `cursor-agent -p --resume <id>` from the versioned install path | Both tools support it; Cursor IDE IDs need a test | Clipboard prompt |
+| Background resume | `claude --bg --resume <id>`; `cursor-agent -p --resume <id>` from the versioned install path | Claude supports it; Cursor IDE IDs do not work (T003, D-38): new session instead | Clipboard prompt |
 | Jira lists | New read-only operator calls: Agile `board`, `backlog`, `quickfilter` | Fixed JQL cannot read a backlog | Hand-written JQL per board |
 | Progress | Phase weights plus checkbox ratio, cap below 100 on unknowns | Owner-approved | Phase only, checkboxes only |
 | State version | `schema_version` (v1 = current; v2 adds scale-up fields with migration) | `additionalProperties: false` blocks new fields | Second state file |

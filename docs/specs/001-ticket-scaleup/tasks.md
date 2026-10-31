@@ -14,7 +14,7 @@ description: "Task list for 001-ticket-scaleup"
 
 ## Build status (2026-10-30)
 
-Done: 53 of 54 tasks. Open: T003 (reason on its line). The critical path to a usable dashboard was: T001, T002, T004–T006 (project, Javalin, vendored UI), T007–T011 (framework: state v2, Jira boards and backlog, `dashboard` command, write notice), T012–T017 (lock, queue, model, server, events, views), then US1 (intake), US2 (decisions), US3 (lanes), US4 (progress), US5 (approvals). Results: `verification.md`.
+Done: 54 of 54 tasks. The critical path to a usable dashboard was: T001, T002, T004–T006 (project, Javalin, vendored UI), T007–T011 (framework: state v2, Jira boards and backlog, `dashboard` command, write notice), T012–T017 (lock, queue, model, server, events, views), then US1 (intake), US2 (decisions), US3 (lanes), US4 (progress), US5 (approvals). Results: `verification.md`.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -30,7 +30,7 @@ Done: 53 of 54 tasks. Open: T003 (reason on its line). The critical path to a us
 
 - [x] T001 Create `settings.gradle` and `build.gradle` (Groovy plugin; Groovy 6.0.0-beta-3 from `GROOVY_HOME` as in the framework; `sqlite-jdbc:3.45.1.0`; `files('../ai-worklog-framework/groovy/build/libs/ai-worklog.jar')`; jar name `ai-worklog-scaleup.jar`)
 - [x] T002 [P] Create the package tree `src/main/groovy/ai/worklog/scaleup/{server,views,events,queue,lock,progress,ste,jira,launch,model}/` and `src/test/groovy/ai/worklog/scaleup/`
-- [ ] T003 [P] Test resume of a Cursor IDE chat by ID: start a throw-away chat in the IDE, then run `~/.local/share/cursor-agent/versions/2026.05.01-eea359f/cursor-agent -p --resume <id> "reply OK"`; record the result in `docs/research/2026-10-30-scaleup-research.md` §5 _Open: needs one throw-away Cursor IDE chat from the owner; running a resume on a real chat would change that chat. Checked on 2026-10-31: `cursor-agent status` prints "Not logged in", so no resume test can run until the owner runs `cursor-agent login`._
+- [x] T003 [P] Test resume of a Cursor IDE chat by ID: start a throw-away chat in the IDE, then run `~/.local/share/cursor-agent/versions/2026.05.01-eea359f/cursor-agent -p --resume <id> "reply OK"`; record the result in `docs/research/2026-10-30-scaleup-research.md` §5 _Done on 2026-10-31 with a throw-away chat: the command answers, but the chat context is NOT restored and the IDE transcript file is rewritten. Result and decision D-38 are in research §5. `Launchers.cursor` now starts a new session and never uses `--resume`._
 - [x] T004 [P] Javalin build test on JDK 27: add the newest Javalin release to `build.gradle`, start a server on `127.0.0.1` with one SSE route in `src/test/groovy/ai/worklog/scaleup/JavalinSmokeTest.groovy`; pin the version that passes; fallback decision recorded in `docs/research/decision-log.md` if none passes
 - [x] T005 [P] Vendor UI assets into `src/main/resources/public/vendor/` (Bulma 1.x CSS, htmx 2.x, htmx SSE extension `sse.js`, Bootstrap Icons font or sprite) and write `src/main/resources/public/vendor/SHA256SUMS`; record versions in `docs/research/decision-log.md`
 - [x] T006 Add Gradle task `checkVendor` in `build.gradle`: verify `SHA256SUMS` and fail on `http://`, `https://` or remote `@import url(` in `src/main/resources/public/`; make `build` depend on it
@@ -206,7 +206,7 @@ Task: "T033 Worktrees"
 
 ## Summary (STE)
 
-This list has 54 tasks in 9 phases. The build finished 53 of them. One task remains: the Cursor resume test. It needs a logged-in `cursor-agent` and one throw-away Cursor chat from the owner.
+This list has 54 tasks in 9 phases. The build finished all 54. The Cursor resume test (T003) showed that an IDE chat cannot be resumed from the command line, so the Cursor launcher starts a new session instead.
 
 **Remaining 20% (not STE100):** task IDs, file, class and command names; the words "checkpoint", "foundation", "lane", "queue", "worktree" and "inbox"; the lists of paths.
 
